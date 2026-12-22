@@ -62,7 +62,7 @@ export default function ComandaTicket({
         {canSend && !canContact && <p className="cm-hint">Para la opción «Prefiero que me escriban», agrega tu WhatsApp o correo.</p>}
         {status === 'error' && (
           <p className="cm-sent cm-sent--error" role="alert">
-            No pudimos enviar tu pedido. Tus datos siguen aquí: intenta de nuevo o mándalo por WhatsApp.
+            No pudimos confirmar el envío. Tus datos siguen aquí: mándalo por WhatsApp o intenta de nuevo.
           </p>
         )}
         {sent && (

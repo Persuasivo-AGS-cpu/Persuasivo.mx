@@ -78,7 +78,7 @@ export default function BookConsultation() {
                 </select>
               </label>
               {status === 'error' && (
-                <p className="cm-sent cm-sent--error" role="alert">No pudimos enviar tu solicitud. Tus datos siguen aquí: intenta de nuevo o mándala por WhatsApp.</p>
+                <p className="cm-sent cm-sent--error" role="alert">No pudimos confirmar el envío. Tus datos siguen aquí: mándalos por WhatsApp con el botón de abajo o intenta de nuevo.</p>
               )}
               <button type="submit" className="cm-btn cm-btn--wa" disabled={status === 'sending'}>
                 {status === 'sending' ? 'Enviando…' : 'Pedir mi diagnóstico'}
