@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 // Nota roja a mano con flecha hacia el bloque. side = de qué lado del bloque está la nota.
 export default function SketchNote({ side = 'right', rotate = -3, children }) {

@@ -1,3 +1,4 @@
+import Img from '../Img';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import FpModal from './FpModal';
@@ -54,7 +55,7 @@ export default function FpGrid() {
             return (
               <li key={t.id}>
                 <Link to={`/work/${c.slug}`} className="fp-tile">
-                  <span aria-hidden="true" className="fp-tile-cover">{c.img && <img src={c.img} alt="" loading="lazy" />}</span>
+                  <span aria-hidden="true" className="fp-tile-cover">{c.img && <Img sizes="(max-width: 640px) 33vw, 300px" src={c.img} alt="" loading="lazy" />}</span>
                   <span className="fp-tile-label">{c.title}</span>
                 </Link>
               </li>

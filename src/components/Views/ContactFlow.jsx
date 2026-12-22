@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { m as motion } from 'framer-motion';
+import Seo from '../Seo';
 import { Link } from 'react-router-dom';
 import Footer from '../Navigation/Footer';
 import ComandaForm from '../Comanda/ComandaForm';
@@ -12,14 +12,19 @@ import {
 } from '../../data/comanda';
 import '../Comanda/comanda.css';
 
-export default function ContactFlow({ setView }) {
+export default function ContactFlow() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [via, setVia] = useState('');
-  const [folio] = useState(() => makeFolio());
-  const [dateStr] = useState(() => formatTicketDate());
+  // Folio y fecha se crean en el navegador, no al generar la página.
+  const [folio, setFolio] = useState('');
+  const [dateStr, setDateStr] = useState('');
 
-  React.useEffect(() => { window.scrollTo({ top: 0 }); }, []);
+  React.useEffect(() => {
+    window.scrollTo({ top: 0 });
+    setFolio(makeFolio());
+    setDateStr(formatTicketDate());
+  }, []);
 
   const okSend = canSend(form);
   const okContact = canContact(form);
@@ -43,11 +48,12 @@ export default function ContactFlow({ setView }) {
   return (
     <motion.div key="contact" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}
       style={{ width: '100%', minHeight: '100vh', background: '#e6e2d9' }}>
-      <Helmet>
-        <title>Contacto — Arma tu comanda | Persuasivo</title>
-        <meta name="description" content="Cuéntanos qué necesitas y arma tu pedido: Branding, página web, video, redes, Meta Ads o Google Ads. Diagnóstico gratuito de 30 minutos. Respuesta en menos de 24 horas." />
-        <link rel="canonical" href="https://www.persuasivo.mx/contacto" />
-      </Helmet>
+      <Seo
+        title="Cotiza tu proyecto | Persuasivo Monterrey"
+        description="Arma tu pedido: branding, página web, video, redes o anuncios. Diagnóstico gratuito de 30 minutos y respuesta en menos de 24 horas."
+        path="/contacto"
+        crumbs={[['Contacto', '/contacto']]}
+      />
 
       <div className="cm-page">
         <div className="cm-wrap">
@@ -71,7 +77,7 @@ export default function ContactFlow({ setView }) {
         </div>
       </div>
 
-      <Footer setView={setView} />
+      <Footer />
     </motion.div>
   );
 }

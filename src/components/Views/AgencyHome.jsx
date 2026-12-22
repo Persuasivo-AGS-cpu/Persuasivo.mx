@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useScroll, useTransform } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../Seo';
 import Footer from '../Navigation/Footer';
 import LandingHero from './LandingHero';
 import ServiceList from '../Home/ServiceList';
@@ -103,15 +103,11 @@ export default function AgencyHome() {
       transition={{ duration: 0.4 }}
       style={{ width: '100%', minHeight: '100vh', background: 'var(--bg-void)' }}
     >
-      <Helmet>
-        <title>Agencia de Marketing Digital en Monterrey | Persuasivo</title>
-        <meta name="description" content="Branding, desarrollo web, contenido en video, Google Ads y Meta Ads para empresas en Monterrey. Solicita una cotización por WhatsApp." />
-        <link rel="canonical" href="https://www.persuasivo.mx" />
-        <meta property="og:title" content="Persuasivo | Agencia de Marketing Digital en Monterrey" />
-        <meta property="og:description" content="Para marcas que no tienen miedo de ser recordadas." />
-        <meta property="og:url" content="https://www.persuasivo.mx" />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      <Seo
+        title="Agencia de marketing digital en Monterrey | Persuasivo"
+        description="Branding, páginas web, contenido en video, redes, Google Ads y Meta Ads para empresas en Monterrey. Pide tu cotización por WhatsApp."
+        path="/"
+      />
 
       <LandingHero />
       <ScrollRevealText />

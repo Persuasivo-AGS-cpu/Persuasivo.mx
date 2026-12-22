@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { m as motion } from 'framer-motion';
+import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import NotFound from './NotFound';
 import { blogPosts } from '../../data/blogData.jsx';
 
-export default function BlogPost({ setView }) {
+export default function BlogPost() {
   const { slug } = useParams();
   
   // Find the post matching the slug
@@ -60,7 +60,8 @@ export default function BlogPost({ setView }) {
   const formattedDate = new Date(post.publishDate).toLocaleDateString('es-MX', {
     year: 'numeric',
     month: 'long',
-    day: 'numeric'
+    day: 'numeric',
+    timeZone: 'UTC'
   });
 
   return (
@@ -70,21 +71,17 @@ export default function BlogPost({ setView }) {
       exit={{ opacity: 0 }}
       style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-void)' }}
     >
-      <Helmet>
-        <title>{post.metaTitle}</title>
-        <link rel="canonical" href={`https://www.persuasivo.mx/blog/${post.slug}`} />
-        <meta name="description" content={post.description} />
-        <meta name="keywords" content={post.keywords?.join(', ')} />
-        <meta property="og:title" content={post.metaTitle} />
-        <meta property="og:description" content={post.description} />
-        <meta property="og:type" content="article" />
+      <Seo
+        title={post.metaTitle}
+        description={post.description}
+        path={`/blog/${post.slug}`}
+        type="article"
+        crumbs={[['Blog', '/blog'], [post.title, `/blog/${post.slug}`]]}
+      >
         <meta property="article:published_time" content={post.publishDate} />
         <meta property="article:author" content={post.author} />
-        <meta property="article:section" content={post.category} />
-        <script type="application/ld+json">
-          {JSON.stringify(schemaData)}
-        </script>
-      </Helmet>
+        <JsonLd data={schemaData} />
+      </Seo>
 
       {/* Progress Bar (Visual indicator of scroll depth) */}
       <motion.div 
@@ -239,7 +236,7 @@ export default function BlogPost({ setView }) {
         `}</style>
       </section>
 
-      <Footer setView={setView} />
+      <Footer />
     </motion.div>
   );
 }

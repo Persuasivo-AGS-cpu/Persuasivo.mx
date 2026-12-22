@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { homeServices } from '../../data/homeServices';
 
 const rowStyle = {
@@ -20,9 +20,7 @@ function Row({ s, i }) {
     <motion.div
       initial="rest"
       whileHover="hover"
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      style={{ ...rowStyle, opacity: 0, y: 20 }}
+      style={rowStyle}
     >
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '1.5rem' }}>
         <span style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>0{i + 1}</span>

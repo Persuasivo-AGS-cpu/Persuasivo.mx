@@ -95,13 +95,13 @@ export const searchMore = {
       url: 'persuasivo.mx › desarrollo-web',
       title: 'Una página web que convierte el tráfico que pagas',
       desc: 'Páginas rápidas, hechas a la medida, que convierten visitas en cotizaciones por WhatsApp.',
-      to: '/servicios/ecosistemas',
+      to: '/servicios/desarrollo-web',
     },
     {
       url: 'persuasivo.mx › redes',
       title: 'Copywriting y redes que posicionan tu marca',
       desc: getServiceBySlug('autoridad').desc,
-      to: '/servicios/autoridad',
+      to: '/servicios/redes-sociales',
     },
   ],
 };

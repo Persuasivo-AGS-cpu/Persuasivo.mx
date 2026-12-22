@@ -1,13 +1,13 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { waLink } from '../../data/contact';
 import PhoneFrame from '../Home/PhoneFrame';
 
 const heroPhones = [
-  { src: '/showcase/renters.jpg', alt: 'Renters', y: 40, delay: 0.3 },
-  { src: '/showcase/monterrey.jpg', alt: 'Monterrey Jurídico', y: -30, delay: 0.45 },
-  { src: '/showcase/elypse.jpg', alt: 'Edificio Elypse', y: 60, delay: 0.6 },
+  { src: '/showcase/renters.webp', alt: 'Renters', y: 40, delay: 0.3 },
+  { src: '/showcase/monterrey.webp', alt: 'Monterrey Jurídico', y: -30, delay: 0.45 },
+  { src: '/showcase/elypse.webp', alt: 'Edificio Elypse', y: 60, delay: 0.6 },
 ];
 
 const ease = [0.16, 1, 0.3, 1];

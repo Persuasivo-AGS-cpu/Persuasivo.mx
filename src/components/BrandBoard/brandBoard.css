@@ -1,3 +1,7 @@
+/* Letras propias (licencia OFL, ver src/assets/fonts). Solo las que usa esta hoja. */
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url('../../assets/fonts/caveat-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/caveat-latin-700-normal.woff2') format('woff2'); }
+
 .bb-page {
   --bb-paper: #f6efe3; --bb-ink: #1b1b1b; --bb-red: #c8452d; --bb-tape: rgba(255, 233, 140, 0.8);
   min-height: 100vh; padding: 16vh 5vw 8vw; color: var(--bb-ink); font-family: var(--font-body);

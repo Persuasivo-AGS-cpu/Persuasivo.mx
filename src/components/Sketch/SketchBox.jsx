@@ -1,5 +1,6 @@
 import React, { useRef, useState, useLayoutEffect } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { sketchRect, sketchEllipse, sketchCross } from './sketchPath';
 
 // Caja cuyo borde se "dibuja" al entrar en pantalla. El contenido sigue siendo HTML normal.

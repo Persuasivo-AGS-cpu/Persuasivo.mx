@@ -7,7 +7,7 @@ export const homeServices = [
   {
     word: 'Web',
     detail: 'Desarrollo a la medida con React, UX/UI y SEO técnico',
-    to: '/servicios/ecosistemas',
+    to: '/servicios/desarrollo-web',
   },
   {
     word: 'Contenido en video',
@@ -17,11 +17,11 @@ export const homeServices = [
   {
     word: 'Redes',
     detail: 'Copywriting, identidad visual y gestión de redes sociales',
-    to: '/servicios/autoridad',
+    to: '/servicios/redes-sociales',
   },
   {
     word: 'Ads',
     detail: 'Google Ads y Meta Ads, audiencias, embudos y optimización por conversión',
-    to: '/servicios/trafico',
+    to: '/servicios/google-ads-meta-ads',
   },
 ];

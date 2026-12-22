@@ -33,8 +33,8 @@ export default function Footer() {
         maxWidth: '1200px',
         margin: '0 auto',
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-        gap: '3rem',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+        gap: '3rem 2rem',
         marginBottom: '4rem'
       }}>
         {/* Brand Column */}
@@ -92,11 +92,21 @@ export default function Footer() {
         <div>
           <h4 style={columnTitle}>Servicios</h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-            <Link to="/servicios/ecosistemas" style={linkStyle} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}>Desarrollo Web</Link>
-            <Link to="/servicios/trafico" style={linkStyle} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}>Google Ads y Meta Ads</Link>
-            <Link to="/servicios/autoridad" style={linkStyle} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}>Copywriting & Redes</Link>
+            <Link to="/servicios/desarrollo-web" style={linkStyle} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}>Desarrollo Web</Link>
+            <Link to="/servicios/google-ads-meta-ads" style={linkStyle} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}>Google Ads y Meta Ads</Link>
+            <Link to="/servicios/redes-sociales" style={linkStyle} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}>Copywriting & Redes</Link>
             <Link to="/servicios/branding" style={linkStyle} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}>Branding</Link>
             <Link to="/contenido" style={linkStyle} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}>Contenido en video</Link>
+          </div>
+        </div>
+
+        {/* Sectors Column */}
+        <div>
+          <h4 style={columnTitle}>Sectores</h4>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+            <Link to="/soluciones/abogados" style={linkStyle}>Abogados</Link>
+            <Link to="/soluciones/inmobiliarias" style={linkStyle}>Inmobiliarias</Link>
+            <Link to="/soluciones/arquitectos" style={linkStyle}>Arquitectos y constructoras</Link>
           </div>
         </div>
 

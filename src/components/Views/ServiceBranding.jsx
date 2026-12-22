@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { m as motion } from 'framer-motion';
+import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import BbHero from '../BrandBoard/BbHero';
 import BbIncluded from '../BrandBoard/BbIncluded';
@@ -15,11 +15,14 @@ export default function ServiceBranding() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}
       style={{ width: '100%', minHeight: '100vh', background: '#f6efe3' }}>
-      <Helmet>
-        <title>Branding en Monterrey: identidad y narrativa de marca | Persuasivo</title>
-        <meta name="description" content="Identidad de marca, posicionamiento y narrativa para empresas en Monterrey. Una marca que se recuerda y se elige. Solicita un diagnóstico por WhatsApp." />
-        <link rel="canonical" href="https://www.persuasivo.mx/servicios/branding" />
-      </Helmet>
+      <Seo
+        title="Agencia de branding en Monterrey: marca e identidad | Persuasivo"
+        description="Logotipo, mensaje, voz y manual de identidad para empresas en Monterrey. Una marca clara, lista para usarse. Pide tu diagnóstico gratis."
+        path="/servicios/branding"
+        crumbs={[['Servicios', '/servicios'], ['Branding', '/servicios/branding']]}
+      >
+        <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: 'Branding', description: 'Logotipo, mensaje, voz y manual de identidad para empresas en Monterrey. Una marca clara, lista para usarse. Pide tu diagnóstico gratis.', url: 'https://www.persuasivo.mx/servicios/branding', areaServed: 'México', provider: { '@id': 'https://www.persuasivo.mx/#organization' } }} />
+      </Seo>
       <div className="bb-page">
         <div className="bb-wrap">
           <BbHero />

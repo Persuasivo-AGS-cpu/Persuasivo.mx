@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 
 export default function ABVoiceInput({ name, value, onChange, placeholder, rows = 3, stepIndicator }) {
   const [isSupported, setIsSupported] = useState(true);

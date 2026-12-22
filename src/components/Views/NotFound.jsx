@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../Seo';
 import Footer from '../Navigation/Footer';
 
 const link = { color: 'var(--text-primary)', fontWeight: 600, textUnderlineOffset: 4 };
@@ -8,11 +8,7 @@ const link = { color: 'var(--text-primary)', fontWeight: 600, textUnderlineOffse
 export default function NotFound() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-void)' }}>
-      <Helmet>
-        <title>Página no encontrada | Persuasivo</title>
-        <meta name="description" content="Esta página no existe o cambió de dirección." />
-        <meta name="robots" content="noindex" />
-      </Helmet>
+      <Seo title="Página no encontrada | Persuasivo" description="Esta página no existe o cambió de dirección." noindex />
       <section style={{ flex: 1, width: '100%', maxWidth: 'var(--container-max)', margin: '0 auto', padding: '24vh clamp(1.25rem, 5vw, 2rem) 12vh' }}>
         <p style={{ color: 'var(--text-secondary)', marginBottom: '1rem' }}>Error 404</p>
         <h1 style={{ fontSize: 'clamp(3rem, 8vw, 6rem)', fontWeight: 400, lineHeight: 1, maxWidth: '14ch' }}>

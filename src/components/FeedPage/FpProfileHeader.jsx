@@ -1,4 +1,5 @@
 import React from 'react';
+import Img from '../Img';
 import { Link } from 'react-router-dom';
 import { getProjectBySlug } from '../../data/caseStudiesData';
 import { feedProfile, feedHero, feedStories, FEED_WA, FEED_WA_MSG } from '../../data/feedPage';
@@ -27,7 +28,7 @@ export default function FpProfileHeader() {
           <div className="fp-stories">
             {cases.map((c) => (
               <Link key={c.id} to={`/work/${c.slug}`} className="fp-story">
-                <span className="fp-ring">{c.img && <img src={c.img} alt="" loading="lazy" />}</span>
+                <span className="fp-ring">{c.img && <Img sizes="80px" src={c.img} alt="" loading="lazy" />}</span>
                 {c.title}
               </Link>
             ))}

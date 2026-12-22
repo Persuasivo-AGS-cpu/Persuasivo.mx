@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { buildTicketRows } from '../../data/comanda';
 
 export default function ComandaTicket({

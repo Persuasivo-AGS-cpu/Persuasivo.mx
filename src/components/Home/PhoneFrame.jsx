@@ -1,4 +1,5 @@
 import React from 'react';
+import Img from '../Img';
 
 export default function PhoneFrame({ src, alt }) {
   return (
@@ -13,7 +14,7 @@ export default function PhoneFrame({ src, alt }) {
       }}
     >
       <div style={{ width: '100%', height: '100%', borderRadius: '28px', overflow: 'hidden', background: '#fff' }}>
-        <img
+        <Img sizes="290px"
           src={src}
           alt={alt}
           loading="lazy"

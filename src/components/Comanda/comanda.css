@@ -1,3 +1,7 @@
+/* Letras propias (licencia OFL, ver src/assets/fonts). Solo las que usa esta hoja. */
+@font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/courier-prime-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/courier-prime-latin-700-normal.woff2') format('woff2'); }
+
 .cm-page { --cm-ink: #1a1a1a; --cm-red: #b3261e; --cm-lime: #E0FF31; background: #e6e2d9; min-height: 100vh; padding: 15vh 4vw 6vw; color: var(--cm-ink); font-family: var(--font-body); }
 .cm-wrap { max-width: 1100px; margin: 0 auto; }
 .cm-head { margin-bottom: 2rem; }

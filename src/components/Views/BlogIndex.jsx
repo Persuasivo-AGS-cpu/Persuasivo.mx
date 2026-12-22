@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import { blogPosts } from '../../data/blogData.jsx';
 
-export default function BlogIndex({ setView }) {
+export default function BlogIndex() {
   const [activeCategory, setActiveCategory] = useState('Todos');
   
   // Extract unique categories
@@ -46,18 +46,14 @@ export default function BlogIndex({ setView }) {
       exit={{ opacity: 0 }}
       style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-void)' }}
     >
-      <Helmet>
-        <title>Blog de Marketing Digital y Desarrollo Web | Persuasivo</title>
-        <meta name="description" content="Artículos, guías y estrategias sobre desarrollo web de alta conversión, Meta Ads, SEO y branding estratégico. Escrito por los expertos de Persuasivo." />
-        <link rel="canonical" href="https://www.persuasivo.mx/blog" />
-        <meta name="keywords" content="blog marketing digital, estrategias seo, desarrollo web monterrey, guia meta ads, branding corporativo" />
-        <meta property="og:title" content="Blog de Marketing Digital | Persuasivo" />
-        <meta property="og:description" content="Estrategias avanzadas para escalar la captación de tu negocio." />
-        <meta property="og:type" content="website" />
-        <script type="application/ld+json">
-          {JSON.stringify(schemaData)}
-        </script>
-      </Helmet>
+      <Seo
+        title="Blog: guías de marketing con precios reales | Persuasivo"
+        description="Guías claras sobre precios de páginas web, publicidad en Facebook e Instagram, identidad de marca y cómo elegir una agencia."
+        path="/blog"
+        crumbs={[['Blog', '/blog']]}
+      >
+        <JsonLd data={schemaData} />
+      </Seo>
 
       {/* Hero Section */}
       <section style={{ 
@@ -113,16 +109,15 @@ export default function BlogIndex({ setView }) {
           </div>
 
           {/* Blog Grid */}
-          <motion.div layout style={{ 
+          <div style={{ 
             display: 'grid', 
             gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', 
             gap: '2rem' 
           }}>
-            <AnimatePresence>
+            <AnimatePresence initial={false}>
               {filteredPosts.map((post) => (
                 <motion.div
                   key={post.id}
-                  layout
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
@@ -184,7 +179,7 @@ export default function BlogIndex({ setView }) {
                 </motion.div>
               ))}
             </AnimatePresence>
-          </motion.div>
+          </div>
           
           {/* Fallback if no posts match */}
           {filteredPosts.length === 0 && (
@@ -197,7 +192,7 @@ export default function BlogIndex({ setView }) {
       </section>
 
       {/* Embedded Footer */}
-      <Footer setView={setView} />
+      <Footer />
     </motion.div>
   );
 }

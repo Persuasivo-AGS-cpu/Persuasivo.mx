@@ -1,28 +1,31 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { m as motion } from 'framer-motion';
+import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import FpProfileHeader from '../FeedPage/FpProfileHeader';
 import FpGrid from '../FeedPage/FpGrid';
 import '../FeedPage/feedPage.css';
 
-export default function ServiceAuthority({ setView }) {
+export default function ServiceAuthority() {
   React.useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}
       style={{ width: '100%', minHeight: '100vh', background: 'var(--bg-void)' }}>
-      <Helmet>
-        <title>Gestión de redes sociales y copywriting en Monterrey | Persuasivo</title>
-        <meta name="description" content="Copywriting, identidad visual y gestión de redes sociales para empresas en Monterrey. Contenido que posiciona tu marca y educa a tu prospecto. Solicita un diagnóstico por WhatsApp." />
-        <link rel="canonical" href="https://www.persuasivo.mx/servicios/autoridad" />
-      </Helmet>
+      <Seo
+        title="Manejo de redes sociales en Monterrey | Persuasivo"
+        description="Estrategia, textos, diseño y publicación de redes sociales para empresas en Monterrey. Desde $12,000 MXN al mes. Pide tu diagnóstico gratis."
+        path="/servicios/redes-sociales"
+        crumbs={[['Servicios', '/servicios'], ['Redes sociales y copywriting', '/servicios/redes-sociales']]}
+      >
+        <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: 'Redes sociales y copywriting', description: 'Estrategia, textos, diseño y publicación de redes sociales para empresas en Monterrey. Desde $12,000 MXN al mes. Pide tu diagnóstico gratis.', url: 'https://www.persuasivo.mx/servicios/redes-sociales', areaServed: 'México', provider: { '@id': 'https://www.persuasivo.mx/#organization' } }} />
+      </Seo>
       <div className="fp-page">
         <div className="fp-wrap">
           <FpProfileHeader />
           <FpGrid />
         </div>
       </div>
-      <Footer setView={setView} />
+      <Footer />
     </motion.div>
   );
 }

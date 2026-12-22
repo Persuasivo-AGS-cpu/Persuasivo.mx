@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import { services } from '../../data/servicesData';
 import { hubIntro, hubCta } from '../../data/hub';
@@ -34,12 +34,14 @@ export default function ExpertiseHub() {
   return (
     <motion.div key="expertise" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}
       style={{ width: '100%', minHeight: '100vh', background: 'var(--bg-void)' }}>
-      <Helmet>
-        <title>Servicios — Branding, Web, Video, Redes, Google Ads y Meta Ads | Persuasivo</title>
-        <meta name="description" content="Branding, desarrollo web con React desde $35,000 MXN, contenido en video, redes sociales, Google Ads y Meta Ads. Elige el servicio que tu negocio necesita." />
-        <link rel="canonical" href="https://www.persuasivo.mx/servicios" />
-        <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
-      </Helmet>
+      <Seo
+        title="Servicios de marketing digital en Monterrey | Persuasivo"
+        description="Branding, páginas web desde $35,000 MXN, contenido en video, redes sociales, Google Ads y Meta Ads. Elige lo que tu negocio necesita."
+        path="/servicios"
+        crumbs={[['Servicios', '/servicios']]}
+      >
+        <JsonLd data={schemaMarkup} />
+      </Seo>
 
       <div className="hub-page">
         <div className="hub-wrap">

@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { m as motion } from 'framer-motion';
+import Seo from '../Seo';
 import Footer from '../Navigation/Footer';
 import PpMasthead from '../Paper/PpMasthead';
 import PpTicker from '../Paper/PpTicker';
@@ -23,15 +23,12 @@ export default function AboutPage() {
       transition={{ duration: 0.6 }}
       style={{ width: '100%', minHeight: '100vh', background: '#f4efe4' }}
     >
-      <Helmet>
-        <title>Nosotros — Agencia Digital en Monterrey | Persuasivo</title>
-        <meta name="description" content="Persuasivo es una agencia digital en Monterrey especializada en Meta Ads, Google Ads y desarrollo web. Conoce quién está detrás y cómo trabajamos." />
-        <link rel="canonical" href="https://www.persuasivo.mx/nosotros" />
-        <meta property="og:title" content="Nosotros | Persuasivo — Agencia Digital Monterrey" />
-        <meta property="og:description" content="Hacemos que tu negocio crezca en internet. Meta Ads, Google Ads, desarrollo web y redes sociales." />
-        <meta property="og:url" content="https://www.persuasivo.mx/nosotros" />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      <Seo
+        title="Quiénes somos: Abraham Garza y Persuasivo, Monterrey"
+        description="Persuasivo es una agencia de marketing digital en Monterrey. Conoce a Abraham Garza, quién hace el trabajo y cómo trabajamos."
+        path="/nosotros"
+        crumbs={[['Nosotros', '/nosotros']]}
+      />
 
       <div className="pp-page">
         <div className="pp-sheet">

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../Seo';
 import Footer from '../Navigation/Footer';
 import { postLead } from '../Comanda/submitLead';
 import { track } from '../../data/analytics';
@@ -39,11 +39,11 @@ export default function BookConsultation() {
 
   return (
     <div style={{ width: '100%', minHeight: '100vh', background: '#e6e2d9' }}>
-      <Helmet>
-        <title>Diagnóstico gratis de 30 minutos | Persuasivo</title>
-        <meta name="description" content="Pide una llamada de 30 minutos sin costo. Revisamos cómo consigues clientes hoy y te decimos por dónde empezar." />
-        <link rel="canonical" href="https://www.persuasivo.mx/consulta-gratis" />
-      </Helmet>
+      <Seo
+        title="Diagnóstico gratis de 30 minutos | Persuasivo"
+        description="Pide una llamada de 30 minutos sin costo. Revisamos cómo consigues clientes hoy y te decimos por dónde empezar."
+        path="/consulta-gratis"
+      />
 
       <div className="cm-page">
         <div className="cm-wrap cm-single">

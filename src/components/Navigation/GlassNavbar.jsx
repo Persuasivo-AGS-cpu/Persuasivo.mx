@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { waLink } from '../../data/contact';
 
 const navItems = [
@@ -39,10 +39,7 @@ export default function GlassNavbar() {
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+      <nav
         style={{
           position: 'fixed',
           top: 0,
@@ -162,7 +159,7 @@ export default function GlassNavbar() {
             }} />
           </div>
         </button>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Full-Screen Menu */}
       <AnimatePresence>

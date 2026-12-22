@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { searchQuery } from '../../data/searchPage';
 
 // La búsqueda "se escribe sola". Con movimiento reducido aparece completa.

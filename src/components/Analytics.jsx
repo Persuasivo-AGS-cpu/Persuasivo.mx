@@ -5,7 +5,9 @@ import { GA_ID, getConsent, saveConsent, startAnalytics, track } from '../data/a
 // Aviso de medición, visitas por página y clics a WhatsApp, correo y teléfono.
 export default function Analytics() {
   const { pathname } = useLocation();
-  const [consent, setConsent] = useState(getConsent);
+  const [consent, setConsent] = useState('pendiente'); // se lee ya en el navegador
+
+  useEffect(() => { setConsent(getConsent()); }, []);
 
   useEffect(() => {
     if (!GA_ID || consent !== 'si') return undefined;

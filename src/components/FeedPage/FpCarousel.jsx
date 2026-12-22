@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import Post from './Post';
 import { feedCarousel } from '../../data/feedPage';
 

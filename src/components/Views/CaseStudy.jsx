@@ -1,9 +1,10 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { m as motion } from 'framer-motion';
+import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import NotFound from './NotFound';
+import Img from '../Img';
 import { getProjectBySlug, caseStudies } from '../../data/caseStudiesData';
 
 export default function CaseStudy() {
@@ -30,12 +31,14 @@ export default function CaseStudy() {
     <motion.div key={`case-${slug}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}
       style={{ width: '100%', minHeight: '100vh', background: 'var(--bg-void)' }}>
 
-      <Helmet>
-        <title>{`${project.title}: ${project.metric} | Persuasivo`}</title>
-        <meta name="description" content={`${project.metric}. ${project.challenge.split('. ')[0].replace(/\.$/, '')}.`} />
-        <link rel="canonical" href={`https://www.persuasivo.mx/work/${project.slug}`} />
-        <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
-      </Helmet>
+      <Seo
+        title={`${project.title}: ${project.metric} | Persuasivo`}
+        description={`${project.metric}. ${project.challenge.split('. ')[0].replace(/\.$/, '')}.`}
+        path={`/work/${project.slug}`}
+        crumbs={[['Servicios', '/servicios'], [project.title, `/work/${project.slug}`]]}
+      >
+        <JsonLd data={schemaMarkup} />
+      </Seo>
 
       {/* Encabezado: el texto va arriba y la captura debajo, nunca encimados */}
       <header style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: 'clamp(6.5rem, 14vh, 9rem) clamp(1.25rem, 4vw, 2rem) 2.5rem' }}>
@@ -51,7 +54,7 @@ export default function CaseStudy() {
       {project.img && (
         <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 2rem)' }}>
           <div style={{ background: 'var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: 'clamp(1.25rem, 4vw, 3rem) 1.25rem 0', overflow: 'hidden' }}>
-            <img src={project.img} alt={`Pantalla del proyecto ${project.title}`}
+            <Img sizes="(max-width: 420px) 90vw, 380px" fetchPriority="high" src={project.img} alt={`Pantalla del proyecto ${project.title}`}
               style={{ display: 'block', width: '100%', maxWidth: '380px', height: 'clamp(300px, 55vh, 540px)', margin: '0 auto', objectFit: 'cover', objectPosition: 'top center', borderRadius: '24px 24px 0 0', boxShadow: '0 10px 40px rgba(0, 0, 0, 0.15)' }} />
           </div>
         </div>

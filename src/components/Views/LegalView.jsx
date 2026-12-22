@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { m as motion } from 'framer-motion';
+import Seo from '../Seo';
 import Footer from '../Navigation/Footer';
 
 const legalDocs = {
@@ -63,7 +63,7 @@ const legalDocs = {
   }
 };
 
-export default function LegalView({ setView, docType }) {
+export default function LegalView({ docType }) {
   const doc = legalDocs[docType];
 
   return (
@@ -83,11 +83,7 @@ export default function LegalView({ setView, docType }) {
         flexDirection: 'column'
       }}
     >
-      <Helmet>
-        <title>{`${doc.title} | Persuasivo`}</title>
-        <meta name="description" content={doc.description} />
-        <link rel="canonical" href={`https://www.persuasivo.mx/legal/${doc.path}`} />
-      </Helmet>
+      <Seo title={`${doc.title} | Persuasivo`} description={doc.description} noindex />
 
       <style>{`
         ::-webkit-scrollbar { width: 0px; } 
@@ -130,7 +126,7 @@ export default function LegalView({ setView, docType }) {
         </motion.div>
       </div>
 
-      <Footer setView={setView} />
+      <Footer />
     </motion.div>
   );
 }

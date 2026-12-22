@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 // Cada bloque "se imprime": aparece con un leve desenfoque que se enfoca. Con movimiento reducido ya está puesto.
 export default function PpReveal({ children, delay = 0, ...rest }) {

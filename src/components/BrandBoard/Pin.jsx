@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 // Tarjeta pegada que "cae" con spring y queda ligeramente rotada. Con movimiento reducido aparece ya puesta.
 export default function Pin({ as = 'div', rotate = 0, delay = 0, note = false, className = '', style, children, ...rest }) {

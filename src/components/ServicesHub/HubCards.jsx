@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import HubMini from './HubMini';
 import { hubServices, hubGoals, hubGoalsCopy } from '../../data/hub';
 

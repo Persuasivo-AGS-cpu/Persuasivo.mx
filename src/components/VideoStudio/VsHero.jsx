@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { videoHero, VIDEO_WA } from '../../data/videoStudio';
 
 const pad = (n) => String(n).padStart(2, '0');

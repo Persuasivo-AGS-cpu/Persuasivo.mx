@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { videoTracks, videoMonths, videoClips, videoExample } from '../../data/videoStudio';
 
 export default function VsTimeline() {

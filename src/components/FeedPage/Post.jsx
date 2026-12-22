@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 // true dentro de la ventana: el post aparece ya puesto, sin animación de entrada.
 export const InstantContext = createContext(false);

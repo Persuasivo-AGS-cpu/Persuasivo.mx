@@ -1,3 +1,8 @@
+/* Letras propias (licencia OFL, ver src/assets/fonts). Solo las que usa esta hoja. */
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url('../../assets/fonts/caveat-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/caveat-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Patrick Hand'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/patrick-hand-latin-400-normal.woff2') format('woff2'); }
+
 .sk-page {
   --ink: #1b1b1b; --pen: #d6303c; --hi: #E0FF31;
   background: #fff; color: var(--ink); min-height: 100vh;

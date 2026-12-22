@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { m as motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import Seo from '../Seo';
 import ABVoiceInput from './ABVoiceInput';
 
 const defaultData = {
@@ -28,7 +29,8 @@ const defaultData = {
   honeypot: '' // Anti-bot trap field
 };
 
-export default function ClientOnboarding({ setView }) {
+export default function ClientOnboarding() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const autoAdvanceTimeout = useRef(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -171,11 +173,7 @@ export default function ClientOnboarding({ setView }) {
 
   return (
     <div className="onboarding-safe-wrapper">
-      <Helmet>
-        <title>Inicio de Proyecto | Persuasivo</title>
-        {/* Anti-Bot Google Indexing Protection */}
-        <meta name="robots" content="noindex, nofollow, noarchive" />
-      </Helmet>
+      <Seo title="Inicio de proyecto | Persuasivo" description="Formulario para iniciar tu proyecto con Persuasivo." noindex />
 
       {/* Background cinematic lights */}
       <div style={{ position: 'absolute', top: '20%', left: '30%', width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(224,255,49,0.05) 0%, transparent 60%)', filter: 'blur(60px)', zIndex: 0 }} />
@@ -645,7 +643,7 @@ export default function ClientOnboarding({ setView }) {
                 ¡Información Recibida!
               </h2>
               <p style={{ color: 'var(--text-muted)', fontSize: '1.2rem', marginBottom: '3rem' }}>Tu información ha sido enviada de manera encriptada y segura directamente al equipo de Consultoría y Diseño de Persuasivo. Comenzaremos a forjar tu proyecto de inmediato.</p>
-              <button onClick={() => setView('agency')} style={{ background: 'var(--border-subtle)', border: '1px solid var(--border-strong)', color: 'var(--text-primary)', padding: '1rem 3rem', borderRadius: '100px', fontWeight: 600, fontSize: '1rem', cursor: 'pointer' }}>
+              <button onClick={() => navigate('/')} style={{ background: 'var(--border-subtle)', border: '1px solid var(--border-strong)', color: 'var(--text-primary)', padding: '1rem 3rem', borderRadius: '100px', fontWeight: 600, fontSize: '1rem', cursor: 'pointer' }}>
                 Volver a Persuasivo
               </button>
             </motion.div>

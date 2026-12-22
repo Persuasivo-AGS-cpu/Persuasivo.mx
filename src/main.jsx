@@ -1,16 +1,24 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
+import { findPage } from './pages.jsx'
 import './index.css'
-import { ThemeProvider } from './components/Context/ThemeProvider.jsx'
 
-// Cada página declara su propia descripción; la de index.html es solo para lectores sin JavaScript.
-document.querySelector('meta[name="description"][data-static]')?.remove()
-
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <React.StrictMode>
-    <ThemeProvider>
+    <BrowserRouter>
       <App />
-    </ThemeProvider>
-  </React.StrictMode>,
+    </BrowserRouter>
+  </React.StrictMode>
 )
+
+if (root.hasChildNodes() && !root.dataset.static) {
+  // La página ya viene completa: React solo la vuelve interactiva.
+  findPage(window.location.pathname).View.preload().then(() => hydrateRoot(root, app))
+} else {
+  // Desarrollo local y 404.html, que se sirve para cualquier dirección inexistente.
+  document.head.querySelectorAll('title, meta[property], meta[name]:not([name="viewport"]), link[rel="canonical"]').forEach((el) => el.remove())
+  createRoot(root).render(app)
+}
