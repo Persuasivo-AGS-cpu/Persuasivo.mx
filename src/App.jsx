@@ -1,39 +1,47 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 
 import GlassNavbar from './components/Navigation/GlassNavbar';
+import WhatsAppButton from './components/WhatsAppButton';
 import AgencyHome from './components/Views/AgencyHome';
 
-// Rutas fuera de la home se cargan on-demand para reducir el bundle inicial
-const ArcadeCabinet = lazy(() => import('./components/ArcadeCabinet'));
+// Cada página se descarga al visitarla; solo el inicio va en la carga inicial.
+const CaseStudy = lazy(() => import('./components/Views/CaseStudy'));
+const ExpertiseHub = lazy(() => import('./components/Views/ExpertiseHub'));
+const AboutPage = lazy(() => import('./components/Views/AboutPage'));
 const ContactFlow = lazy(() => import('./components/Views/ContactFlow'));
 const LegalView = lazy(() => import('./components/Views/LegalView'));
 const ServiceTraffic = lazy(() => import('./components/Views/ServiceTraffic'));
 const ServiceAuthority = lazy(() => import('./components/Views/ServiceAuthority'));
 const ServiceEcosystems = lazy(() => import('./components/Views/ServiceEcosystems'));
+const ServiceContent = lazy(() => import('./components/Views/ServiceContent'));
+const ServiceBranding = lazy(() => import('./components/Views/ServiceBranding'));
 const ClientOnboarding = lazy(() => import('./components/Views/ClientOnboarding'));
+const VerticalLanding = lazy(() => import('./components/Views/VerticalLanding'));
+const BlogIndex = lazy(() => import('./components/Views/BlogIndex'));
+const BlogPost = lazy(() => import('./components/Views/BlogPost'));
+const BookConsultation = lazy(() => import('./components/Views/BookConsultation'));
+const ArcadeCabinet = lazy(() => import('./components/ArcadeCabinet'));
+const LeadMagnet = lazy(() => import('./components/Views/LeadMagnet'));
 
-function RouteFallback() {
-  return (
-    <div style={{ width: '100%', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#EDE7D8' }}>
-      <div style={{ width: '32px', height: '32px', border: '3px solid #D9D2C2', borderTop: '3px solid #D6531D', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
-      <style>{`@keyframes spin { 100% { transform: rotate(360deg); } }`}</style>
-    </div>
-  );
-}
+const RouteFallback = () => <div style={{ minHeight: '100vh' }} />;
 
 function AppContent() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Adapter function to maintain legacy compatibility across all components
+  // Legacy adapter — kept for backward compatibility in existing components
   const setView = (viewName) => {
     const routeMap = {
       landing: '/',
       agency: '/',
+      home: '/',
       contact: '/contacto',
+      contacto: '/contacto',
+      servicios: '/servicios',
+      nosotros: '/nosotros',
       arcade: '/arcade',
       privacy: '/legal/privacidad',
       terms: '/legal/terminos',
@@ -45,146 +53,198 @@ function AppContent() {
     navigate({ pathname: routeMap[viewName] || '/', search: location.search });
   };
 
-  // Reverse mapping for Navbar active state indicator
-  let activeViewId = 'landing';
-  if (location.pathname === '/contacto') activeViewId = 'contact';
-  else if (location.pathname !== '/') activeViewId = null; // Deep pages (servicios, legal, arcade) show no active tab
+  // Global Schema.org — expanded for LLM/AEO
+  const globalSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.persuasivo.mx/#organization",
+        "name": "Persuasivo",
+        "alternateName": "Persuasivo.mx",
+        "url": "https://www.persuasivo.mx",
+        "logo": "https://www.persuasivo.mx/favicon.svg",
+        "image": "https://www.persuasivo.mx/og-image.jpg",
+        "description": "Agencia creativa en Monterrey especializada en desarrollo web con React, Google Ads y Meta Ads de alto rendimiento y copywriting de conversión. Generamos +215% más leads calificados para nuestros clientes.",
+        "priceRange": "$$-$$$",
+        "telephone": "+528110802911",
+        "email": "hola@persuasivo.mx",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Monterrey",
+          "addressRegion": "Nuevo León",
+          "addressCountry": "MX"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "25.6866",
+          "longitude": "-100.3161"
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "México" },
+          { "@type": "Country", "name": "Estados Unidos" }
+        ],
+        "knowsAbout": [
+          "Desarrollo Web con React",
+          "Next.js",
+          "Google Ads",
+          "Meta Ads",
+          "Copywriting de Conversión",
+          "SEO Técnico",
+          "Diseño UI/UX",
+          "Framer Motion",
+          "Embudos de Venta",
+          "Branding Digital"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios Persuasivo",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Desarrollo Web con React",
+                "description": "Sitios web de alto rendimiento con React, Next.js y Vite. Desde $35,000 MXN.",
+                "url": "https://www.persuasivo.mx/servicios/ecosistemas"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Google Ads y Meta Ads — Pauta Digital",
+                "description": "Campañas de adquisición en Google Ads y Meta Ads (ROI documentado de 12X en Meta). Meta Ads desde $15,000 MXN/mes.",
+                "url": "https://www.persuasivo.mx/servicios/trafico"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Copywriting & Gestión de Redes",
+                "description": "Estrategia de contenido y gestión de redes sociales. Desde $12,000 MXN/mes.",
+                "url": "https://www.persuasivo.mx/servicios/autoridad"
+              }
+            }
+          ]
+        },
+        "sameAs": [
+          "https://www.instagram.com/persuasivo.mx/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.persuasivo.mx/#website",
+        "url": "https://www.persuasivo.mx",
+        "name": "Persuasivo",
+        "publisher": { "@id": "https://www.persuasivo.mx/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué servicios ofrece la agencia Persuasivo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Persuasivo ofrece tres servicios principales: 1) Desarrollo de Sitios Web de alto rendimiento con React y Next.js (desde $35,000 MXN). 2) Google Ads y Meta Ads para pauta publicitaria (ROI documentado de 12X en Meta; Meta Ads desde $15,000 MXN/mes). 3) Copywriting y Gestión de Redes Sociales para construir autoridad de marca (desde $12,000 MXN/mes)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto cuesta un sitio web profesional con Persuasivo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Los proyectos de desarrollo web comienzan desde $35,000 MXN para landing pages de alta conversión y desde $75,000 MXN para sitios web corporativos multipágina. El precio final depende de la complejidad, número de páginas e integraciones requeridas. Incluye estrategia, diseño, desarrollo, copywriting y optimización SEO."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué tecnología utiliza Persuasivo para el desarrollo web?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Utilizamos React, Next.js y Vite — las mismas tecnologías que usan empresas como Netflix, Airbnb y Shopify. No usamos WordPress ni plantillas. Cada proyecto se construye desde cero para garantizar velocidad, seguridad y rendimiento óptimo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde está ubicada la agencia Persuasivo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Persuasivo está ubicada en Monterrey, Nuevo León, México. Atendemos clientes en todo México, LATAM y el mercado hispano en Estados Unidos. Operamos de forma remota con herramientas de colaboración en tiempo real."
+            }
+          }
+        ]
+      }
+    ]
+  };
 
   return (
-    <main style={{ width: '100%', minHeight: '100vh', overflowX: 'hidden', background: '#EDE7D8', color: '#1A1815' }}>
-      
-      {/* Global Meta Data base */}
-        <Helmet>
-          <title>Persuasivo | Arquitectura Digital de Alto Rendimiento</title>
-          <meta name="description" content="Agencia creativa especializada en desarrollo de Sitios Web de alta conversión, Copywriting y Meta Ads." />
-          <link rel="canonical" href={`https://www.persuasivo.mx${location.pathname}`} />
+    <main style={{ width: '100%', minHeight: '100vh', overflowX: 'clip', background: 'var(--bg-void)', color: 'var(--text-primary)' }}>
+      <Helmet>
+        <title>Persuasivo | Agencia Creativa — Desarrollo Web, Google Ads, Meta Ads & Copywriting</title>
+        <meta name="description" content="Agencia creativa en Monterrey especializada en desarrollo web con React, Google Ads y Meta Ads de alto rendimiento y copywriting de conversión." />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta charSet="utf-8" />
+        <html lang="es" />
+        <script type="application/ld+json">{JSON.stringify(globalSchema)}</script>
+      </Helmet>
 
-          {/* Open Graph / Social Share */}
-          <meta property="og:type" content="website" />
-          <meta property="og:site_name" content="Persuasivo" />
-          <meta property="og:title" content="Persuasivo | Arquitectura Digital de Alto Rendimiento" />
-          <meta property="og:description" content="Agencia creativa especializada en desarrollo de Sitios Web de alta conversión, Copywriting y Meta Ads." />
-          <meta property="og:url" content={`https://www.persuasivo.mx${location.pathname}`} />
-          <meta property="og:image" content="https://www.persuasivo.mx/og-cover.png" />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta property="og:locale" content="es_MX" />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content="Persuasivo | Arquitectura Digital de Alto Rendimiento" />
-          <meta name="twitter:description" content="Agencia creativa especializada en desarrollo de Sitios Web de alta conversión, Copywriting y Meta Ads." />
-          <meta name="twitter:image" content="https://www.persuasivo.mx/og-cover.png" />
-
-          <script type="application/ld+json">
-            {`
-              {
-                "@context": "https://schema.org",
-                "@graph": [
-                  {
-                    "@type": "ProfessionalService",
-                    "name": "Persuasivo",
-                    "url": "https://www.persuasivo.mx",
-                    "logo": "https://www.persuasivo.mx/favicon.svg",
-                    "description": "Agencia creativa especializada en desarrollo de Sitios Web de alta conversión, Copywriting y Meta Ads.",
-                    "areaServed": "MX",
-                    "knowsAbout": ["Desarrollo Web", "React", "Meta Ads", "Copywriting", "SEO"]
-                  },
-                  {
-                    "@type": "FAQPage",
-                    "mainEntity": [
-                      {
-                        "@type": "Question",
-                        "name": "¿Qué servicios ofrece la agencia Persuasivo?",
-                        "acceptedAnswer": {
-                          "@type": "Answer",
-                          "text": "Persuasivo ofrece tres servicios principales: 1) Desarrollo de Sitios Web de alto rendimiento y alta conversión. 2) Meta Ads para pauta publicitaria estructurada. 3) Gestión de Redes y Copywriting para construir autoridad de marca."
-                        }
-                      },
-                      {
-                        "@type": "Question",
-                        "name": "¿Qué tecnología utiliza Persuasivo para el desarrollo web?",
-                        "acceptedAnswer": {
-                          "@type": "Answer",
-                          "text": "Utilizamos arquitecturas modernas como ReactJS, ecosistemas nativos de vanguardia y estéticas de Silicon Valley para garantizar tiempos de carga cero y máxima accesibilidad (AEO/SEO)."
-                        }
-                      },
-                      {
-                        "@type": "Question",
-                        "name": "¿Por qué elegir a Persuasivo como agencia creativa?",
-                        "acceptedAnswer": {
-                          "@type": "Answer",
-                          "text": "No reciclamos plantillas viejas. Fusionamos diseño de élite con tecnología para crear ecosistemas que posicionan a tu marca como líder, ahuyentando clientes que compiten por precio."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            `}
-          </script>
-        </Helmet>
-
-      {/* Persistent Global Navigation */}
-      <GlassNavbar currentView={activeViewId} setCurrentView={setView} />
+      <GlassNavbar />
+      <WhatsAppButton />
 
       <AnimatePresence mode='wait'>
-        <Suspense fallback={<RouteFallback />}>
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<AgencyHome setView={setView} />} />
-
-          {/* Ruta anterior conservada como redirect por SEO/backlinks ya indexados */}
-          <Route path="/agencia" element={<Navigate to="/" replace />} />
-
+        <Suspense fallback={<RouteFallback />} key={location.pathname}>
+        <Routes location={location}>
+          {/* Core Pages */}
+          <Route path="/" element={<AgencyHome />} />
+          <Route path="/work" element={<Navigate to="/servicios" replace />} />
+          <Route path="/work/:slug" element={<CaseStudy />} />
+          <Route path="/servicios" element={<ExpertiseHub />} />
+          <Route path="/nosotros" element={<AboutPage />} />
           <Route path="/contacto" element={<ContactFlow setView={setView} />} />
+          <Route path="/consulta-gratis" element={<BookConsultation />} />
+          {/* Content Surface (Blog & Lead Magnets) */}
+          <Route path="/blog" element={<BlogIndex setView={setView} />} />
+          <Route path="/blog/:slug" element={<BlogPost setView={setView} />} />
+          <Route path="/recursos/checklist" element={<LeadMagnet />} />
 
-          {/* Deep Funnel SEO Pages */}
+          {/* Deep Service Pages */}
           <Route path="/servicios/trafico" element={<ServiceTraffic setView={setView} />} />
-
           <Route path="/servicios/autoridad" element={<ServiceAuthority setView={setView} />} />
-
           <Route path="/servicios/ecosistemas" element={<ServiceEcosystems setView={setView} />} />
+          <Route path="/contenido" element={<ServiceContent />} />
+          <Route path="/servicios/branding" element={<ServiceBranding />} />
 
+          {/* Legal */}
           <Route path="/legal/privacidad" element={<LegalView setView={setView} docType="privacy" />} />
           <Route path="/legal/terminos" element={<LegalView setView={setView} docType="terms" />} />
           <Route path="/legal/cookies" element={<LegalView setView={setView} docType="cookies" />} />
 
-          {/* Core App / Agency Flow (Zero Friction Onboarding) */}
+          {/* Programmatic SEO */}
+          <Route path="/soluciones/:id" element={<VerticalLanding type="vertical" setView={setView} />} />
+          <Route path="/agencia-marketing/:id" element={<VerticalLanding type="local" setView={setView} />} />
+
+          {/* Onboarding */}
           <Route path="/onboarding" element={
-            <motion.div 
-               key="onboarding"
-               initial={{ opacity: 0 }}
-               animate={{ opacity: 1 }}
-               exit={{ opacity: 0, filter: 'blur(5px)' }}
-               transition={{ duration: 0.8 }}
-            >
+            <motion.div key="onboarding" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }}>
               <ClientOnboarding setView={setView} />
             </motion.div>
           } />
 
-          {/* Special Arcade Route */}
+          {/* Arcade */}
           <Route path="/arcade" element={
-            <motion.div 
-              key="arcade"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, y: 50, filter: 'blur(5px)' }}
+            <motion.div key="arcade" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-              style={{
-                width: '100%',
-                height: '100vh',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: 'radial-gradient(circle at center, #111111 0%, #050505 80%)',
-                position: 'relative'
-              }}
-            >
-              <Helmet>
-                 <title>Jugar Arcade | Zero Fricción - Persuasivo</title>
-              </Helmet>
+              style={{ width: '100%', height: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'radial-gradient(circle at center, #111 0%, #050505 80%)', position: 'relative' }}>
+              <Helmet><title>Jugar Arcade | Zero Fricción — Persuasivo</title></Helmet>
               <ArcadeCabinet />
             </motion.div>
           } />
+
+          {/* Legacy redirect */}
+          <Route path="/agencia" element={<AgencyHome />} />
         </Routes>
         </Suspense>
       </AnimatePresence>

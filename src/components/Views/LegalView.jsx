@@ -71,42 +71,41 @@ export default function LegalView({ setView, docType }) {
         height: '100vh',
         overflowY: 'auto',
         overflowX: 'hidden',
-        background: '#EDE7D8',
+        background: '#050505',
         display: 'flex',
         flexDirection: 'column'
       }}
     >
       <style>{`
-        ::-webkit-scrollbar { width: 0px; }
+        ::-webkit-scrollbar { width: 0px; } 
         .legal-content h3 {
-          color: #1A1815;
-          font-family: 'Oswald', sans-serif;
-          font-size: 1.3rem;
-          font-weight: 600;
+          color: var(--text-primary);
+          font-size: 1.4rem;
+          font-weight: 800;
           margin: 3rem 0 1rem 0;
-          letter-spacing: -0.01em;
+          letter-spacing: -0.02em;
         }
         .legal-content p {
-          color: #6B6459;
-          font-size: 1.05rem;
+          color: var(--text-secondary);
+          font-size: 1.1rem;
           line-height: 1.8;
           margin-bottom: 1.5rem;
         }
       `}</style>
-
+      
       <div style={{ flex: 1, padding: '15vh 5vw 10vh 5vw', display: 'flex', justifyContent: 'center' }}>
-        <motion.div
+        <motion.div 
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           style={{ width: '100%', maxWidth: '800px' }}
         >
           {/* Header del Documento */}
-          <div style={{ borderBottom: '1px solid #D9D2C2', paddingBottom: '2rem', marginBottom: '3rem' }}>
-            <h1 style={{ fontFamily: "'Oswald', sans-serif", fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', fontWeight: 700, color: '#1A1815', letterSpacing: '-0.01em', margin: 0 }}>
+          <div style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '2rem', marginBottom: '3rem' }}>
+            <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 900, color: 'var(--text-primary)', letterSpacing: '-0.04em', margin: 0 }}>
               {doc.title}
             </h1>
-            <p style={{ color: '#D6531D', marginTop: '1rem', fontFamily: "'IBM Plex Mono', monospace", fontWeight: 600, fontSize: '0.85rem', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+            <p style={{ color: 'var(--neon)', marginTop: '1rem', fontWeight: 600, fontSize: '0.9rem', letterSpacing: '1px', textTransform: 'uppercase' }}>
               {doc.lastUpdated}
             </p>
           </div>

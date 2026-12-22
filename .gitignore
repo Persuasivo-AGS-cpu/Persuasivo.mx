@@ -4,4 +4,6 @@ dist/
 .env.local
 *.local
 .DS_Store
+src_backup_*
+.claude/
 lighthouse-report.json
