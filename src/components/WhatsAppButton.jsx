@@ -1,6 +1,12 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
+
+// En los formularios se oculta: tapaba campos en celular y ahí ya hay un botón de WhatsApp.
+const FORM_PAGES = ['/contacto', '/consulta-gratis', '/onboarding'];
 
 export default function WhatsAppButton() {
+  const { pathname } = useLocation();
+  if (FORM_PAGES.includes(pathname)) return null;
   return (
     <a
       href="https://wa.me/528110802911?text=Hola%2C%20me%20interesa%20una%20cotización"

@@ -1,8 +1,9 @@
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import Footer from '../Navigation/Footer';
+import NotFound from './NotFound';
 import { getProjectBySlug, caseStudies } from '../../data/caseStudiesData';
 
 export default function CaseStudy() {
@@ -11,7 +12,7 @@ export default function CaseStudy() {
 
   React.useEffect(() => { window.scrollTo({ top: 0 }); }, [slug]);
 
-  if (!project) return <Navigate to="/servicios" replace />;
+  if (!project) return <NotFound />;
 
   const relatedProjects = caseStudies.filter(p => p.category === project.category && p.id !== project.id).slice(0, 2);
 
@@ -22,13 +23,7 @@ export default function CaseStudy() {
     "description": project.challenge,
     "creator": { "@type": "Organization", "name": "Persuasivo", "url": "https://www.persuasivo.mx" },
     "about": project.industry,
-    ...(project.href && { "url": project.href }),
-    "review": {
-      "@type": "Review",
-      "reviewBody": project.quote,
-      "author": { "@type": "Organization", "name": project.clientName },
-      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-    }
+    ...(project.href && { "url": project.href })
   };
 
   return (
@@ -36,33 +31,38 @@ export default function CaseStudy() {
       style={{ width: '100%', minHeight: '100vh', background: 'var(--bg-void)' }}>
 
       <Helmet>
-        <title>{project.title} — Caso de Éxito | Persuasivo</title>
-        <meta name="description" content={`${project.metric} — ${project.challenge?.substring(0, 140)}...`} />
+        <title>{`${project.title}: ${project.metric} | Persuasivo`}</title>
+        <meta name="description" content={`${project.metric}. ${project.challenge.split('. ')[0].replace(/\.$/, '')}.`} />
         <link rel="canonical" href={`https://www.persuasivo.mx/work/${project.slug}`} />
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 
-      {/* Hero Image */}
-      <div style={{ position: 'relative', width: '100%', height: '50vh', minHeight: '350px', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', backgroundImage: `url(${project.img})`, backgroundSize: 'cover', backgroundPosition: 'top center', opacity: 0.5 }} />
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: 'linear-gradient(to top, var(--bg-void) 0%, transparent 50%)' }} />
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '3rem 2rem', maxWidth: 'var(--container-max)', margin: '0 auto' }}>
-          <Link to="/servicios" style={{ color: 'var(--text-muted)', textDecoration: 'none', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-            ← Volver a servicios
-          </Link>
-          <span style={{ display: 'inline-block', padding: '0.2rem 0.75rem', border: '1px solid var(--border-medium)', borderRadius: 'var(--radius-full)', color: 'var(--text-secondary)', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px' }}>{project.categoryLabel}</span>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 900, color: 'var(--text-primary)', letterSpacing: '-0.04em', lineHeight: 1.05, margin: '1rem 0' }}>
-            {project.title}
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>{project.industry}</p>
+      {/* Encabezado: el texto va arriba y la captura debajo, nunca encimados */}
+      <header style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: 'clamp(6.5rem, 14vh, 9rem) clamp(1.25rem, 4vw, 2rem) 2.5rem' }}>
+        <Link to="/servicios" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem', display: 'inline-flex', marginBottom: '1.5rem' }}>
+          ← Volver a servicios
+        </Link>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>{project.categoryLabel} · {project.industry}</p>
+        <h1 style={{ fontSize: 'clamp(2.8rem, 7vw, 5rem)', fontWeight: 400, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: '0.75rem 0' }}>
+          {project.title}
+        </h1>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem' }}>{project.metric}</p>
+      </header>
+      {project.img && (
+        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 2rem)' }}>
+          <div style={{ background: 'var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: 'clamp(1.25rem, 4vw, 3rem) 1.25rem 0', overflow: 'hidden' }}>
+            <img src={project.img} alt={`Pantalla del proyecto ${project.title}`}
+              style={{ display: 'block', width: '100%', maxWidth: '380px', height: 'clamp(300px, 55vh, 540px)', margin: '0 auto', objectFit: 'cover', objectPosition: 'top center', borderRadius: '24px 24px 0 0', boxShadow: '0 10px 40px rgba(0, 0, 0, 0.15)' }} />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Content */}
       <div style={{ maxWidth: '900px', margin: '0 auto', padding: '4rem 2rem' }}>
         {/* Metrics Strip */}
+        {project.results?.length > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1.5rem', marginBottom: '4rem' }}>
-          {project.results?.map((r, i) => (
+          {project.results.map((r, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1, duration: 0.5 }}
               style={{ background: 'var(--bg-card)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
               <p style={{ color: 'var(--text-primary)', fontSize: '2.5rem', fontWeight: 900, margin: 0, letterSpacing: '-0.03em', fontFamily: 'var(--font-display)' }}>{r.value}</p>
@@ -70,6 +70,7 @@ export default function CaseStudy() {
             </motion.div>
           ))}
         </div>
+        )}
 
         {/* Content Sections (Rich Text) or Legacy Challenge/Solution */}
         {project.contentSections ? (
@@ -110,10 +111,12 @@ export default function CaseStudy() {
         </div>
 
         {/* Testimonial */}
+        {project.quote && project.clientName && (
         <blockquote style={{ background: 'var(--bg-card)', border: '1px solid var(--border-medium)', borderLeft: '4px solid var(--text-primary)', padding: '2.5rem', borderRadius: 'var(--radius-lg)', marginBottom: '3rem' }}>
           <p style={{ color: 'var(--text-primary)', fontSize: '1.2rem', lineHeight: 1.7, fontStyle: 'italic', margin: 0 }}>"{project.quote}"</p>
           <footer style={{ color: 'var(--text-secondary)', fontWeight: 700, fontSize: '0.9rem', marginTop: '1.5rem' }}>— {project.clientName}</footer>
         </blockquote>
+        )}
 
         {/* Live Link */}
         {project.href && (
@@ -152,7 +155,7 @@ export default function CaseStudy() {
       {/* Bottom CTA */}
       <section style={{ padding: '5rem 2rem', textAlign: 'center', background: 'var(--bg-deep)', borderTop: '1px solid var(--border-subtle)' }}>
         <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 900, color: 'var(--text-primary)', letterSpacing: '-0.03em', marginBottom: '1.5rem' }}>
-          ¿Quieres resultados similares?
+          ¿Tienes un proyecto parecido?
         </h2>
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link to="/contacto" style={{

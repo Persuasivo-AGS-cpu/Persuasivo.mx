@@ -80,7 +80,6 @@ export const searchPanel = {
   kind: 'Agencia de publicidad digital',
   place: 'Monterrey, N.L.',
   metrics: svc.metrics, // [{ value, label }]
-  metricsNote: 'Resultados documentados en campañas de Meta Ads.',
   rows: [
     ['Inversión', 'Meta Ads desde $15,000 MXN al mes, más el presupuesto publicitario. Google Ads se cotiza en el diagnóstico.'],
     ['Primeros leads', 'En Meta Ads suelen llegar entre la semana 2 y 3.'],
@@ -95,7 +94,7 @@ export const searchMore = {
     {
       url: 'persuasivo.mx › desarrollo-web',
       title: 'Una página web que convierte el tráfico que pagas',
-      desc: 'Páginas en React que cargan en menos de un segundo y convierten visitas en cotizaciones por WhatsApp.',
+      desc: 'Páginas rápidas, hechas a la medida, que convierten visitas en cotizaciones por WhatsApp.',
       to: '/servicios/ecosistemas',
     },
     {

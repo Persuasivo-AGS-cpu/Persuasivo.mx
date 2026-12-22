@@ -1,13 +1,13 @@
 import React, { useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { verticalsData, localData } from '../../data/verticalsData';
 import Footer from '../Navigation/Footer';
+import NotFound from './NotFound';
 
 export default function VerticalLanding({ type, setView }) {
   const { id } = useParams();
-  const navigate = useNavigate();
 
   // Determine which data dictionary to use
   const dataMap = type === 'local' ? localData : verticalsData;
@@ -17,35 +17,20 @@ export default function VerticalLanding({ type, setView }) {
     window.scrollTo(0, 0);
   }, [id]);
 
-  // Fallback if the route parameter doesn't match our data
-  if (!data) {
-    return (
-      <div style={{ padding: '20vh 5vw', textAlign: 'center', color: 'white', background: '#050505', minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem', color: 'var(--neon)' }}>Página no encontrada</h2>
-        <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>El recurso que buscas no está disponible actualmente.</p>
-        <div>
-          <button onClick={() => navigate('/')} style={{ padding: '1rem 2rem', background: 'var(--neon)', color: 'black', borderRadius: '50px', cursor: 'pointer', fontWeight: 'bold', border: 'none' }}>
-            Volver al Inicio
-          </button>
-        </div>
-      </div>
-    );
-  }
+  if (!data) return <NotFound />;
+
+  const url = `https://www.persuasivo.mx/${type === 'local' ? 'agencia-marketing' : 'soluciones'}/${id}`;
 
   // Schema.org Structured Data
+  // Un solo negocio en Monterrey que atiende otras zonas: no se declara una sucursal por ciudad.
   const schemaData = {
     "@context": "https://schema.org",
-    "@type": type === 'local' ? "LocalBusiness" : "ProfessionalService",
-    "name": `Persuasivo - ${data.title || data.city}`,
-    "url": `https://www.persuasivo.mx/${type === 'local' ? 'agencia-marketing' : 'soluciones'}/${id}`,
+    "@type": "Service",
+    "name": data.h1,
+    "url": url,
     "description": data.subtitle,
-    "telephone": "+528110802911",
-    "priceRange": "$$$",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": data.city || "Monterrey",
-      "addressCountry": "MX"
-    }
+    "provider": { "@id": "https://www.persuasivo.mx/#organization" },
+    "areaServed": data.city || "México"
   };
 
   // FAQ Schema (Great for ranking on 'People Also Ask')
@@ -77,10 +62,11 @@ export default function VerticalLanding({ type, setView }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#050505' }}
+      style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-void)' }}
     >
       <Helmet>
-        <title>{data.h1} | Persuasivo</title>
+        <title>{`${data.h1} | Persuasivo`}</title>
+        <link rel="canonical" href={url} />
         <meta name="description" content={data.subtitle} />
         <meta name="keywords" content={data.keyword} />
         
@@ -101,7 +87,7 @@ export default function VerticalLanding({ type, setView }) {
           <span>/</span>
           <span style={{ color: 'var(--text-secondary)' }}>{type === 'local' ? 'Local' : 'Soluciones'}</span>
           <span>/</span>
-          <span style={{ color: 'var(--neon)' }}>{data.city || data.title}</span>
+          <span style={{ color: 'var(--neon-text)' }}>{data.city || data.title}</span>
         </div>
       </div>
 
@@ -113,11 +99,11 @@ export default function VerticalLanding({ type, setView }) {
         alignItems: 'center', 
         padding: '25vh 5vw 15vh 5vw', 
         textAlign: 'center',
-        background: 'radial-gradient(ellipse at top, #151515 0%, #050505 80%)',
+        background: 'var(--bg-void)',
         borderBottom: '1px solid var(--border-subtle)'
       }}>
         <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6 }}>
-          <div style={{ display: 'inline-block', padding: '0.4rem 1rem', border: '1px solid rgba(224,255,49,0.3)', borderRadius: '50px', marginBottom: '2rem', color: 'var(--neon)', fontSize: '0.8rem', letterSpacing: '2px', textTransform: 'uppercase', background: 'rgba(224,255,49,0.05)' }}>
+          <div style={{ display: 'inline-block', padding: '0.4rem 1rem', border: '1px solid rgba(224,255,49,0.3)', borderRadius: '50px', marginBottom: '2rem', color: 'var(--neon-text)', fontSize: '0.8rem', letterSpacing: '2px', textTransform: 'uppercase', background: 'rgba(224,255,49,0.05)' }}>
             {type === 'local' ? `Marketing en ${data.city}` : `Soluciones para ${data.title}`}
           </div>
           
@@ -125,7 +111,7 @@ export default function VerticalLanding({ type, setView }) {
             {data.h1}
           </h1>
           
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.15rem', maxWidth: '700px', margin: '0 auto 3rem auto', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1.15rem', maxWidth: '700px', margin: '0 auto 3rem auto', lineHeight: 1.6 }}>
             {data.subtitle}
           </p>
 
@@ -152,13 +138,13 @@ export default function VerticalLanding({ type, setView }) {
               e.currentTarget.style.boxShadow = '0 10px 30px rgba(224, 255, 49, 0.2)';
             }}
           >
-            Agendar Diagnóstico Gratuito
+            Pedir diagnóstico gratis
           </Link>
         </motion.div>
       </section>
 
       {/* Specific Content Section */}
-      <section style={{ padding: '10vh 5vw', background: '#020202', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <section style={{ padding: '10vh 5vw', background: 'var(--bg-deep)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         
         {/* If Vertical: Show Benefits */}
         {type === 'vertical' && data.benefits && (
@@ -168,11 +154,11 @@ export default function VerticalLanding({ type, setView }) {
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
               {data.benefits.map((benefit, idx) => (
-                <div key={idx} style={{ background: 'rgba(255,255,255,0.02)', padding: '2.5rem', borderRadius: '16px', border: '1px solid var(--border-subtle)' }}>
+                <div key={idx} style={{ background: 'var(--bg-void)', padding: '2.5rem', borderRadius: '16px', border: '1px solid var(--border-subtle)' }}>
                   <div style={{ color: '#000', background: 'var(--neon)', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', fontWeight: 'bold', marginBottom: '1.5rem' }}>
                     {idx + 1}
                   </div>
-                  <p style={{ color: '#ddd', fontSize: '1.1rem', lineHeight: 1.6 }}>{benefit}</p>
+                  <p style={{ color: 'var(--text-primary)', fontSize: '1.1rem', lineHeight: 1.6 }}>{benefit}</p>
                 </div>
               ))}
             </div>
@@ -183,14 +169,14 @@ export default function VerticalLanding({ type, setView }) {
         {type === 'local' && (
           <div style={{ maxWidth: '1200px', width: '100%', marginBottom: '8rem', textAlign: 'center' }}>
             <h3 style={{ color: 'var(--text-primary)', fontSize: '2rem', marginBottom: '1.5rem', fontWeight: 800 }}>
-              Dominio Local en {data.city}
+              Qué hacemos para empresas de {data.city}
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', maxWidth: '800px', margin: '0 auto 4rem auto', lineHeight: 1.6 }}>
-              No importa si estás en corporativos de Valle Oriente o zonas industriales, implementamos embudos de adquisición que filtran prospectos de alto valor adquisitivo y eliminan los contactos basura.
+              Trabajamos con empresas de {data.city} desde Monterrey: estrategia, página web, contenido y anuncios con un mismo equipo.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem', textAlign: 'left' }}>
               {['Búsqueda Orgánica (SEO)', 'Pauta en Google Ads', 'Meta Ads Avanzado', 'Automatización de Leads'].map((service, i) => (
-                <div key={i} style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', borderLeft: '3px solid #E0FF31', borderRadius: '0 8px 8px 0' }}>
+                <div key={i} style={{ padding: '1.5rem', background: 'var(--bg-void)', borderLeft: '3px solid #E0FF31', borderRadius: '0 8px 8px 0' }}>
                   <div style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{service}</div>
                 </div>
               ))}
@@ -199,14 +185,14 @@ export default function VerticalLanding({ type, setView }) {
         )}
 
         {/* Universal Section: "El Costo de No Hacerlo Bien" */}
-        <div style={{ maxWidth: '1000px', width: '100%', background: 'linear-gradient(135deg, rgba(224,255,49,0.05) 0%, rgba(255,255,255,0.01) 100%)', border: '1px solid var(--neon-glow)', borderRadius: '24px', padding: '4rem', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-          <h3 style={{ color: 'var(--neon)', fontSize: '2rem', fontWeight: 800, marginBottom: '1.5rem' }}>
+        <div style={{ maxWidth: '1000px', width: '100%', background: 'linear-gradient(135deg, rgba(224,255,49,0.05) 0%, rgba(255,255,255,0.01) 100%)', border: '1px solid var(--neon-glow)', borderRadius: '24px', padding: 'clamp(2rem, 6vw, 4rem)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+          <h3 style={{ color: 'var(--neon-text)', fontSize: '2rem', fontWeight: 800, marginBottom: '1.5rem' }}>
             Deja de competir por precio.
           </h3>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', maxWidth: '700px', lineHeight: 1.6, marginBottom: '2rem' }}>
             Las empresas que lideran hoy no tienen necesariamente el mejor servicio; tienen el <strong>mejor sistema de adquisición</strong>. Nosotros construimos ese sistema para ti.
           </p>
-          <Link to="/consulta-gratis" style={{ display: 'inline-block', background: 'var(--text-primary)', color: '#000', padding: '1rem 2.5rem', borderRadius: '50px', textDecoration: 'none', fontWeight: 800, fontSize: '1rem' }}>
+          <Link to="/consulta-gratis" style={{ display: 'inline-block', background: 'var(--text-primary)', color: '#fff', padding: '1rem 2.5rem', borderRadius: '50px', textDecoration: 'none', fontWeight: 800, fontSize: '1rem' }}>
             Hablar con un estratega hoy
           </Link>
         </div>

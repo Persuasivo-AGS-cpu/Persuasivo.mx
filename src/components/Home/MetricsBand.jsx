@@ -1,29 +1,12 @@
-import React, { useEffect, useRef } from 'react';
-import { animate, useInView } from 'framer-motion';
+import React from 'react';
 
-const stats = [
-  { to: 215, prefix: '+', suffix: '%', label: 'Más leads calificados en promedio' },
-  { to: 12, prefix: '', suffix: 'X', label: 'ROAS máximo documentado en Meta Ads' },
-  { to: 20, prefix: '+', suffix: '', label: 'Proyectos entregados desde 2021' },
-  { to: 4, prefix: '', suffix: '', label: 'Servicios integrados: branding, web, contenido y ads' },
+// Compromisos que cualquiera puede comprobar. Aquí no van cifras de clientes sin permiso escrito.
+const facts = [
+  { value: '30 min', label: 'De diagnóstico, sin costo ni compromiso' },
+  { value: '24 h', label: 'Máximo para responder tu mensaje' },
+  { value: '5', label: 'Servicios que trabajan juntos: branding, web, video, redes y anuncios' },
+  { value: '1', label: 'Contacto directo: hablas con quien hace el trabajo' },
 ];
-
-function Counter({ to, prefix, suffix }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (!inView) return undefined;
-    const controls = animate(0, to, {
-      duration: 1.6,
-      ease: 'easeOut',
-      onUpdate: (v) => { ref.current.textContent = `${prefix}${Math.round(v)}${suffix}`; },
-    });
-    return () => controls.stop();
-  }, [inView, to, prefix, suffix]);
-
-  return <span ref={ref}>{`${prefix}0${suffix}`}</span>;
-}
 
 export default function MetricsBand() {
   return (
@@ -37,12 +20,12 @@ export default function MetricsBand() {
           gap: '3rem 2rem',
         }}
       >
-        {stats.map((s) => (
-          <div key={s.label} style={{ borderTop: '1px solid var(--border-medium)', paddingTop: '1.25rem' }}>
+        {facts.map((f) => (
+          <div key={f.label} style={{ borderTop: '1px solid var(--border-medium)', paddingTop: '1.25rem' }}>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(3.5rem, 7vw, 6rem)', lineHeight: 1, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
-              <Counter to={s.to} prefix={s.prefix} suffix={s.suffix} />
+              {f.value}
             </div>
-            <p style={{ color: 'var(--text-secondary)', marginTop: '0.75rem', lineHeight: 1.5 }}>{s.label}</p>
+            <p style={{ color: 'var(--text-secondary)', marginTop: '0.75rem', lineHeight: 1.5 }}>{f.label}</p>
           </div>
         ))}
       </div>

@@ -57,4 +57,7 @@
 .cm-hint, .cm-sent { margin: 0; font-family: var(--font-body); font-size: 0.85rem; line-height: 1.4; color: #4b473f; }
 .cm-sent { padding: 0.6rem 0.8rem; border-radius: 10px; background: #f1f7c8; color: var(--cm-ink); }
 
+.cm-sent--error { background: #fbe3df; }
+.cm-single { max-width: 680px; }
+
 @media (prefers-reduced-motion: reduce) { .cm-chip { transition: none; } }

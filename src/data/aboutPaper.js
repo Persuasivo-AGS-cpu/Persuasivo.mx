@@ -21,8 +21,7 @@ export const paperTicker = {
   pause: 'Pausar noticias',
   play: 'Reanudar noticias',
   items: [
-    '12X ROI promedio',
-    '+215% en leads',
+    'Trabajas directo con quien hace el trabajo',
     'Diagnóstico gratuito de 30 minutos',
     'Respuesta en menos de 24 horas',
     'Clientes en Monterrey, CDMX, Houston y Austin',
@@ -32,7 +31,7 @@ export const paperTicker = {
 export const paperHead = {
   kicker: 'Quiénes somos',
   title: ['Somos Persuasivo. ', 'Hacemos que tu negocio crezca en internet.'],
-  deck: 'Meta Ads, Google Ads, desarrollo web y redes sociales con estrategia real y resultados documentados.',
+  deck: 'Meta Ads, Google Ads, desarrollo web y redes sociales con una estrategia clara.',
   byline: 'Por Abraham Garza, fundador · Monterrey, N.L.',
   photo: {
     src: '/nosotros/abraham-garza.webp',
@@ -40,15 +39,15 @@ export const paperHead = {
     caption: 'Abraham Garza, fundador de Persuasivo, en Monterrey.',
   },
   body: [
-    'Persuasivo es una agencia digital en Monterrey. Llevo 3 años construyendo sistemas de crecimiento digital para negocios en México y Estados Unidos.',
+    'Persuasivo es una agencia digital en Monterrey. Desde 2022 construyo sistemas de crecimiento digital para negocios en México y Estados Unidos.',
     'Trabajas directamente con quien hace el trabajo. Sin cuentas que solo coordinan y facturan.',
   ],
 };
 
 export const paperStats = [
-  ['12X', 'ROI promedio'],
-  ['+215%', 'Leads'],
-  ['3 años', 'Operando'],
+  ['2022', 'Año de inicio'],
+  ['5', 'Servicios'],
+  ['30 min', 'Diagnóstico gratis'],
   ['MX + USA', 'Cobertura'],
 ];
 
@@ -92,8 +91,8 @@ export const paperMethod = {
 export const paperCorrespondents = {
   title: 'Corresponsalías',
   places: ['Monterrey', 'CDMX', 'Houston', 'Austin'],
-  creditsTitle: 'Acreditaciones',
-  credits: ['Meta Certified', 'Google Ads', 'Desarrollo Web React'],
+  creditsTitle: 'Especialidades',
+  credits: ['Meta Ads', 'Google Ads', 'Desarrollo web'],
 };
 
 export const paperClassified = {

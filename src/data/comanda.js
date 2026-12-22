@@ -8,7 +8,7 @@ export const comandaCopy = {
   budgetEmpty: 'Prefiero hablarlo después',
   notesLabel: 'Algo más que debamos saber',
   alt: '¿Prefieres hablar en vivo?',
-  altLink: 'Agenda 30 minutos',
+  altLink: 'Pide una llamada de 30 minutos',
 };
 
 export const comandaServices = [

@@ -36,7 +36,7 @@ export default function ExpertiseHub() {
       style={{ width: '100%', minHeight: '100vh', background: 'var(--bg-void)' }}>
       <Helmet>
         <title>Servicios — Branding, Web, Video, Redes, Google Ads y Meta Ads | Persuasivo</title>
-        <meta name="description" content="Branding, desarrollo web con React desde $35,000 MXN, contenido en video, redes sociales, Google Ads y Meta Ads (ROI 12X documentado en Meta). Elige el servicio que tu negocio necesita." />
+        <meta name="description" content="Branding, desarrollo web con React desde $35,000 MXN, contenido en video, redes sociales, Google Ads y Meta Ads. Elige el servicio que tu negocio necesita." />
         <link rel="canonical" href="https://www.persuasivo.mx/servicios" />
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>

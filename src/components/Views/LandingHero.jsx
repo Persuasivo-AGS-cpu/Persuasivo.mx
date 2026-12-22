@@ -87,7 +87,7 @@ export default function LandingHero() {
         </div>
 
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '2.5rem' }}>
-          +215% leads · 12X ROAS · Renters · Contratos · Monterrey Jurídico
+          Proyectos: Monterrey Jurídico · Edificio Elypse · Renters.mx
         </p>
         </div>
 

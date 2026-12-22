@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run check:routes && vite build && cp dist/index.html dist/404.html",
+    "sync:routes": "node scripts/sync-routes.mjs",
+    "check:routes": "node scripts/sync-routes.mjs --check",
     "preview": "vite preview",
     "check:sketch": "node scripts/check-sketch.mjs",
     "check:comanda": "node scripts/check-comanda.mjs"

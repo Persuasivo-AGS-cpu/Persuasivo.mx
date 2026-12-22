@@ -9,13 +9,13 @@ export const webKicker = 'Esto es un boceto de la página que te vamos a constru
 
 export const webHero = {
   title: ['Tu sitio web, trabajando de ', 'vendedor', ' las 24 horas.'],
-  sub: 'Páginas en React que cargan en menos de un segundo y convierten visitas en cotizaciones por WhatsApp.',
+  sub: 'Páginas rápidas, hechas a la medida, que convierten visitas en cotizaciones por WhatsApp.',
   cta: 'Cotizar mi sitio',
   stats: svc.metrics, // [{ value, label }]
 };
 
 export const webBenefits = [
-  { n: '1', title: 'Carga en menos de 1 segundo', text: 'Si tarda, el visitante se va. Construimos en React y Vite, sin plantillas pesadas.' },
+  { n: '1', title: 'Carga rápido', text: 'Si tarda, el visitante se va. Construimos en React y Vite, sin plantillas pesadas.' },
   { n: '2', title: 'Está hecha para vender', text: 'Cada bloque empuja a una sola acción: cotizar por WhatsApp. Nada que distraiga.' },
   { n: '3', title: 'Google te encuentra', text: 'SEO técnico desde el código: títulos, descripciones y datos estructurados.' },
 ];

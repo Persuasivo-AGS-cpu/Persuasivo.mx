@@ -1,7 +1,204 @@
 {
+  "redirects": [
+    {
+      "source": "/recursos/checklist",
+      "destination": "/consulta-gratis",
+      "permanent": false
+    },
+    {
+      "source": "/work",
+      "destination": "/servicios",
+      "permanent": false
+    },
+    {
+      "source": "/agencia",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/servicios",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/servicios/branding",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/servicios/ecosistemas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/servicios/trafico",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/servicios/autoridad",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contenido",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/nosotros",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contacto",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/consulta-gratis",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/cuanto-cuesta-pagina-web-monterrey",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/cuanto-cuesta-publicidad-facebook-instagram",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-es-agencia-creativa-servicios",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/como-elegir-agencia-marketing-digital",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/diseno-identidad-marca-precio-proceso",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/monterrey-juridico",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/edificio-elypse",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/renters-mx",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/onebell-ai",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/contratos-b2b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/manifiesto-marca",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/arquitectura-visual",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/sistema-liderazgo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/motor-inmobiliario",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/infraestructura-saas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/escala-clinica",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/soluciones/abogados",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/soluciones/inmobiliarias",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/soluciones/clinicas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/soluciones/b2b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/soluciones/arquitectos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/soluciones/ecommerce",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/soluciones/tecnologia",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia-marketing/monterrey",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia-marketing/sanpedro",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia-marketing/cdmx",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia-marketing/guadalajara",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia-marketing/saltillo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia-marketing/queretaro",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia-marketing/puebla",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia-marketing/merida",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/legal/privacidad",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/legal/terminos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/legal/cookies",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/onboarding",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/arcade",
       "destination": "/index.html"
     }
   ]

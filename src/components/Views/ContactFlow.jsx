@@ -14,7 +14,7 @@ import '../Comanda/comanda.css';
 
 export default function ContactFlow({ setView }) {
   const [form, setForm] = useState(initialForm);
-  const [status, setStatus] = useState('idle'); // idle | sending | sent
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [via, setVia] = useState('');
   const [folio] = useState(() => makeFolio());
   const [dateStr] = useState(() => formatTicketDate());
@@ -35,9 +35,9 @@ export default function ContactFlow({ setView }) {
   const onContact = async () => {
     if (!okContact || status === 'sending') return;
     setStatus('sending');
-    await submitLead(form, 'Correo');
+    const ok = await submitLead(form, 'Correo');
     setVia('Correo');
-    setStatus('sent');
+    setStatus(ok ? 'sent' : 'error');
   };
 
   return (

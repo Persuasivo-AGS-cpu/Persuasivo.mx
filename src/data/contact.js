@@ -5,3 +5,7 @@ export const waLink = (text = 'Hola, quiero una cotización') =>
 
 // Destino de los pedidos por correo (formsubmit). Mismo valor que el formulario anterior.
 export const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/hola@persuasivo.mx';
+
+// Calendario público (Cal.com o Calendly). Vacío = /consulta-gratis pide la llamada por formulario.
+// Ejemplo: 'https://cal.com/persuasivo/diagnostico'
+export const BOOKING_URL = '';

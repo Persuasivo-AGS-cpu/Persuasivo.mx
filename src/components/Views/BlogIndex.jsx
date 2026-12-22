@@ -49,6 +49,7 @@ export default function BlogIndex({ setView }) {
       <Helmet>
         <title>Blog de Marketing Digital y Desarrollo Web | Persuasivo</title>
         <meta name="description" content="Artículos, guías y estrategias sobre desarrollo web de alta conversión, Meta Ads, SEO y branding estratégico. Escrito por los expertos de Persuasivo." />
+        <link rel="canonical" href="https://www.persuasivo.mx/blog" />
         <meta name="keywords" content="blog marketing digital, estrategias seo, desarrollo web monterrey, guia meta ads, branding corporativo" />
         <meta property="og:title" content="Blog de Marketing Digital | Persuasivo" />
         <meta property="og:description" content="Estrategias avanzadas para escalar la captación de tu negocio." />

@@ -20,7 +20,7 @@ export default function ServiceEcosystems({ setView }) {
       style={{ width: '100%', minHeight: '100vh', background: '#fff' }}>
       <Helmet>
         <title>Desarrollo web en Monterrey: páginas que venden | Persuasivo</title>
-        <meta name="description" content="Sitios y landing pages en React que cargan en menos de 1 segundo y convierten visitas en cotizaciones. Desde $35,000 MXN. Cotiza por WhatsApp." />
+        <meta name="description" content="Sitios y landing pages rápidos, hechos a la medida, que convierten visitas en cotizaciones. Desde $35,000 MXN. Cotiza por WhatsApp." />
         <link rel="canonical" href="https://www.persuasivo.mx/servicios/ecosistemas" />
       </Helmet>
       <div className="sk-page">

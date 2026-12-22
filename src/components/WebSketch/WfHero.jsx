@@ -19,9 +19,9 @@ export default function WfHero() {
           </div>
           <SketchBox seed={23} cross className="sk-imgph"><span className="sk-caption">aquí va tu producto</span></SketchBox>
         </div>
-        <ul className="sk-stats">
+        {webHero.stats.length > 0 && <ul className="sk-stats">
           {webHero.stats.map((s) => (<li key={s.label}><strong>{s.value}</strong>{s.label}</li>))}
-        </ul>
+        </ul>}
       </SketchBox>
     </WfRow>
   );

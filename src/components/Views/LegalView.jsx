@@ -1,11 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Helmet } from 'react-helmet-async';
 import Footer from '../Navigation/Footer';
 
 const legalDocs = {
   privacy: {
     title: "Aviso de Privacidad",
-    lastUpdated: "Última actualización: Abril 2026",
+    path: "privacidad",
+    description: "Qué datos recibe Persuasivo en sus formularios, para qué los usa y cómo pedir acceso, corrección o eliminación.",
+    lastUpdated: "Última actualización: Diciembre 2026",
     content: (
       <>
         <h3>1. Recopilación de Datos</h3>
@@ -15,7 +18,7 @@ const legalDocs = {
         <p>Tus datos son armas estratégicas y los tratamos como tal. Jamás comercializaremos tu información con terceros, brokers de datos, ni agencias competidoras. Los datos se emplean estrictamente para ejecución de campaña, auditorías UX, y comunicación operativa.</p>
         
         <h3>3. Seguridad Estructural</h3>
-        <p>Todos nuestros servidores operan con tecnología Vercel, Firebase y AWS, manteniendo estándares de encriptación de grado bancario. Cualquier filtración es mitigada a nivel de clúster preventivo.</p>
+        <p>El sitio está alojado en Vercel y viaja cifrado (HTTPS). Los formularios nos llegan por correo a través del servicio FormSubmit. Si nos escribes por WhatsApp, aplican también las condiciones de WhatsApp.</p>
         
         <h3>4. Derechos ARCO</h3>
         <p>Tienes en todo momento el control absoluto. Puedes solicitar el acceso, rectificación, cancelación u oposición al tratamiento de tus datos escribiendo directamente a nuestro enlace de seguridad: hola@persuasivo.mx.</p>
@@ -24,7 +27,9 @@ const legalDocs = {
   },
   terms: {
     title: "Términos de Servicio",
-    lastUpdated: "Última actualización: Abril 2026",
+    path: "terminos",
+    description: "Condiciones generales de los servicios de Persuasivo.",
+    lastUpdated: "Última actualización: Diciembre 2026",
     content: (
       <>
         <h3>1. Naturaleza del Servicio</h3>
@@ -40,17 +45,19 @@ const legalDocs = {
   },
   cookies: {
     title: "Política de Cookies",
-    lastUpdated: "Última actualización: Abril 2026",
+    path: "cookies",
+    description: "Qué cookies usa persuasivo.mx, cuándo se activan y cómo cambiar tu decisión.",
+    lastUpdated: "Última actualización: Diciembre 2026",
     content: (
       <>
-        <h3>1. Micro-Rastreo (Cookies)</h3>
-        <p>Utilizamos cookies de primera línea para garantizar que nuestros Ecosistemas Inmersivos y Animaciones Framer Motion corran sin latencia en tus visitas subsecuentes. Las cookies son nuestra forma de mantener el entorno veloz y optimizado.</p>
-        
-        <h3>2. Analítica Quirúrgica</h3>
-        <p>Usamos identificadores para entender qué secciones del motor web interactúan más los prospectos. Esta data es anonimizada y no compromete información personalmente identificable. Se usa estrictamente para refinar el ratio de conversión.</p>
-        
-        <h3>3. Control Universal</h3>
-        <p>Puedes desactivar o purgar nuestras cookies corporativas directamente desde el panel de seguridad de tu navegador. Sin embargo, adviértase que desactivarlas puede resultar en una experiencia de usuario estriada y con pérdida de animaciones cinemáticas.</p>
+        <h3>1. Qué usamos</h3>
+        <p>El sitio funciona sin cookies de publicidad. Si aceptas la medición, usamos Google Analytics para saber qué páginas se visitan y qué botones se usan. Sin tu permiso, no se carga.</p>
+
+        <h3>2. Para qué</h3>
+        <p>Para mejorar el sitio y entender de dónde llegan los contactos. No enviamos a Google Analytics tu nombre, correo, teléfono ni lo que escribes en los formularios.</p>
+
+        <h3>3. Cómo cambiar tu decisión</h3>
+        <p>Guardamos tu respuesta en este navegador. Para volver a elegir, borra los datos de persuasivo.mx en la configuración de tu navegador.</p>
       </>
     )
   }
@@ -71,11 +78,17 @@ export default function LegalView({ setView, docType }) {
         height: '100vh',
         overflowY: 'auto',
         overflowX: 'hidden',
-        background: '#050505',
+        background: 'var(--bg-void)',
         display: 'flex',
         flexDirection: 'column'
       }}
     >
+      <Helmet>
+        <title>{`${doc.title} | Persuasivo`}</title>
+        <meta name="description" content={doc.description} />
+        <link rel="canonical" href={`https://www.persuasivo.mx/legal/${doc.path}`} />
+      </Helmet>
+
       <style>{`
         ::-webkit-scrollbar { width: 0px; } 
         .legal-content h3 {
@@ -105,7 +118,7 @@ export default function LegalView({ setView, docType }) {
             <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 900, color: 'var(--text-primary)', letterSpacing: '-0.04em', margin: 0 }}>
               {doc.title}
             </h1>
-            <p style={{ color: 'var(--neon)', marginTop: '1rem', fontWeight: 600, fontSize: '0.9rem', letterSpacing: '1px', textTransform: 'uppercase' }}>
+            <p style={{ color: 'var(--neon-text)', marginTop: '1rem', fontWeight: 600, fontSize: '0.9rem', letterSpacing: '1px', textTransform: 'uppercase' }}>
               {doc.lastUpdated}
             </p>
           </div>

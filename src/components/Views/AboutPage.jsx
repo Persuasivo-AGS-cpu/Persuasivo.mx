@@ -28,7 +28,7 @@ export default function AboutPage() {
         <meta name="description" content="Persuasivo es una agencia digital en Monterrey especializada en Meta Ads, Google Ads y desarrollo web. Conoce quién está detrás y cómo trabajamos." />
         <link rel="canonical" href="https://www.persuasivo.mx/nosotros" />
         <meta property="og:title" content="Nosotros | Persuasivo — Agencia Digital Monterrey" />
-        <meta property="og:description" content="Hacemos que tu negocio crezca en internet. Meta Ads, Google Ads, desarrollo web y redes sociales con resultados documentados." />
+        <meta property="og:description" content="Hacemos que tu negocio crezca en internet. Meta Ads, Google Ads, desarrollo web y redes sociales." />
         <meta property="og:url" content="https://www.persuasivo.mx/nosotros" />
         <meta property="og:type" content="website" />
       </Helmet>

@@ -104,7 +104,7 @@ export default function Footer() {
         <div>
           <h4 style={columnTitle}>Contacto</h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-            <Link to="/consulta-gratis" style={{ ...linkStyle, color: 'var(--neon)', fontWeight: 700 }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--neon)'}>Agendar Consultoría →</Link>
+            <Link to="/consulta-gratis" style={{ ...linkStyle, color: 'var(--neon-text)', fontWeight: 700 }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--neon-text)'}>Pedir diagnóstico →</Link>
             <a href="mailto:hola@persuasivo.mx" style={linkStyle} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}>hola@persuasivo.mx</a>
             <a href="https://wa.me/528110802911" target="_blank" rel="noopener noreferrer" style={linkStyle} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}>+52 811 080 2911</a>
             <span style={{ ...linkStyle, cursor: 'default' }}>Monterrey, N.L. México</span>

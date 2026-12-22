@@ -59,10 +59,15 @@ export default function ComandaTicket({
         </button>
         {!canSend && <p className="cm-hint">Falta tu nombre y al menos un servicio.</p>}
         {canSend && !canContact && <p className="cm-hint">Para la opción «Prefiero que me escriban», agrega tu WhatsApp o correo.</p>}
+        {status === 'error' && (
+          <p className="cm-sent cm-sent--error" role="alert">
+            No pudimos enviar tu pedido. Tus datos siguen aquí: intenta de nuevo o mándalo por WhatsApp.
+          </p>
+        )}
         {sent && (
           <p className="cm-sent" role="status">
             {via === 'WhatsApp'
-              ? 'Listo: abrimos WhatsApp con tu pedido y lo registramos. Si no se abrió, pulsa de nuevo «Enviar por WhatsApp». Te respondemos en menos de 24 horas.'
+              ? 'Abrimos WhatsApp con tu pedido escrito: falta que pulses enviar ahí. Si no se abrió, pulsa de nuevo «Enviar por WhatsApp». Te respondemos en menos de 24 horas.'
               : 'Recibimos tu pedido. Te escribimos en menos de 24 horas.'}
           </p>
         )}

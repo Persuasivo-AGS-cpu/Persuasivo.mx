@@ -6,11 +6,11 @@ export default function SrPanel() {
     <aside className="sr-panel" id={searchPanel.id} aria-label="Datos de la empresa">
       <h2 className="sr-panel-name">{searchPanel.name}</h2>
       <p className="sr-panel-kind">{searchPanel.kind} · {searchPanel.place}</p>
-      <ul className="sr-metrics">
+      {searchPanel.metrics.length > 0 && <ul className="sr-metrics">
         {searchPanel.metrics.map((m) => (
           <li key={m.label}><strong>{m.value}</strong><span>{m.label}</span></li>
         ))}
-      </ul>
+      </ul>}
       {searchPanel.metricsNote && <p className="sr-metrics-note">{searchPanel.metricsNote}</p>}
       <dl className="sr-rows">
         {searchPanel.rows.map(([k, v]) => (

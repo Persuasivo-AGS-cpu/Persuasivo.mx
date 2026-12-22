@@ -47,11 +47,7 @@ export const services = [
       'Dashboard de métricas en tiempo real',
       'A/B testing de creativos y copy'
     ],
-    metrics: [
-      { value: '12X', label: 'ROI promedio documentado' },
-      { value: '-40%', label: 'Reducción de CAC típica' },
-      { value: '150+', label: 'Citas/mes para clínicas' }
-    ],
+    metrics: [],
     faq: [
       {
         question: '¿Cuánto cuesta contratar Meta Ads con Persuasivo?',
@@ -90,11 +86,7 @@ export const services = [
       'Estrategia de thought leadership (LinkedIn)',
       'Calendarios editoriales con contenido de valor'
     ],
-    metrics: [
-      { value: '+300%', label: 'Engagement orgánico promedio' },
-      { value: '-75%', label: 'Objeciones por precio' },
-      { value: 'Top Voice', label: 'Posicionamiento LinkedIn' }
-    ],
+    metrics: [],
     faq: [
       {
         question: '¿Cuánto cuesta la gestión de redes sociales con Persuasivo?',
@@ -106,7 +98,7 @@ export const services = [
       },
       {
         question: '¿Qué tipo de resultados puedo esperar del copywriting?',
-        answer: 'Nuestros clientes reportan un aumento promedio del 85% en solicitudes de cotización y una reducción del 75% en objeciones por precio. El copywriting estratégico educa al prospecto antes de la venta, eliminando la negociación desgastante.'
+        answer: 'Textos que explican qué vendes, para quién y por qué cuesta lo que cuesta, para que el prospecto llegue mejor informado. Al inicio acordamos contigo qué vamos a medir; no prometemos un porcentaje.'
       }
     ]
   },
@@ -129,11 +121,7 @@ export const services = [
       'Integración con CRM, pagos y analítica',
       'SEO técnico y posicionamiento orgánico'
     ],
-    metrics: [
-      { value: '+215%', label: 'Leads calificados promedio' },
-      { value: '<1s', label: 'Tiempo de carga' },
-      { value: '100%', label: 'Score de rendimiento' }
-    ],
+    metrics: [],
     faq: [
       {
         question: '¿Cuánto cuesta un sitio web profesional con Persuasivo?',

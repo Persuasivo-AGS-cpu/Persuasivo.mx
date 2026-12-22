@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 
 import GlassNavbar from './components/Navigation/GlassNavbar';
+import Analytics from './components/Analytics';
 import WhatsAppButton from './components/WhatsAppButton';
 import AgencyHome from './components/Views/AgencyHome';
 
@@ -24,7 +25,7 @@ const BlogIndex = lazy(() => import('./components/Views/BlogIndex'));
 const BlogPost = lazy(() => import('./components/Views/BlogPost'));
 const BookConsultation = lazy(() => import('./components/Views/BookConsultation'));
 const ArcadeCabinet = lazy(() => import('./components/ArcadeCabinet'));
-const LeadMagnet = lazy(() => import('./components/Views/LeadMagnet'));
+const NotFound = lazy(() => import('./components/Views/NotFound'));
 
 const RouteFallback = () => <div style={{ minHeight: '100vh' }} />;
 
@@ -65,7 +66,7 @@ function AppContent() {
         "url": "https://www.persuasivo.mx",
         "logo": "https://www.persuasivo.mx/favicon.svg",
         "image": "https://www.persuasivo.mx/og-image.jpg",
-        "description": "Agencia creativa en Monterrey especializada en desarrollo web con React, Google Ads y Meta Ads de alto rendimiento y copywriting de conversión. Generamos +215% más leads calificados para nuestros clientes.",
+        "description": "Agencia creativa en Monterrey especializada en desarrollo web con React, Google Ads y Meta Ads de alto rendimiento y copywriting de conversión.",
         "priceRange": "$$-$$$",
         "telephone": "+528110802911",
         "email": "hola@persuasivo.mx",
@@ -114,7 +115,7 @@ function AppContent() {
               "itemOffered": {
                 "@type": "Service",
                 "name": "Google Ads y Meta Ads — Pauta Digital",
-                "description": "Campañas de adquisición en Google Ads y Meta Ads (ROI documentado de 12X en Meta). Meta Ads desde $15,000 MXN/mes.",
+                "description": "Campañas de adquisición en Google Ads y Meta Ads. Meta Ads desde $15,000 MXN/mes.",
                 "url": "https://www.persuasivo.mx/servicios/trafico"
               }
             },
@@ -148,7 +149,7 @@ function AppContent() {
             "name": "¿Qué servicios ofrece la agencia Persuasivo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Persuasivo ofrece tres servicios principales: 1) Desarrollo de Sitios Web de alto rendimiento con React y Next.js (desde $35,000 MXN). 2) Google Ads y Meta Ads para pauta publicitaria (ROI documentado de 12X en Meta; Meta Ads desde $15,000 MXN/mes). 3) Copywriting y Gestión de Redes Sociales para construir autoridad de marca (desde $12,000 MXN/mes)."
+              "text": "Persuasivo ofrece tres servicios principales: 1) Desarrollo de Sitios Web de alto rendimiento con React y Next.js (desde $35,000 MXN). 2) Google Ads y Meta Ads para pauta publicitaria (Meta Ads desde $15,000 MXN/mes). 3) Copywriting y Gestión de Redes Sociales para construir autoridad de marca (desde $12,000 MXN/mes)."
             }
           },
           {
@@ -183,16 +184,13 @@ function AppContent() {
   return (
     <main style={{ width: '100%', minHeight: '100vh', overflowX: 'clip', background: 'var(--bg-void)', color: 'var(--text-primary)' }}>
       <Helmet>
-        <title>Persuasivo | Agencia Creativa — Desarrollo Web, Google Ads, Meta Ads & Copywriting</title>
-        <meta name="description" content="Agencia creativa en Monterrey especializada en desarrollo web con React, Google Ads y Meta Ads de alto rendimiento y copywriting de conversión." />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta charSet="utf-8" />
         <html lang="es" />
         <script type="application/ld+json">{JSON.stringify(globalSchema)}</script>
       </Helmet>
 
       <GlassNavbar />
       <WhatsAppButton />
+      <Analytics />
 
       <AnimatePresence mode='wait'>
         <Suspense fallback={<RouteFallback />} key={location.pathname}>
@@ -208,7 +206,7 @@ function AppContent() {
           {/* Content Surface (Blog & Lead Magnets) */}
           <Route path="/blog" element={<BlogIndex setView={setView} />} />
           <Route path="/blog/:slug" element={<BlogPost setView={setView} />} />
-          <Route path="/recursos/checklist" element={<LeadMagnet />} />
+          <Route path="/recursos/checklist" element={<Navigate to="/consulta-gratis" replace />} />
 
           {/* Deep Service Pages */}
           <Route path="/servicios/trafico" element={<ServiceTraffic setView={setView} />} />
@@ -238,13 +236,14 @@ function AppContent() {
             <motion.div key="arcade" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
               style={{ width: '100%', height: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'radial-gradient(circle at center, #111 0%, #050505 80%)', position: 'relative' }}>
-              <Helmet><title>Jugar Arcade | Zero Fricción — Persuasivo</title></Helmet>
+              <Helmet><title>Arcade | Persuasivo</title><meta name="robots" content="noindex" /></Helmet>
               <ArcadeCabinet />
             </motion.div>
           } />
 
           {/* Legacy redirect */}
           <Route path="/agencia" element={<AgencyHome />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
       </AnimatePresence>
