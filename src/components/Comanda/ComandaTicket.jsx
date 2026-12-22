@@ -60,6 +60,9 @@ export default function ComandaTicket({
         </button>
         {!canSend && <p className="cm-hint">Falta tu nombre y al menos un servicio.</p>}
         {canSend && !canContact && <p className="cm-hint">Para la opción «Prefiero que me escriban», agrega tu WhatsApp o correo.</p>}
+        {status === 'sending' && (
+          <p className="cm-sent" role="status">Puede tardar hasta 45 segundos. Si tienes prisa, mándalo por WhatsApp.</p>
+        )}
         {status === 'error' && (
           <p className="cm-sent cm-sent--error" role="alert">
             No pudimos confirmar el envío. Tus datos siguen aquí: mándalo por WhatsApp o intenta de nuevo.

@@ -5,7 +5,8 @@ import { track } from '../../data/analytics';
 // Envía el pedido por correo (formsubmit), único destino de los leads. `via` = 'WhatsApp' | 'Correo'.
 // Devuelve true solo si el servicio confirma la entrega; quien llama decide qué mostrar si falla.
 // Si el servicio no contesta en este tiempo, se avisa a la persona en vez de dejarla esperando.
-const TIMEOUT_MS = 12000;
+// formsubmit puede tardar 30 s en horas malas: cortar antes perdería solicitudes que sí llegan.
+const TIMEOUT_MS = 45000;
 
 export async function postLead(fields) {
   const abort = new AbortController();
@@ -13,8 +14,10 @@ export async function postLead(fields) {
   try {
     const res = await fetch(LEAD_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(fields),
+      // Formato de formulario, no JSON: evita la consulta previa del navegador, que duplicaba la espera.
+      headers: { Accept: 'application/json' },
+      body: new URLSearchParams(fields),
+      keepalive: true, // el envío sigue aunque la persona cambie de página
       signal: abort.signal,
     });
     const data = await res.json().catch(() => ({}));
