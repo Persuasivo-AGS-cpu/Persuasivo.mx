@@ -68,7 +68,7 @@
 /* polaroids */
 .bb-link { display: block; text-decoration: none; color: inherit; }
 .bb-polaroid { padding: 12px 12px 1rem; }
-.bb-polaroid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.bb-polaroid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
 .bb-cap { font-family: 'Caveat', cursive; font-size: 1.6rem; font-weight: 700; line-height: 1.05; margin: 0.75rem 0 0.15rem; }
 .bb-cap-sub { margin: 0; font-size: 0.95rem; color: var(--text-secondary); }
 
