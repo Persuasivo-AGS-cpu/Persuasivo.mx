@@ -3,7 +3,7 @@ import { getServiceBySlug } from './servicesData.js';
 
 const svc = getServiceBySlug('trafico');
 
-export const SEARCH_WA = waLink('Hola, quiero una auditoría de mis campañas de Meta Ads');
+export const SEARCH_WA = waLink('Hola, quiero una auditoría de mis campañas de Google Ads y Meta Ads');
 
 export const searchQuery = 'cómo conseguir clientes nuevos en Monterrey';
 
@@ -18,7 +18,6 @@ export const searchAd = {
     ['Qué incluye', 'sr-incluye'],
     ['Google Ads', 'sr-google'],
     ['Meta Ads', 'sr-algoritmo'],
-    ['Proyectos', 'sr-casos'],
     ['Precio', 'sr-panel'],
   ],
 };

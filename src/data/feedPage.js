@@ -10,8 +10,8 @@ export const FEED_WA_MSG = waLink('Hola, quiero un diagnóstico de mis redes soc
 export const feedProfile = {
   name: 'persuasivo.mx',
   role: 'Copywriting & Redes',
-  follow: 'Seguir',
-  followLabel: 'Seguir: escribir por WhatsApp',
+  ask: 'Solicitar diagnóstico',
+  price: ['Desde $12,000 MXN al mes.', 'Incluye estrategia, diseño, textos y publicación.'],
   message: 'Mensaje',
   messageLabel: 'Enviar mensaje por WhatsApp',
 };
@@ -77,6 +77,12 @@ export const feedCta = {
   text: 'En el diagnóstico revisamos tu narrativa y tus plataformas, y te proponemos un calendario con el contenido que sí vende.',
   price: 'Gestión de redes desde $12,000 MXN al mes. El alcance se define según plataformas y frecuencia.',
   button: 'Solicitar diagnóstico',
+};
+
+// Cierre de la página, después de la parrilla.
+export const feedEnd = {
+  title: 'Empieza con un diagnóstico de tus redes',
+  text: 'Revisamos tu narrativa y tus plataformas, y te proponemos un calendario.',
 };
 
 // Orden de la parrilla 3×3. kind 'modal' abre una ventana; 'case' enlaza al caso.

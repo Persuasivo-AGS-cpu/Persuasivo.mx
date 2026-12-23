@@ -12,10 +12,10 @@ export default function FpProfileHeader() {
       <div>
         <p className="fp-ph-name">{feedProfile.name}</p>
         <div className="fp-ph-actions">
-          <a className="fp-follow" href={FEED_WA} target="_blank" rel="noopener noreferrer" aria-label={feedProfile.followLabel}>
-            {feedProfile.follow}
+          <a className="fp-follow" href={FEED_WA_MSG} target="_blank" rel="noopener noreferrer">
+            {feedProfile.ask}
           </a>
-          <a className="fp-follow fp-follow--ghost" href={FEED_WA_MSG} target="_blank" rel="noopener noreferrer" aria-label={feedProfile.messageLabel}>
+          <a className="fp-follow fp-follow--ghost" href={FEED_WA} target="_blank" rel="noopener noreferrer" aria-label={feedProfile.messageLabel}>
             {feedProfile.message}
           </a>
         </div>
@@ -24,6 +24,7 @@ export default function FpProfileHeader() {
         <p className="fp-ph-role">{feedProfile.role}</p>
         <h1 className="fp-h1">{feedHero.title}</h1>
         <p className="fp-p">{feedHero.sub}</p>
+        <p className="fp-price"><strong>{feedProfile.price[0]}</strong> {feedProfile.price[1]}</p>
         {cases.length > 0 && (
           <div className="fp-stories">
             {cases.map((c) => (

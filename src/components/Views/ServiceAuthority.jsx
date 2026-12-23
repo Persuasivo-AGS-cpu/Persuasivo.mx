@@ -4,6 +4,7 @@ import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import FpProfileHeader from '../FeedPage/FpProfileHeader';
 import FpGrid from '../FeedPage/FpGrid';
+import FpEnd from '../FeedPage/FpEnd';
 import '../FeedPage/feedPage.css';
 
 export default function ServiceAuthority() {
@@ -23,6 +24,7 @@ export default function ServiceAuthority() {
         <div className="fp-wrap">
           <FpProfileHeader />
           <FpGrid />
+          <FpEnd />
         </div>
       </div>
       <Footer />
