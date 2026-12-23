@@ -2,15 +2,15 @@ import React from 'react';
 import { m as motion } from 'framer-motion';
 import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
-import WfHeader from '../WebSketch/WfHeader';
-import WfHero from '../WebSketch/WfHero';
-import WfProof from '../WebSketch/WfProof';
-import WfBenefits from '../WebSketch/WfBenefits';
-import WfProcess from '../WebSketch/WfProcess';
-import WfPricing from '../WebSketch/WfPricing';
-import WfFaq from '../WebSketch/WfFaq';
-import WfFinalCta from '../WebSketch/WfFinalCta';
-import { webKicker } from '../../data/webSketch';
+import { Graphite } from '../WebSketch/stage';
+import WsHero from '../WebSketch/WsHero';
+import WsBenefits from '../WebSketch/WsBenefits';
+import WsProof from '../WebSketch/WsProof';
+import WsPricing from '../WebSketch/WsPricing';
+import WsFaq from '../WebSketch/WsFaq';
+import WsReveal from '../WebSketch/WsReveal';
+import WsClose from '../WebSketch/WsClose';
+import WsGuide from '../WebSketch/WsGuide';
 import '../WebSketch/webSketch.css';
 
 export default function ServiceEcosystems() {
@@ -26,18 +26,18 @@ export default function ServiceEcosystems() {
       >
         <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: 'Desarrollo web', description: 'Sitios y landing pages rápidos, hechos a la medida, que convierten visitas en cotizaciones. Precios y tiempos claros. Cotiza por WhatsApp.', url: 'https://www.persuasivo.mx/servicios/desarrollo-web', areaServed: 'México', provider: { '@id': 'https://www.persuasivo.mx/#organization' } }} />
       </Seo>
-      <div className="sk-page">
-        <p className="sk-kicker">{webKicker}</p>
-        <div className="sk-canvas">
-          <WfHeader />
-          <WfHero />
-          <WfProof />
-          <WfBenefits />
-          <WfProcess />
-          <WfPricing />
-          <WfFaq />
-          <WfFinalCta />
+      <div className="ws-page">
+        <Graphite />
+        <div className="ws-show">
+          <WsGuide />
+          <WsHero />
+          <WsBenefits />
+          <WsProof />
+          <WsPricing />
         </div>
+        <WsFaq />
+        <WsReveal />
+        <WsClose />
       </div>
       <Footer />
     </motion.div>
