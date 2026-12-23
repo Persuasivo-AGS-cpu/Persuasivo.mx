@@ -1,37 +1,36 @@
-import React, { useEffect, useState } from 'react';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import React, { useState } from 'react';
 import { videoTracks, videoMonths, videoClips, videoExample } from '../../data/videoStudio';
+import { useBeats } from './useBeats';
+import VsPiece, { Marked } from './VsPiece';
 
 export default function VsTimeline() {
-  const reduce = useReducedMotion();
   const [sel, setSel] = useState(0);
-  const [playing, setPlaying] = useState(!reduce);
-
-  useEffect(() => {
-    if (!playing) return undefined;
-    const id = setInterval(() => setSel((i) => (i + 1) % videoClips.length), 3500);
-    return () => clearInterval(id);
-  }, [playing]);
+  const next = () => setSel((i) => (i + 1) % videoClips.length);
+  const { ref, ...play } = useBeats({ onEnd: next });
 
   const clip = videoClips[sel];
   const track = videoTracks.find((t) => t.id === clip.track);
+  const pick = (i) => { setSel(i); play.restart(); };
 
   return (
     <section>
       <h2 className="vs-h2">{videoExample.title}</h2>
       <p className="vs-lead">{videoExample.text}</p>
 
-      <div className="vs-monitor" style={{ '--tc': track.color }}>
-        <div className="vs-screen" aria-live={playing ? 'off' : 'polite'}>
-          <span className="vs-tag">{track.tag}</span>
-          <p className="vs-clip-title">{clip.title}</p>
-          <p className="vs-clip-meta">{videoMonths[clip.month]} · pieza {sel + 1} de {videoClips.length}</p>
+      <div className="vs-monitor" style={{ '--tc': track.color }} ref={ref}>
+        <div className="vs-screen">
+          <VsPiece key={clip.id} piece={clip} uid="mon" beat={play.beat} playing={play.playing} on={play.on} onEnd={next} />
         </div>
-        <div>
-          <h3 className="vs-h3">{track.title}</h3>
+        <div className="vs-info" aria-live={play.on ? 'off' : 'polite'}>
+          <span className="vs-tag">{track.tag}</span>
+          <h3 className="vs-clip-title">{clip.title}</h3>
+          <p className="vs-clip-meta">{videoMonths[clip.month]} · pieza {sel + 1} de {videoClips.length}</p>
+          <ol className="vs-script">
+            {clip.caps.map((c, i) => <li key={c} data-now={i === play.beat}><Marked text={c} /></li>)}
+          </ol>
           <p className="vs-p">{track.text}</p>
-          <button type="button" className="vs-play" onClick={() => setPlaying((p) => !p)}>
-            {playing ? 'Pausar ejemplo' : 'Reproducir ejemplo'}
+          <button type="button" className="vs-play" onClick={play.toggle}>
+            {play.on ? 'Pausar ejemplo' : 'Reproducir ejemplo'}
           </button>
         </div>
       </div>
@@ -46,7 +45,7 @@ export default function VsTimeline() {
                 <div className="vs-cell" key={m}>
                   {videoClips.map((c, i) => (c.track === t.id && c.month === mi ? (
                     <button key={c.id} type="button" className="vs-clip" style={{ '--clip': t.color }}
-                      aria-pressed={i === sel} onClick={() => { setPlaying(false); setSel(i); }}>
+                      aria-pressed={i === sel} onClick={() => pick(i)}>
                       {c.title}
                     </button>
                   ) : null))}

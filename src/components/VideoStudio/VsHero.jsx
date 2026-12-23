@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { m as motion } from 'framer-motion';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { videoHero, VIDEO_WA } from '../../data/videoStudio';
+import { videoHero, videoClips, VIDEO_WA } from '../../data/videoStudio';
+import { useBeats } from './useBeats';
+import VsPiece from './VsPiece';
 
 const pad = (n) => String(n).padStart(2, '0');
+const demo = videoClips.find((c) => c.id === videoHero.clip);
 
 export default function VsHero() {
   const reduce = useReducedMotion();
   const [s, setS] = useState(0);
+  const { ref, ...play } = useBeats();
   useEffect(() => {
     if (reduce) return undefined;
     const id = setInterval(() => setS((x) => x + 1), 1000);
@@ -26,16 +29,16 @@ export default function VsHero() {
           <a className="vs-btn" href={VIDEO_WA} target="_blank" rel="noopener noreferrer">{videoHero.cta}</a>
           <a className="vs-link" href="#como-funciona">{videoHero.more}</a>
         </div>
-        <p className="vs-small">{videoHero.audience}</p>
       </div>
-      <div className="vs-clap" aria-hidden="true">
-        <motion.div className="vs-clap-arm" initial={reduce ? false : { rotate: -18 }} animate={{ rotate: 0 }}
-          transition={{ type: 'spring', stiffness: 220, damping: 9, delay: 0.5 }} />
-        <div className="vs-clap-top" style={{ borderRadius: 0, borderTop: 0 }} />
-        <div className="vs-clap-body">
-          <p><b>PRODUCCIÓN</b><span>Tu empresa</span></p>
-          <p><b>ESCENA</b><span>Mes 1</span></p>
-          <p><b>TOMA</b><span>01</span></p>
+      <div className="vs-set" ref={ref}>
+        <div className="vs-phone"><VsPiece piece={demo} uid="hero" beat={play.beat} playing={play.playing} on={play.on} onToggle={play.toggle} /></div>
+        <div className="vs-clap" aria-hidden="true">
+          <div className="vs-clap-arm" />
+          <div className="vs-clap-top" />
+          <div className="vs-clap-body">
+            <p><span>Tu empresa</span></p>
+            <p><b>Toma</b><span>01</span></p>
+          </div>
         </div>
       </div>
     </section>
