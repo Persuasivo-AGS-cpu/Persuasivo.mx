@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Img from '../Img';
 import { getProjectBySlug } from '../../data/caseStudiesData';
 import { brandIncluded as inc, brandCases, brandFaq, brandCta, brandHero, brandWa } from '../../data/brandBoard';
 import { Lockup, Symbol } from './BbLockup';
@@ -28,7 +29,7 @@ export function BbCases() {
   return (
     <section>
       <h2 className="bb-h2">{brandCases.title}</h2>
-      <ul className="bb-cases">{brandCases.slugs.map(getProjectBySlug).filter(Boolean).map((c) => <li key={c.id}><Link to={`/work/${c.slug}`}><strong>{c.title}</strong><span>{c.metric}</span><i aria-hidden="true">→</i></Link></li>)}</ul>
+      <ul className="bb-cases">{brandCases.slugs.map(getProjectBySlug).filter(Boolean).map((c) => <li key={c.id}><Link to={`/work/${c.slug}`}><Img src={c.wide} alt="" width="1280" height="800" loading="lazy" sizes="(min-width: 800px) 370px, 90vw" /><strong>{c.title}</strong><span>{c.industry}</span><i aria-hidden="true">→</i></Link></li>)}</ul>
     </section>
   );
 }
