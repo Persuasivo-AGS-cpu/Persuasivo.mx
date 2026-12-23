@@ -3,6 +3,7 @@ import { m as motion } from 'framer-motion';
 import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import VsHero from '../VideoStudio/VsHero';
+import VsReel from '../VideoStudio/VsReel';
 import VsTimeline from '../VideoStudio/VsTimeline';
 import VsProcess from '../VideoStudio/VsProcess';
 import VsPlans from '../VideoStudio/VsPlans';
@@ -26,6 +27,7 @@ export default function ServiceContent() {
       <div className="vs-page">
         <div className="vs-wrap">
           <VsHero />
+          <VsReel />
           <VsTimeline />
           <VsProcess />
           <VsPlans />

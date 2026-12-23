@@ -16,7 +16,7 @@
 .vs-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
 .vs-btn { display: inline-block; padding: 1.1rem 2.5rem; border-radius: var(--radius-full); background: var(--vs-lime); color: #0b0b0c; text-decoration: none; font-weight: 700; transition: transform 0.2s; }
 .vs-btn:hover { transform: translateY(-2px); }
-.vs-link { color: var(--vs-fg); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.vs-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--vs-fg); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .vs-btn:focus-visible, .vs-link:focus-visible, .vs-clip:focus-visible, .vs-play:focus-visible, .vs-faq summary:focus-visible, .vs-scroll:focus-visible { outline: 3px solid var(--vs-lime); outline-offset: 3px; }
 .vs-small { color: var(--vs-muted); font-size: 0.9rem; margin-top: 2rem; }
 
@@ -32,15 +32,17 @@
 .vs-clap-arm { transform-origin: 0% 100%; margin-bottom: 2px; }
 .vs-clap-body { background: #1b1b1d; border: 2px solid #fff; border-radius: 0 0 6px 6px; padding: 1rem 1.25rem 1.4rem; display: grid; gap: 0.6rem; }
 .vs-clap-body p { margin: 0; display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--vs-line); padding-bottom: 0.45rem; font-size: 1.1rem; }
-.vs-clap-body b { font-size: 0.7rem; letter-spacing: 0.12em; color: var(--vs-muted); align-self: center; }
+.vs-clap-body b { font-size: 0.75rem; letter-spacing: 0.12em; color: var(--vs-muted); align-self: center; }
 
 /* línea de tiempo */
 .vs-monitor { display: grid; gap: 1rem; background: var(--vs-panel); border: 1px solid var(--vs-line); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; }
 @media (min-width: 760px) { .vs-monitor { grid-template-columns: 1.4fr 1fr; align-items: center; } }
-.vs-screen { aspect-ratio: 16 / 9; background: #000; border-radius: 8px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: flex-end; border-left: 6px solid var(--tc); }
-.vs-tag { align-self: flex-start; background: var(--tc); color: #0b0b0c; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: auto; }
-.vs-clip-title { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.05; margin: 0.5rem 0 0.25rem; }
-.vs-clip-meta { margin: 0; color: var(--vs-muted); font-size: 0.9rem; }
+.vs-screen { min-height: 300px; background: #000; border-radius: 8px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; border-left: 6px solid var(--tc); }
+.vs-tag { align-self: flex-start; background: var(--tc); color: #0b0b0c; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 4px; }
+.vs-clip-line { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.7rem); line-height: 1.1; margin: 0.35rem 0 0; text-wrap: balance; }
+@media (min-width: 760px) { .vs-screen { aspect-ratio: 16 / 9; } }
+.vs-clip-meta { margin: 0; color: var(--vs-muted); font-size: 0.9rem; line-height: 1.45; }
+.vs-clip-meta b { color: var(--vs-fg); font-weight: 600; }
 .vs-play { margin-top: 1rem; min-height: 44px; padding: 0.5rem 1.2rem; border-radius: var(--radius-full); border: 1.5px solid var(--vs-fg); background: transparent; color: var(--vs-fg); font: inherit; font-weight: 600; cursor: pointer; }
 .vs-scroll { overflow-x: auto; border: 1px solid var(--vs-line); border-radius: 12px; background: var(--vs-panel); }
 .vs-timeline { min-width: 640px; padding: 1rem; display: grid; gap: 0.6rem; }
@@ -48,9 +50,21 @@
 .vs-ruler span { font-size: 0.75rem; color: var(--vs-muted); letter-spacing: 0.04em; border-bottom: 1px solid var(--vs-line); padding-bottom: 0.4rem; }
 .vs-track-label { align-self: center; font-weight: 700; font-size: 0.85rem; }
 .vs-cell { display: flex; flex-direction: column; gap: 0.4rem; min-height: 44px; }
-.vs-clip { background: var(--clip); color: #0b0b0c; border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; text-align: left; font: 600 0.85rem/1.2 var(--font-body); cursor: pointer; opacity: 0.5; min-height: 44px; transition: opacity 0.25s; }
-.vs-clip:hover { opacity: 0.85; }
+.vs-clip { background: var(--clip); color: #0b0b0c; border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; text-align: left; font: 600 0.85rem/1.2 var(--font-body); cursor: pointer; opacity: 0.72; min-height: 44px; transition: opacity 0.25s; }
+.vs-clip:hover { opacity: 0.9; }
 .vs-clip[aria-pressed='true'] { opacity: 1; outline: 3px solid #fff; outline-offset: 2px; }
+
+/* videos reales */
+.vs-reel { margin-bottom: 0; }
+@media (min-width: 900px) { .vs-reel { grid-template-columns: 2fr 1fr; } }
+.vs-video { display: block; width: 100%; height: auto; aspect-ratio: 848 / 480; background: #000; border-radius: 8px; }
+.vs-reel-list { display: grid; gap: 0.6rem; }
+.vs-pick { display: grid; grid-template-columns: 104px 1fr; gap: 0.9rem; align-items: center; padding: 0.5rem; border: 1.5px solid transparent; border-radius: 10px; background: transparent; color: var(--vs-muted); font: 400 0.9rem/1.4 var(--font-body); text-align: left; cursor: pointer; }
+.vs-pick img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.vs-pick b { display: block; color: var(--vs-fg); font-size: 1.05rem; font-weight: 600; }
+.vs-pick:hover { background: rgba(255, 255, 255, 0.06); }
+.vs-pick[aria-pressed='true'] { border-color: var(--vs-lime); }
+.vs-pick:focus-visible, .vs-video:focus-visible { outline: 3px solid var(--vs-lime); outline-offset: 3px; }
 
 /* tira de película */
 .vs-strip { position: relative; background: #111; padding: 40px 1.25rem; border-radius: 6px; }
@@ -70,8 +84,8 @@
 
 /* faq y cierre */
 .vs-faq { max-width: 800px; }
-.vs-faq details { border-bottom: 1px solid var(--vs-line); padding: 1.25rem 0; }
-.vs-faq summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; }
+.vs-faq details { border-bottom: 1px solid var(--vs-line); padding: 0.6rem 0; }
+.vs-faq summary { cursor: pointer; padding: 0.65rem 0; font-weight: 600; font-size: 1.1rem; }
 .vs-faq details p { color: var(--vs-muted); line-height: 1.7; margin: 0.75rem 0 0; }
 .vs-cta { text-align: center; background: var(--vs-panel); border: 1px solid var(--vs-line); border-radius: 16px; padding: clamp(2rem, 6vw, 4.5rem); }
 .vs-cta .vs-lead { margin-left: auto; margin-right: auto; }
