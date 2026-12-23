@@ -1,7 +1,7 @@
 /**
  * CENTRALIZED SERVICES DATA
  * Source of truth for service information across the site.
- * Used by: ExpertiseHub, Home MagneticCards, Schema.org Service markup, Footer
+ * Used by: página de Servicios (hub.js) y sus datos para buscadores (ExpertiseHub)
  */
 
 export const services = [
@@ -9,12 +9,12 @@ export const services = [
     id: 'branding',
     slug: 'branding',
     title: 'Branding',
-    subtitle: 'Identidad y Narrativa de Marca',
+    subtitle: 'Logotipo, mensaje y voz',
     icon: '✦',
     navTarget: 'service_branding',
     routePath: '/servicios/branding',
-    desc: 'Identidad, posicionamiento y narrativa para que tu empresa cuente quién es con claridad y se distinga de su competencia.',
-    businessTrans: 'Una marca coherente justifica tus precios y hace que te elijan antes de comparar.',
+    desc: 'Logotipo, mensaje, voz y manual para que tu empresa se reconozca en todos lados.',
+    businessTrans: 'La marca define cómo te ves y cómo hablas.',
     longDesc: 'Definimos quién eres, a quién le hablas y cómo suenas y te ves en cada punto de contacto: logo, sistema visual, voz, manual y aplicaciones.',
     capabilities: [
       'Diagnóstico y posicionamiento',
@@ -31,13 +31,13 @@ export const services = [
     id: 'trafico',
     slug: 'trafico',
     title: 'Google Ads y Meta Ads',
-    subtitle: 'Pauta Digital Quirúrgica',
+    subtitle: 'Anuncios en Google, Facebook e Instagram',
     icon: '📡',
     navTarget: 'service_traffic',
     routePath: '/servicios/google-ads-meta-ads',
-    desc: 'Campañas de adquisición en Google Ads y Meta Ads, de extremo a extremo. Analizamos tu mercado y dirigimos tu mensaje al cliente que ya te está buscando y al que todavía no.',
-    businessTrans: 'Sistematizamos tus ventas. Dejas de depender de la suerte para tener un flujo predecible de clientes nuevos cada mes.',
-    longDesc: 'Mientras tu competencia sube videos bailando, nosotros entrenamos el algoritmo de Meta con conversiones de alto nivel. Usamos píxeles maduros y datos demográficos cerrados para mostrar tus ofertas únicamente a quienes ya tienen la tarjeta de crédito en la mano.',
+    desc: 'Aparece cuando te buscan y también antes de que te busquen.',
+    businessTrans: 'Los anuncios te traen visitas de gente que puede necesitar lo que vendes.',
+    longDesc: 'Planeamos, escribimos y administramos tus anuncios en Google, Facebook e Instagram: a quién le salen, qué dicen, a qué página llegan y qué se mide.',
     capabilities: [
       'Campañas de búsqueda en Google Ads: palabras clave, anuncios y páginas de destino',
       'Arquitectura de campañas por etapa de awareness',
@@ -71,13 +71,13 @@ export const services = [
     id: 'autoridad',
     slug: 'autoridad',
     title: 'Copywriting & Redes',
-    subtitle: 'Autoridad de Marca',
+    subtitle: 'Redes sociales y textos',
     icon: '🎯',
     navTarget: 'service_authority',
     routePath: '/servicios/redes-sociales',
-    desc: 'Escribimos textos persuasivos y diseñamos una identidad visual que transmite tu verdadera experiencia profesional.',
-    businessTrans: 'Generamos confianza real. Educamos a tu prospecto para que, cuando toque a tu puerta, ya esté convencido del valor de lo que ofreces.',
-    longDesc: 'La mayoría de las marcas hablan de sí mismas. "Somos líderes", "Tenemos experiencia". Nosotros escribimos sobre el dolor de tu cliente y posicionamos tu solución como la única opción lógica. Eso es copywriting de conversión.',
+    desc: 'Escribimos, diseñamos y publicamos tus redes para que se note qué haces distinto.',
+    businessTrans: 'En redes te ven seguido y conocen cómo trabajas.',
+    longDesc: 'Estrategia, textos, diseño y publicación de tus redes sociales. Escribimos sobre lo que le preocupa a tu cliente y sobre lo que tú sabes resolver.',
     capabilities: [
       'Desarrollo de manifiesto y voz de marca',
       'Copywriting de ventas y neuro-persuasión',
@@ -106,13 +106,13 @@ export const services = [
     id: 'ecosistemas',
     slug: 'ecosistemas',
     title: 'Desarrollo Web',
-    subtitle: 'Ecosistemas Digitales',
+    subtitle: 'Páginas web a la medida',
     icon: '⚡',
     navTarget: 'service_ecosystems',
     routePath: '/servicios/desarrollo-web',
-    desc: 'Creamos plataformas de alto rendimiento visual y tecnológico con React y estética de Silicon Valley.',
-    businessTrans: 'El componente donde se consolida la venta. Un sitio tan profesional que automáticamente justifica tus precios, blindando tu credibilidad 24/7.',
-    longDesc: 'Tu sitio web es tu vendedor más importante: trabaja 24/7, nunca se enferma y da la primera impresión a cada prospecto. Si esa primera impresión es una plantilla de WordPress que tarda 8 segundos en cargar, estás perdiendo clientes antes de que lean una sola palabra.',
+    desc: 'Páginas rápidas y hechas a la medida, para que entiendan qué vendes y te escriban.',
+    businessTrans: 'La página explica qué vendes y facilita que te escriban.',
+    longDesc: 'Diseñamos y programamos páginas web rápidas y a la medida, con textos claros, versión para celular y lo necesario para que Google las encuentre.',
     capabilities: [
       'Desarrollo con React, Next.js y Vite',
       'Diseño UI/UX de nivel Silicon Valley',
@@ -141,12 +141,12 @@ export const services = [
     id: 'contenido',
     slug: 'contenido',
     title: 'Contenido en video',
-    subtitle: 'CEO Content Studio',
+    subtitle: 'Videos para empresas',
     icon: '🎬',
     navTarget: 'service_content',
     routePath: '/contenido',
-    desc: 'Campañas de video mensuales para empresas B2B: explican tu producto, muestran cómo trabajas y posicionan a tus líderes.',
-    businessTrans: 'Tus clientes entienden qué vendes y por qué elegirte, sin depender de visitas ni catálogos.',
+    desc: 'Videos cada mes para que tus clientes entiendan qué vendes y por qué elegirte.',
+    businessTrans: 'En video explicas lo que sabes sin tener que repetirlo en cada visita.',
     longDesc: 'Diseñamos, coordinamos el rodaje y entregamos cada mes piezas de video listas para tu calendario: entrevistas al líder, recorridos de la empresa y demostraciones de producto.',
     capabilities: [
       'Diagnóstico y calendario mensual de piezas',
