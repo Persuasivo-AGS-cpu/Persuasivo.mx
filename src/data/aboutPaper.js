@@ -29,18 +29,18 @@ export const paperTicker = {
 };
 
 export const paperHead = {
-  kicker: 'Quiénes somos',
-  title: ['Somos Persuasivo. ', 'Hacemos que tu negocio crezca en internet.'],
-  deck: 'Meta Ads, Google Ads, desarrollo web y redes sociales con una estrategia clara.',
-  byline: 'Por Abraham Garza, fundador · Monterrey, N.L.',
+  kicker: 'Quién está detrás',
+  title: ['Soy Abraham Garza. ', 'Aquí hablas con quien hace tu proyecto.'],
+  deck: 'Desde 2022 hago páginas web, marcas, videos y anuncios para negocios que necesitan que los entiendan y los elijan.',
+  byline: 'Persuasivo, agencia de marketing digital · Monterrey, N.L.',
   photo: {
     src: '/nosotros/abraham-garza.webp',
     alt: 'Abraham Garza, fundador de Persuasivo',
     caption: 'Abraham Garza, fundador de Persuasivo, en Monterrey.',
   },
   body: [
-    'Persuasivo es una agencia digital en Monterrey. Desde 2022 construyo sistemas de crecimiento digital para negocios en México y Estados Unidos.',
-    'Trabajas directamente con quien hace el trabajo. Sin cuentas que solo coordinan y facturan.',
+    'Persuasivo nació en Monterrey con una idea sencilla: que el dueño de un negocio pueda hablar con la persona que va a hacer su página, su marca o su campaña.',
+    'Por eso trabajamos con pocos clientes a la vez. Primero entendemos qué vendes y a quién. Después decidimos juntos qué vale la pena hacer y qué no.',
   ],
 };
 
@@ -57,42 +57,46 @@ export const paperIndex = {
   items: homeServices.map((s, i) => ({ ...s, page: i + 2 })),
 };
 
-export const paperWhy = {
-  label: 'Por qué lo hacemos',
-  title: 'Cada peso debería tener una razón y un destino claro.',
-  paragraphs: [
-    'No creamos campañas para verse bien en un reporte. Construimos ecosistemas digitales que generan clientes reales, ventas reales, crecimiento real. Ese es el único estándar que nos importa.',
-    'Empecé Persuasivo porque vi demasiadas agencias vendiendo humo: promesas grandes, reportes bonitos y resultados que nadie podía explicar.',
+// Respuestas en primera persona: las aprueba Abraham antes de publicarse.
+export const paperInterview = {
+  label: 'La entrevista',
+  title: 'Cuatro preguntas al fundador',
+  items: [
+    ['¿Por qué empezaste Persuasivo?', 'Porque vi demasiadas agencias vendiendo humo: promesas grandes, reportes bonitos y resultados que nadie podía explicar.'],
+    ['¿Qué haces distinto?', 'Menos clientes y más atención. No toco un anuncio ni escribo una línea de código sin entender tu negocio y a tu cliente.'],
+    ['¿Con quién voy a hablar?', 'Con quien hace el trabajo. No hay cuentas que solo coordinan y facturan.'],
+    ['¿Cómo sé si funciona?', 'Acordamos qué vamos a medir desde el primer día. Sabes qué se hizo, por qué y qué sigue, sin tecnicismos.'],
   ],
-  quote: 'Mi apuesta es diferente: menos clientes, más atención, resultados que puedas ver en tu banco.',
+  quote: 'Cada peso debería tener una razón y un destino claro.',
 };
 
-export const paperPrinciples = {
-  title: 'Por qué Persuasivo',
+export const paperPrice = {
+  title: 'Aviso',
+  text: 'El diagnóstico es gratis y dura 30 minutos.',
+  button: 'Pedir el mío',
+};
+
+// Notas de proyectos: el titular cuenta algo que se puede ver en cada sitio.
+export const paperNews = {
+  title: 'Proyectos en primera plana',
+  all: 'Ver todos los proyectos',
   items: [
-    ['Estrategia antes que ejecución', 'No tocamos un anuncio ni escribimos una línea de código sin entender a fondo tu negocio y a tus clientes ideales.'],
-    ['Resultados con nombre y apellido', 'Cada proyecto tiene métricas definidas desde el día uno. No hablamos de "alcance" — hablamos de ventas y leads.'],
-    ['Comunicación sin traductor', 'Reportes claros, sin jerga técnica innecesaria. Sabes exactamente qué se hizo, por qué, y qué sigue.'],
-    ['Velocidad de startup, rigor de agencia', 'Tomamos decisiones rápido y las ejecutamos bien. Sin burocracia. Sin capas de aprobación interminables.'],
-    ['Un solo punto de contacto', 'Trabajas directamente con quien hace el trabajo. Sin cuentas que solo coordinan y facturan.'],
-    ['Nos importa tu industria', 'Antes de proponer cualquier solución, estudiamos tu mercado, tu competencia y tu cliente.'],
+    { slug: 'alasador', head: 'Una calculadora dice cuántas alitas llevar a la carne asada' },
+    { slug: 'plei-fun', head: 'Niños juegan sin anuncios y sus papás respiran tranquilos' },
+    { slug: 'monterrey-juridico', head: 'Un test de seis preguntas llega antes que la llamada difícil' },
+    { slug: 'edificio-elypse', head: 'Un edificio pregunta primero qué estás buscando' },
+    { slug: 'grupo-aph', head: 'Un catálogo industrial que empieza por la obra' },
+    { slug: 'renters-mx', head: 'Propietarios y asesores, cada quien con su propio botón' },
   ],
 };
 
 export const paperMethod = {
   title: 'Cómo trabajamos',
   items: [
-    ['01', 'Diagnóstico', 'Analizamos tu situación actual: tráfico, competencia, embudos, mensaje y conversión. Sin costo, sin compromiso.'],
-    ['02', 'Arquitectura', 'Diseñamos el sistema completo antes de ejecutar. Qué canales, qué presupuesto, qué mensaje, qué orden.'],
-    ['03', 'Ejecución y Escala', 'Implementamos, medimos y optimizamos semana a semana. Escalamos lo que funciona. Cortamos lo que no.'],
+    ['01', 'Diagnóstico', 'Revisamos qué tienes hoy, contra quién compites y qué frena a tus clientes. Es gratis y no te compromete a nada.'],
+    ['02', 'Plan', 'Definimos qué se hace, en qué orden y con qué presupuesto, antes de diseñar o publicar.'],
+    ['03', 'Trabajo y ajuste', 'Lo hacemos, medimos lo que acordamos y ajustamos. Se queda lo que funciona; lo demás se corta.'],
   ],
-};
-
-export const paperCorrespondents = {
-  title: 'Corresponsalías',
-  places: ['Monterrey', 'CDMX', 'Houston', 'Austin'],
-  creditsTitle: 'Especialidades',
-  credits: ['Meta Ads', 'Google Ads', 'Desarrollo web'],
 };
 
 export const paperClassified = {

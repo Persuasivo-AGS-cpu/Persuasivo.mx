@@ -9,6 +9,8 @@
 
 /* cabecera */
 .pp-strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.4rem 0; border-top: 3px solid var(--pp-ink); border-bottom: 1px solid var(--pp-ink); font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+/* espacio apartado para la fecha, que llega después */
+.pp-edition { display: inline-block; min-width: 22em; }
 .pp-name { font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(3.2rem, 13vw, 10rem); line-height: 0.9; letter-spacing: -0.02em; text-align: center; text-transform: uppercase; margin: 0.35em 0 0.1em; }
 .pp-tagline { text-align: center; font-style: italic; font-size: 1.05rem; margin: 0 0 0.6rem; }
 .pp-rule2 { height: 5px; border: 0; border-top: 3px solid var(--pp-ink); border-bottom: 1px solid var(--pp-ink); margin: 0; }
@@ -51,7 +53,6 @@
 .pp-dropcap::first-letter { float: left; margin: 0.04em 0.1em 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 4.2em; line-height: 0.8; }
 
 /* foto de prensa */
-.pp-photo-link { display: block; color: inherit; text-decoration: none; }
 .pp-photo-wrap { position: relative; display: block; }
 .pp-photo { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 15%; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; }
 .pp-photo-wrap::after { content: ''; position: absolute; inset: 0; background: radial-gradient(rgba(0, 0, 0, 0.5) 1px, transparent 1.4px) 0 0 / 4px 4px; mix-blend-mode: multiply; opacity: 0.22; pointer-events: none; }
@@ -72,21 +73,35 @@
 .pp-stats span { font-family: var(--font-body); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .pp-quote { margin: 1rem 0; padding: 0.7rem 0; border-top: 3px solid var(--pp-ink); border-bottom: 1px solid var(--pp-ink); font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 1.4rem; line-height: 1.2; }
 
-/* interiores */
-.pp-inside { display: grid; margin-top: 1.5rem; border-top: 3px double var(--pp-ink); }
-.pp-inside > section { padding: 1.25rem 0; border-top: 1px solid var(--pp-ink); }
-.pp-inside > section:first-child { border-top: 0; }
-@media (min-width: 900px) {
-  .pp-inside { grid-template-columns: repeat(3, 1fr); }
-  .pp-inside > section { padding: 1.25rem; border-top: 0; border-left: 1px solid var(--pp-ink); }
-  .pp-inside > section:first-child { padding-left: 0; border-left: 0; }
-  .pp-inside > section:last-child { padding-right: 0; }
-}
-.pp-list { display: grid; gap: 0.9rem; margin: 0; padding: 0; list-style: none; counter-reset: pp; }
-.pp-list li { counter-increment: pp; }
-.pp-list--roman .pp-h3::before { content: counter(pp, upper-roman) '. '; color: var(--pp-red); }
+/* entrevista */
+.pp-qa { margin: 0; }
+.pp-qa dt { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; line-height: 1.2; }
+.pp-qa dd { margin: 0.3rem 0 1.1rem; line-height: 1.55; }
+.pp-box--ad { background: rgba(255, 255, 255, 0.45); text-align: center; }
+.pp-box--ad .pp-btn { display: block; padding: 0.8rem 0.5rem; }
+
+/* secciones interiores */
+.pp-section { margin: clamp(2rem, 5vw, 3.5rem) 0 1.25rem; padding: 0.5rem 0; border-top: 3px solid var(--pp-ink); border-bottom: 1px solid var(--pp-ink); font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.1; }
+.pp-news-grid { display: grid; gap: 2rem 0; }
+.pp-note { display: block; color: inherit; text-decoration: none; }
+.pp-note img { display: block; width: 100%; height: auto; border: 1px solid var(--pp-ink); filter: grayscale(1) contrast(1.05); transition: filter 0.35s; }
+.pp-note:hover img, .pp-note:focus-visible img { filter: none; }
+.pp-note:hover .pp-photo-wrap::after, .pp-note:focus-visible .pp-photo-wrap::after { opacity: 0; }
+.pp-note .pp-kicker { display: block; margin: 0.8rem 0 0.25rem; }
+.pp-note .pp-h3 { font-size: 1.45rem; text-wrap: balance; }
+.pp-note:hover .pp-h3 { text-decoration: underline; text-decoration-thickness: 1px; }
+.pp-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.25rem; color: inherit; font-family: var(--font-body); font-weight: 700; text-underline-offset: 4px; }
+.pp-inside { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
 .pp-num { margin-right: 0.35rem; color: var(--pp-red); font-family: var(--font-body); font-size: 0.8rem; font-weight: 700; }
-.pp-inline { margin: 0 0 1rem; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; font-family: var(--font-body); font-size: 0.85rem; }
+@media (min-width: 700px) {
+  .pp-news-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 2rem; }
+}
+@media (min-width: 1000px) {
+  .pp-news-grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .pp-news-grid > *, .pp-inside > li { position: relative; }
+  .pp-news-grid > :not(:nth-child(3n + 1))::before, .pp-inside > li + li::before { content: ''; position: absolute; inset: 0 auto 0 -1.25rem; border-left: 1px solid var(--pp-ink); }
+  .pp-inside { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+}
 
 /* clasificado y pie */
 .pp-classified { max-width: 720px; margin: 1.5rem auto 0; padding: 1.5rem; border: 3px double var(--pp-ink); background: rgba(255, 255, 255, 0.35); text-align: center; }
@@ -95,11 +110,11 @@
 .pp-btn:hover { background: var(--pp-ink); color: var(--pp-lime); }
 .pp-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-top: 1.5rem; padding-top: 0.5rem; border-top: 3px solid var(--pp-ink); font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
-.pp-btn:focus-visible, .pp-index a:focus-visible, .pp-ticker-btn:focus-visible, .pp-photo-link:focus-visible { outline: 3px solid var(--pp-red); outline-offset: 3px; }
+.pp-btn:focus-visible, .pp-index a:focus-visible, .pp-ticker-btn:focus-visible, .pp-note:focus-visible, .pp-more:focus-visible { outline: 3px solid var(--pp-red); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .pp-ticker-track { animation: none; width: auto; flex-wrap: wrap; }
   .pp-ticker-track ul[aria-hidden='true'] { display: none; }
   .pp-ticker-track ul { white-space: normal; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-  .pp-btn { transition: none; }
+  .pp-btn, .pp-note img { transition: none; }
 }

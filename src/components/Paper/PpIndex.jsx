@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import PpReveal from './PpReveal';
-import { paperIndex, paperStats } from '../../data/aboutPaper';
+import { paperIndex, paperPrice, paperStats } from '../../data/aboutPaper';
 
 export default function PpIndex() {
   return (
@@ -22,6 +22,11 @@ export default function PpIndex() {
           <ul className="pp-stats">
             {paperStats.map(([v, l]) => <li key={l}><strong>{v}</strong><span>{l}</span></li>)}
           </ul>
+        </div>
+        <div className="pp-box pp-box--ad">
+          <h2 className="pp-box-title">{paperPrice.title}</h2>
+          <p className="pp-p">{paperPrice.text}</p>
+          <Link to="/consulta-gratis" className="pp-btn">{paperPrice.button}</Link>
         </div>
       </PpReveal>
     </aside>

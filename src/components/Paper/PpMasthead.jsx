@@ -9,7 +9,7 @@ export default function PpMasthead() {
   return (
     <header>
       <div className="pp-strip">
-        <span>{paperMasthead.place}{edition && ` · ${edition}`}</span>
+        <span>{paperMasthead.place} <span className="pp-edition">{edition && `· ${edition}`}</span></span>
         <span>{paperMasthead.founded}</span>
         <span>{paperMasthead.price}</span>
       </div>

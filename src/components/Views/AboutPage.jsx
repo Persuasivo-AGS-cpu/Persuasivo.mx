@@ -1,13 +1,14 @@
 import React from 'react';
 import { m as motion } from 'framer-motion';
-import Seo from '../Seo';
+import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import PpMasthead from '../Paper/PpMasthead';
 import PpTicker from '../Paper/PpTicker';
 import PpHeadline from '../Paper/PpHeadline';
 import PpIndex from '../Paper/PpIndex';
-import PpWhy from '../Paper/PpWhy';
-import PpInside from '../Paper/PpInside';
+import PpInterview from '../Paper/PpInterview';
+import PpNews from '../Paper/PpNews';
+import PpMethod from '../Paper/PpMethod';
 import PpClassified from '../Paper/PpClassified';
 import '../Paper/paper.css';
 
@@ -25,10 +26,23 @@ export default function AboutPage() {
     >
       <Seo
         title="Quiénes somos: Abraham Garza y Persuasivo, Monterrey"
-        description="Persuasivo es una agencia de marketing digital en Monterrey. Conoce a Abraham Garza, quién hace el trabajo y cómo trabajamos."
+        description="Conoce a Abraham Garza, fundador de Persuasivo en Monterrey: por qué empezó la agencia, cómo trabaja y los proyectos que ha hecho."
         path="/nosotros"
         crumbs={[['Nosotros', '/nosotros']]}
-      />
+      >
+        <JsonLd data={{
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          url: 'https://www.persuasivo.mx/nosotros',
+          mainEntity: {
+            '@type': 'Person',
+            name: 'Abraham Garza',
+            jobTitle: 'Fundador de Persuasivo',
+            image: 'https://www.persuasivo.mx/nosotros/abraham-garza.webp',
+            worksFor: { '@id': 'https://www.persuasivo.mx/#organization' },
+          },
+        }} />
+      </Seo>
 
       <div className="pp-page">
         <div className="pp-sheet">
@@ -36,10 +50,11 @@ export default function AboutPage() {
           <PpTicker />
           <div className="pp-front">
             <PpHeadline />
+            <PpInterview />
             <PpIndex />
-            <PpWhy />
           </div>
-          <PpInside />
+          <PpNews />
+          <PpMethod />
           <PpClassified />
         </div>
       </div>
