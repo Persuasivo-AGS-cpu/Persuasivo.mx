@@ -7,7 +7,7 @@ import PhoneFrame from '../Home/PhoneFrame';
 const heroPhones = [
   { src: '/showcase/p-renters.webp', alt: 'Renters', y: 40, delay: 0.3 },
   { src: '/showcase/p-plei.webp', alt: 'Plei', y: -30, delay: 0.45 },
-  { src: '/showcase/p-elypse.webp', alt: 'Edificio Elypse', y: 60, delay: 0.6 },
+  { src: '/showcase/p-alasador.webp', alt: 'Alasador', y: 60, delay: 0.6 },
 ];
 
 const ease = [0.16, 1, 0.3, 1];
@@ -87,7 +87,7 @@ export default function LandingHero() {
         </div>
 
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '2.5rem' }}>
-          Proyectos: Renters · Plei · Monterrey Jurídico · Edificio Elypse · Grupo APH
+          Proyectos: Renters · Plei · Monterrey Jurídico · Edificio Elypse · Grupo APH · Alasador
         </p>
         </div>
 

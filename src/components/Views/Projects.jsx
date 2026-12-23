@@ -12,13 +12,13 @@ export default function Projects() {
     <div style={{ background: 'var(--bg-void)' }}>
       <Seo
         title="Proyectos: páginas web hechas en Monterrey | Persuasivo"
-        description="Renters, Plei, Monterrey Jurídico, Edificio Elypse y Grupo APH: sitios en línea que puedes abrir y probar hoy mismo."
+        description="Renters, Plei, Monterrey Jurídico, Edificio Elypse, Grupo APH y Alasador: proyectos reales que puedes ver y probar."
         path="/proyectos"
         crumbs={[['Proyectos', '/proyectos']]}
       />
       <div className="pj-page">
-        <h1>Proyectos que puedes abrir hoy.</h1>
-        <p className="pj-lead">Todos están en línea. Ábrelos, úsalos en tu celular y juzga por ti.</p>
+        <h1>Proyectos con nombre y apellido.</h1>
+        <p className="pj-lead">Abre los sitios, úsalos en tu celular y juzga por ti.</p>
         <ul className="pj-list">
           {realProjects.map((p, i) => (
             <li key={p.id} className="pj-item">
@@ -27,9 +27,12 @@ export default function Projects() {
                 <h2>{p.title}</h2>
                 <p className="pj-kind">{p.industry}</p>
                 <p>{p.challenge}</p>
+                {!p.href && <p><strong>Su sitio está por publicarse.</strong></p>}
                 <div className="pj-links">
                   <Link to={`/work/${p.slug}`} aria-label={`Cómo lo resolvimos: ${p.title}`}>Cómo lo resolvimos</Link>
-                  <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Abrir el sitio de ${p.title}`}>Abrir el sitio ↗</a>
+                  {p.href
+                    ? <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Abrir el sitio de ${p.title}`}>Abrir el sitio ↗</a>
+                    : <a href={p.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram de ${p.title}`}>Ver en Instagram ↗</a>}
                 </div>
               </div>
             </li>

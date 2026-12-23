@@ -8,7 +8,7 @@
  */
 
 export const caseStudies = [
-  // Proyectos propios y de clientes con sitio en línea. Cada dato de aquí se puede comprobar en `href`.
+  // Proyectos propios y de clientes con sitio en línea. Cada dato de aquí se puede comprobar en su sitio.
   {
     id: 'renters-mx',
     slug: 'renters-mx',
@@ -96,6 +96,25 @@ export const caseStudies = [
     metric: 'Catálogo industrial con estimador de proyecto',
     challenge: 'Un distribuidor con varias marcas y productos muy distintos, de puertas cortafuego a rampas para andenes, necesitaba que cada visitante encontrara lo suyo sin conocer el catálogo.',
     solution: 'El sitio ordena el catálogo por marca y suma un estimador: la persona elige qué tipo de edificio está construyendo y llega a la solución que le corresponde. Para proyectos en obra, puede mandar sus planos.',
+    real: true,
+    featured: true
+  },
+  {
+    // Sitio terminado, aún sin dirección definitiva: al publicarse, agregar `href` y quitar `instagram`.
+    id: 'alasador',
+    slug: 'alasador',
+    title: 'Alasador',
+    category: 'ecosistemas',
+    categoryLabel: 'Desarrollo Web',
+    industry: 'Alitas marinadas para asar · Monterrey',
+    img: '/showcase/p-alasador.webp',
+    wide: '/showcase/w-alasador.webp',
+    tint: '#b80fe0',
+    instagram: 'https://www.instagram.com/alasador.mx/',
+    tags: ['Catálogo', 'Calculadora de bolsas', 'Pedido por Instagram'],
+    metric: 'Catálogo para pedir alitas por Instagram',
+    challenge: 'Alasador vende alitas crudas, ya marinadas, en bolsas de un kilo. Había que explicar un producto poco común, antojar nueve sabores y resolver la duda de siempre: cuántas bolsas pedir.',
+    solution: 'El sitio habla como en una carne asada: «Tú pon el carbón». La persona elige sabores, una calculadora le sugiere cuántas bolsas llevar según los invitados, y su lista queda lista para pegarla en el chat de Instagram. También enseña a asarlas, paso a paso.',
     real: true,
     featured: true
   },

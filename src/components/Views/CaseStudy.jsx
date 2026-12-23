@@ -127,8 +127,8 @@ export default function CaseStudy() {
         )}
 
         {/* Live Link */}
-        {project.href && (
-          <a href={project.href} target="_blank" rel="noopener noreferrer" style={{
+        {(project.href || project.instagram) && (
+          <a href={project.href || project.instagram} target="_blank" rel="noopener noreferrer" style={{
             display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
             background: 'var(--bg-card)', color: 'var(--text-primary)', padding: '1rem 2rem',
             borderRadius: 'var(--radius-md)', textDecoration: 'none', fontWeight: 700,
@@ -136,7 +136,7 @@ export default function CaseStudy() {
           }}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--text-primary)'; e.currentTarget.style.background = 'var(--text-primary)'; e.currentTarget.style.color = '#FFF'; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-medium)'; e.currentTarget.style.background = 'var(--bg-card)'; e.currentTarget.style.color = 'var(--text-primary)'; }}
-          >Ver proyecto en vivo ↗</a>
+          >{project.href ? 'Ver proyecto en vivo ↗' : 'Ver en Instagram ↗'}</a>
         )}
 
         {/* Related */}
