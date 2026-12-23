@@ -7,32 +7,44 @@ const clamp = (v) => Math.max(0, Math.min(1, v));
 const StageCtx = createContext(null);
 export const useStage = () => useContext(StageCtx);
 
-// Avance de cada bloque: los de `i` menor cambian primero. Misma cuenta que --q en webSketch.css.
-export const stepAt = (p, i, n) => clamp((p * (n + 3) - i) / 3);
+// Avance de un bloque dentro de su tramo w = [inicio, fin]. Misma cuenta que --q en webSketch.css.
+const stepAt = (p, [a, z]) => clamp((p - a) / (z - a));
+const span = ([a, z]) => ({ '--a': a, '--z': z });
 
 // Etapa que no se mueve (hojas del cierre).
-export function FixedStage({ p, n, children, className = '' }) {
-  const stage = useMemo(() => ({ p, n, subs: new Set() }), [p, n]);
-  return <StageCtx.Provider value={stage}><div className={className} style={{ '--p': p, '--n': n }}>{children}</div></StageCtx.Provider>;
+export function FixedStage({ p, children }) {
+  const stage = useMemo(() => ({ p, subs: new Set() }), [p]);
+  return <StageCtx.Provider value={stage}><div style={{ '--p': p }}>{children}</div></StageCtx.Provider>;
 }
 
 /**
  * Sección que se queda fija mientras cambia de aspecto.
  * `rest`: aspecto sin movimiento (0 = el de llegada, 1 = el ya transformado).
- * `from`/`to`: tramo de la pausa en el que ocurre el cambio; antes y después se puede leer con calma.
+ * `moments`: qué se ilumina en cada tramo (ver webMoments). La guía lee el mismo dato (data-m), así nunca se desfasan.
  */
-export function PinStage({ id, className = '', hold = 170, n = 10, rest = 0, from = 0.12, to = 0.82, children }) {
+export function PinStage({ id, className = '', hold = 150, rest = 0, from = 0, to = 1, moments, name, children }) {
   const wrap = useRef(null);
   const pin = useRef(null);
   const reduce = useReducedMotion();
-  const stage = useMemo(() => ({ p: rest, n, subs: new Set() }), [rest, n]);
+  const stage = useMemo(() => ({ p: rest, subs: new Set() }), [rest]);
 
   useEffect(() => {
     const el = wrap.current;
     const box = pin.current;
+    const aim = (p) => {
+      if (!moments || reduce) return;
+      let m = 0;
+      moments.forEach((x, i) => { if (p >= x.at) m = i; });
+      if (el.dataset.m === String(m)) return;
+      el.dataset.m = m;
+      const { focus } = moments[m];
+      box.querySelectorAll('[data-f]').forEach((x) => { x.dataset.s = !focus ? '' : x.dataset.f === focus ? 'on' : 'off'; });
+      window.dispatchEvent(new Event('ws-moment'));
+    };
     const paint = (p) => {
       stage.p = p;
       el.style.setProperty('--p', p.toFixed(4));
+      aim(p);
       stage.subs.forEach((fn) => fn(p));
     };
     if (reduce) { paint(rest); return undefined; }
@@ -71,11 +83,11 @@ export function PinStage({ id, className = '', hold = 170, n = 10, rest = 0, fro
       window.removeEventListener('scroll', ask);
       window.removeEventListener('resize', size);
     };
-  }, [reduce, stage, rest, from, to]);
+  }, [reduce, stage, rest, from, to, moments]);
 
   return (
     <StageCtx.Provider value={stage}>
-      <section ref={wrap} id={id} className={`ws-stage ${className}`} style={{ '--p': rest, '--n': n, '--hold': `${hold}svh` }}>
+      <section ref={wrap} id={id} data-sec={name} className={`ws-stage ${className}`} style={{ '--p': rest, '--hold': `${hold}svh` }}>
         <div ref={pin} className="ws-pin">{children}</div>
       </section>
     </StageCtx.Provider>
@@ -88,9 +100,9 @@ const Side = ({ name, real, children }) => (real || typeof children !== 'string'
   ? <span className={name} aria-hidden={real ? undefined : true}>{children}</span>
   : <span className={name} aria-hidden="true" data-t={children} />);
 
-export function Morph({ i = 0, as: Tag = 'div', className = '', a, b, read = 'a' }) {
+export function Morph({ w, as: Tag = 'div', className = '', a, b, read = 'a' }) {
   return (
-    <Tag className={`ws-morph ${className}`} style={{ '--i': i }}>
+    <Tag className={`ws-morph ${className}`} style={span(w)}>
       <Side name="ws-a" real={read === 'a'}>{a}</Side>
       <Side name="ws-b" real={read === 'b'}>{b}</Side>
     </Tag>
@@ -98,7 +110,7 @@ export function Morph({ i = 0, as: Tag = 'div', className = '', a, b, read = 'a'
 }
 
 // Marco a lápiz que se endereza con la etapa. Ocupa el elemento que lo contiene.
-export function Ink({ kind = 'rect', seed = 1, i = 0, width, fill = false, soft = false }) {
+export function Ink({ kind = 'rect', seed = 1, w: when, width, fill = false }) {
   const stage = useStage();
   const reduce = useReducedMotion();
   const svg = useRef(null);
@@ -116,6 +128,7 @@ export function Ink({ kind = 'rect', seed = 1, i = 0, width, fill = false, soft 
   const [w, h] = size;
   const strokes = useMemo(() => (w && h ? makeStrokes(kind, w, h, seed, { width }) : null), [kind, w, h, seed, width]);
   const drawn = useRef(false);
+  const [from, to] = when;
 
   useLayoutEffect(() => {
     if (!strokes) return undefined;
@@ -123,7 +136,7 @@ export function Ink({ kind = 'rect', seed = 1, i = 0, width, fill = false, soft 
     let draw = drawn.current || reduce || stage.p > 0 ? 1 : 0;
     let lastK = -1;
     const paint = () => {
-      const k = stepAt(stage.p, i, stage.n);
+      const k = stepAt(stage.p, [from, to]);
       if (k === lastK && draw === 1) return;
       if (draw === 1) lastK = k;
       const e = k * k * (3 - 2 * k);
@@ -147,10 +160,10 @@ export function Ink({ kind = 'rect', seed = 1, i = 0, width, fill = false, soft 
       raf = requestAnimationFrame(run);
     }
     return () => { stage.subs.delete(paint); cancelAnimationFrame(raf); };
-  }, [strokes, stage, i, fill, reduce, seed]);
+  }, [strokes, stage, from, to, fill, reduce, seed]);
 
   return (
-    <svg ref={svg} className={`ws-ink${soft ? ' ws-ink--soft' : ''}`} width={w} height={h} aria-hidden="true" style={{ '--i': i }}>
+    <svg ref={svg} className="ws-ink" width={w} height={h} aria-hidden="true" style={span(when)}>
       <path className="ws-ink-marker" /><path fill="url(#ws-grafito)" /><path className="ws-ink-exact" />
     </svg>
   );

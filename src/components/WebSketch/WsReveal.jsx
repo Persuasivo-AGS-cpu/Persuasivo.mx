@@ -6,7 +6,7 @@ import { ProofStill } from './WsProof';
 import { PricingSheet } from './WsPricing';
 import { FaqSheet } from './WsFaq';
 import WsHeroFinal from './WsHeroFinal';
-import { webClose, webStages, WEB_WA } from '../../data/webSketch';
+import { webRecap, webStages } from '../../data/webSketch';
 
 const ease = (t) => (t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t));
 const mix = (a, b, k) => a + (b - a) * k;
@@ -27,8 +27,8 @@ function Sheets() {
       const s = phone ? 0.205 : 0.186;
       const gap = W * (phone ? 0.03 : 0.022);
       const x0 = (W - (W * s * 4 + gap * 3)) / 2;
-      const floor = V - (phone ? 108 : 34);
-      const caps = phone ? [0.2, 0.3, 0.4, 0.47] : [0.4, 0.5, 0.64, 0.84];
+      const floor = V * 0.88 - (phone ? 30 : 36);
+      const caps = phone ? [0.2, 0.3, 0.4, 0.47] : [0.4, 0.48, 0.58, 0.68];
       m = sheets.map((el, i) => {
         const h = Math.min(el.firstElementChild.offsetHeight, (V * caps[i]) / s);
         el.style.height = `${Math.max(h, i === 3 ? V : 0)}px`;
@@ -56,7 +56,7 @@ function Sheets() {
         el.style.opacity = ease(q * 3);
       });
       labels.forEach((el, i) => {
-        el.style.transform = `translate(${m[i].x}px, ${m[i].y - 28}px)`;
+        el.style.transform = `translate(${m[i].x}px, ${m[i].y - (box.offsetWidth < 760 ? 26 : 34)}px)`;
         el.style.opacity = ease((p - 0.72 - (3 - i) * 0.05) / 0.12);
       });
     };
@@ -90,16 +90,13 @@ export default function WsReveal() {
     io.observe(near.current);
     return () => io.disconnect();
   }, []);
-  const [a, mark, b] = webClose.title;
   return (
     <div ref={near}>
-      <PinStage className="ws-stage--end" n={1} rest={1} hold={210} from={0.06} to={0.86}>
+      <PinStage className="ws-stage--end" rest={1} hold={120} from={0.04} to={0.84}>
         <div className="ws-end">
           {show && <Sheets />}
           <div className="ws-end-copy">
-            <h2 className="ws-end-title">{a}<em>{mark}</em>{b}</h2>
-            <p>{webClose.text}</p>
-            <a className="ws-cta" href={WEB_WA} target="_blank" rel="noopener noreferrer">{webClose.cta}</a>
+            <h2 className="ws-end-title">{webRecap.title[0]}<br /><em>{webRecap.title[1]}</em></h2>
           </div>
         </div>
       </PinStage>

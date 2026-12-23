@@ -1,6 +1,6 @@
 import React from 'react';
-import { Comment } from './parts';
-import { webBenefits, webNotes } from '../../data/webSketch';
+import { Say } from './parts';
+import { webBenefits } from '../../data/webSketch';
 
 const bar = (w) => <i style={{ '--w': `${w}%` }} />;
 
@@ -38,7 +38,6 @@ export function BenefitsSheet({ look, copy = false }) {
       <div className="ws-wide">
         <div className="ws-ben-head">
           <H className="ws-h2">Una web que trabaja <em>por ti</em></H>
-          {look === 'wire' && !copy && <Comment n="3">{webNotes.benefits}</Comment>}
         </div>
         <div className="ws-ben-grid">
           {webBenefits.map((b) => (
@@ -55,5 +54,10 @@ export function BenefitsSheet({ look, copy = false }) {
 }
 
 export default function WsBenefits() {
-  return <section id="wireframe" className="ws-sec-wire"><BenefitsSheet look="wire" /></section>;
+  return (
+    <section id="wireframe" data-sec="benefits" className="ws-sec-wire">
+      <Say sec="benefits" />
+      <div className="ws-view"><BenefitsSheet look="wire" /></div>
+    </section>
+  );
 }

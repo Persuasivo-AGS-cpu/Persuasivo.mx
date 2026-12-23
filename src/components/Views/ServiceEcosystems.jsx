@@ -9,7 +9,8 @@ import WsProof from '../WebSketch/WsProof';
 import WsPricing from '../WebSketch/WsPricing';
 import WsFaq from '../WebSketch/WsFaq';
 import WsReveal from '../WebSketch/WsReveal';
-import WsRail from '../WebSketch/WsRail';
+import WsClose from '../WebSketch/WsClose';
+import WsGuide from '../WebSketch/WsGuide';
 import '../WebSketch/webSketch.css';
 
 export default function ServiceEcosystems() {
@@ -27,13 +28,16 @@ export default function ServiceEcosystems() {
       </Seo>
       <div className="ws-page">
         <Graphite />
-        <WsHero />
-        <WsBenefits />
-        <WsProof />
-        <WsPricing />
+        <div className="ws-show">
+          <WsGuide />
+          <WsHero />
+          <WsBenefits />
+          <WsProof />
+          <WsPricing />
+        </div>
         <WsFaq />
         <WsReveal />
-        <WsRail />
+        <WsClose />
       </div>
       <Footer />
     </motion.div>
