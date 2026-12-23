@@ -1,21 +1,18 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { hubServices, hubJourney } from '../../data/hub';
+import { hubJourney } from '../../data/hub';
+import { JourneyScreen } from './HubScenes';
 
 export default function HubJourney() {
   return (
     <section className="hub-journey">
       <h2 className="hub-h2">{hubJourney.title}</h2>
-      <p className="hub-p">{hubJourney.sub}</p>
-      <ol className="hub-steps">
-        {hubServices.map((s, i) => (
-          <li key={s.id}>
-            <span className="hub-dot" aria-hidden="true">{i + 1}</span>
-            <Link to={s.to}>{s.title}</Link>
-            <span>{s.role}</span>
-          </li>
+      <p className="hub-lead">{hubJourney.sub}</p>
+      <ol>
+        {hubJourney.steps.map((s, i) => (
+          <li key={s.id}><div><JourneyScreen id={s.id} /></div><h3>{i + 1}. {s.title}</h3><p>{s.text}</p></li>
         ))}
       </ol>
+      <p className="hub-end">{hubJourney.end}</p>
     </section>
   );
 }
