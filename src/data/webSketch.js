@@ -1,48 +1,66 @@
 import { waLink } from './contact.js';
-import { getServiceBySlug } from './servicesData.js';
-
-const svc = getServiceBySlug('ecosistemas');
 
 export const WEB_WA = waLink('Hola, quiero cotizar una página web');
 
-export const webKicker = 'Esto es un boceto de la página que te vamos a construir. Léela como cliente: ya te está vendiendo el servicio.';
-
 export const webHero = {
-  title: ['Tu sitio web, trabajando de ', 'vendedor', ' las 24 horas.'],
-  sub: 'Páginas rápidas, hechas a la medida, que convierten visitas en cotizaciones por WhatsApp.',
+  kicker: 'Persuasivo · Desarrollo web',
+  title: 'Tu sitio web, trabajando de vendedor las 24 horas.',
+  sub: 'Páginas rápidas y hechas a la medida, para que quien te visita entienda qué vendes y te escriba.',
+  price: 'Desde $35,000 MXN.',
   cta: 'Cotizar mi sitio',
-  stats: svc.metrics, // [{ value, label }]
+  more: 'Ver páginas en línea',
 };
-
-export const webBenefits = [
-  { n: '1', title: 'Carga rápido', text: 'Si tarda, el visitante se va. Construimos en React y Vite, sin plantillas pesadas.' },
-  { n: '2', title: 'Está hecha para vender', text: 'Cada bloque empuja a una sola acción: cotizar por WhatsApp. Nada que distraiga.' },
-  { n: '3', title: 'Google te encuentra', text: 'SEO técnico desde el código: títulos, descripciones y datos estructurados.' },
-];
 
 export const webSteps = [
-  { title: 'Boceto', text: 'Dibujamos estructura y mensaje, como esta página.', here: true },
-  { title: 'Diseño', text: 'Lo vestimos con tu marca.' },
-  { title: 'Desarrollo', text: 'Lo construimos rápido y listo para Google.' },
-  { title: 'Lanzamiento', text: 'Publicamos, medimos y ajustamos.' },
+  { title: 'Boceto', text: 'Dibujamos la estructura y el mensaje. Cambiar una idea aquí cuesta un borrador.' },
+  { title: 'Diseño', text: 'Le ponemos tu marca: letras, colores e imágenes.' },
+  { title: 'Desarrollo', text: 'La programamos desde cero, para que cargue rápido y Google la pueda leer.' },
+  { title: 'Lanzamiento', text: 'La publicamos y ajustamos con lo que hacen tus visitantes.' },
 ];
+
+// Página inventada que se transforma en la entrada. No es un cliente.
+export const webMock = {
+  brand: 'nogal', nav: ['Cocinas', 'Proyectos', 'Contacto'], cta: 'Cotizar',
+  title: 'Cocinas hechas para tu casa.', sub: 'Las medimos, fabricamos e instalamos en Monterrey.',
+  button: 'Cotiza por WhatsApp',
+  cards: ['Medimos tu espacio', 'Eliges los acabados', 'La instalamos'],
+  message: 'Hola, quiero cotizar una cocina.',
+};
+
+// `shot`: captura de la página publicada (public/showcase). Se renuevan a mano cuando el sitio cambia.
+export const webProof = {
+  title: 'Estas ya están en línea.',
+  text: 'Capturas de las páginas publicadas. Entra y pruébalas en tu celular.',
+  items: [
+    { slug: 'monterrey-juridico', shot: '/showcase/web-monterrey.webp' },
+    { slug: 'edificio-elypse', shot: '/showcase/web-elypse.webp' },
+    { slug: 'renters-mx', shot: '/showcase/web-renters.webp' },
+  ],
+};
+
+export const webAnatomy = {
+  title: 'Cada parte tiene un trabajo.',
+  text: 'Así lo resolvimos en la página de Edificio Elypse.',
+  shot: '/showcase/web-elypse-cel.webp',
+  alt: 'Página de Edificio Elypse en un celular: titular, descripción y cuatro opciones para elegir',
+  notes: [
+    { at: 30, title: 'Dice qué es y dónde está.', text: 'Quien entra sabe en segundos si es lo que busca.' },
+    { at: 68, title: 'Pregunta y te lleva.', text: 'Eliges una opción y llegas a lo que necesitas, sin buscar en el menú.' },
+    { at: 94.6, title: 'WhatsApp siempre a la mano.', text: 'El contacto acompaña toda la visita.' },
+  ],
+};
 
 export const webPlans = [
-  { name: 'Landing de alta conversión', price: 'Desde $35,000 MXN', time: '2–3 semanas',
-    items: ['Una página enfocada en una sola acción', 'Copywriting y diseño UI/UX', 'SEO técnico y velocidad', 'Botón a WhatsApp o CRM'] },
-  { name: 'Sitio corporativo', price: 'Desde $75,000 MXN', time: '4–6 semanas',
-    items: ['Multipágina: servicios, nosotros, contacto', 'Todo lo de la landing', 'Integración con CRM, pagos y analítica', 'Optimización de rendimiento (Core Web Vitals)'] },
+  { name: 'Landing', what: 'Una sola página para una sola acción', price: '$35,000', time: '2 a 3 semanas', wa: WEB_WA,
+    fit: 'Para lanzar un servicio o recibir a quien llega de tus anuncios.',
+    items: ['Textos y diseño', 'Preparada para Google', 'Botón a WhatsApp o a tu sistema de clientes'] },
+  { name: 'Sitio corporativo', what: 'Varias páginas para toda tu empresa', price: '$75,000', time: '4 a 6 semanas', wa: waLink('Hola, quiero cotizar un sitio corporativo'),
+    fit: 'Para explicar varios servicios y presentar a tu empresa completa.',
+    items: ['Todo lo de la landing', 'Servicios, nosotros y contacto', 'Conexión con sistema de clientes, pagos y medición'] },
 ];
 
-export const webFaq = svc.faq; // [{ question, answer }]
-
-export const webNotes = {
-  header: { side: 'left', rotate: -4, text: '1. Menú limpio: una sola acción visible → cotizar.' },
-  hero: { side: 'right', rotate: 3, text: '2. Hero: en 5 segundos se entiende qué vendes, para quién y qué hacer.' },
-  proof: { side: 'left', rotate: -3, text: '3. Prueba real: resultados con nombre, no frases genéricas.' },
-  benefits: { side: 'right', rotate: 2, text: '4. Beneficios, no características: responde "¿y a mí qué me gano?"' },
-  process: { side: 'left', rotate: -2, text: '5. Así empezamos todos los proyectos: dibujando. Esta página es el ejemplo.' },
-  pricing: { side: 'right', rotate: 3, text: '6. Precio a la vista = menos fricción y prospectos más serios.' },
-  faq: { side: 'left', rotate: -3, text: '7. Responde la objeción antes de que la piensen.' },
-  cta: { side: 'right', rotate: 2, text: '8. Cierre: la misma acción del principio. Una sola.' },
-};
+export const webFaq = [
+  ['¿De qué depende el precio?', 'Del número de páginas, de qué tan complejo es el diseño y de lo que haya que conectar, como pagos o tu sistema de clientes. Una landing empieza en $35,000 MXN y un sitio corporativo en $75,000 MXN.'],
+  ['¿Cuánto tarda?', 'Una landing, de 2 a 3 semanas. Un sitio corporativo, de 4 a 6. Incluye estrategia, textos, diseño, desarrollo y preparación para Google.'],
+  ['¿Usan WordPress o plantillas?', 'No. Programamos cada sitio desde cero con React, Next.js o Vite, para que cargue rápido y tenga solo lo que necesitas.'],
+];
