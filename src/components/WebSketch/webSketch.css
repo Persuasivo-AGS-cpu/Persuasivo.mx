@@ -26,14 +26,6 @@ a.ws-cta:hover { transform: scale(1.035); }
 a.ws-cta:active { transform: scale(0.97); }
 .ws-page :is(a, button, summary):focus-visible { outline: 3px solid var(--plan); outline-offset: 4px; }
 
-/* ---------- sección que se queda fija ---------- */
-.ws-stage { position: relative; }
-.ws-pin { position: relative; min-height: 100svh; }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .ws-stage { height: calc(max(100svh, var(--h, 100svh)) + var(--hold)); }
-  .ws-pin { position: sticky; top: min(0px, calc(100svh - var(--h, 100svh))); }
-}
-
 /* ---------- dos voces: la guía (negra, fija) y el lienzo (la página que se construye) ---------- */
 .ws-show { position: relative; --g: 0px; --nav: 64px; background: #ececea; }
 .ws-copy > [data-f] { display: grid; gap: clamp(0.8rem, 2svh, 1.3rem); }
@@ -50,13 +42,6 @@ a.ws-cta:active { transform: scale(0.97); }
   .ws-guide-col { display: block; position: absolute; inset: 0 auto 0 0; width: var(--g); z-index: 2; }
   .ws-view { margin-left: var(--g); }
 
-  /* lo que hay que mirar queda nítido; el resto baja de intensidad */
-  [data-f] { transition: opacity 0.35s ease-out; }
-  [data-f][data-s='off'] { opacity: 0.6; }
-  [data-f][data-s='off']:is(:hover, :focus-within, :focus-visible) { opacity: 1; }
-  [data-f] { position: relative; }
-  [data-f]::after { content: ''; position: absolute; inset: -12px -14px; border-radius: 14px; box-shadow: 0 0 0 4px var(--hi), 0 0 0 5.5px var(--ink); opacity: 0; transform: scale(1.03); transition: opacity 0.25s ease-out, transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1); pointer-events: none; }
-  [data-f][data-s='on']::after { opacity: 1; transform: none; }
   .ws-price [data-f]::after { border-radius: 30px; box-shadow: 0 0 0 4px var(--ink); }
 }
 

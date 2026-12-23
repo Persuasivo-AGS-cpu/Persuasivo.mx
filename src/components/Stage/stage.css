@@ -1,0 +1,17 @@
+/* ---------- sección que se queda fija ---------- */
+.ws-stage { position: relative; }
+.ws-pin { position: relative; min-height: 100svh; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .ws-stage { height: calc(max(100svh, var(--h, 100svh)) + var(--hold)); }
+  .ws-pin { position: sticky; top: min(0px, calc(100svh - var(--h, 100svh))); }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* lo que hay que mirar queda nítido; el resto baja de intensidad */
+  [data-f] { transition: opacity 0.35s ease-out; }
+  [data-f][data-s='off'] { opacity: 0.6; }
+  [data-f][data-s='off']:is(:hover, :focus-within, :focus-visible) { opacity: 1; }
+  [data-f] { position: relative; }
+  [data-f]::after { content: ''; position: absolute; inset: -12px -14px; border-radius: 14px; box-shadow: 0 0 0 4px #e0ff31, 0 0 0 5.5px #17171a; opacity: 0; transform: scale(1.03); transition: opacity 0.25s ease-out, transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1); pointer-events: none; }
+  [data-f][data-s='on']::after { opacity: 1; transform: none; }
+}

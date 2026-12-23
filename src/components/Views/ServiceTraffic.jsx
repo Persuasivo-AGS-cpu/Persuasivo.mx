@@ -2,13 +2,12 @@ import React from 'react';
 import { m as motion } from 'framer-motion';
 import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
-import SrWindow from '../SearchPage/SrWindow';
-import SrAd from '../SearchPage/SrAd';
-import SrOrganic from '../SearchPage/SrOrganic';
+import SrStory from '../SearchPage/SrStory';
+import SrDetail from '../SearchPage/SrDetail';
 import SrCases from '../SearchPage/SrCases';
 import SrPaa from '../SearchPage/SrPaa';
 import SrMore from '../SearchPage/SrMore';
-import SrPanel from '../SearchPage/SrPanel';
+import SrClose from '../SearchPage/SrClose';
 import '../SearchPage/searchPage.css';
 
 export default function ServiceTraffic() {
@@ -25,18 +24,14 @@ export default function ServiceTraffic() {
         <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: 'Google Ads y Meta Ads', description: 'Campañas en Google, Facebook e Instagram para empresas en Monterrey: aparece cuando te buscan y llega antes a quien aún no te conoce.', url: 'https://www.persuasivo.mx/servicios/google-ads-meta-ads', areaServed: 'México', provider: { '@id': 'https://www.persuasivo.mx/#organization' } }} />
       </Seo>
       <div className="sr-page">
-        <SrWindow>
-          <div className="sr-body">
-            <div className="sr-main">
-              <SrAd />
-              <SrOrganic />
-              <SrCases />
-              <SrPaa />
-              <SrMore />
-            </div>
-            <SrPanel />
-          </div>
-        </SrWindow>
+        <SrStory />
+        <div className="sr-rest">
+          <SrDetail />
+          <SrCases />
+          <SrPaa />
+          <SrMore />
+        </div>
+        <SrClose />
       </div>
       <Footer />
     </motion.div>
