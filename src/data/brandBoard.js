@@ -1,52 +1,83 @@
 import { waLink } from './contact.js';
 
-export const BRAND_WA = waLink('Hola, me interesa branding para mi empresa');
+export const DEFAULT_NAME = 'Tu empresa';
+export const brandWa = (name, look) => waLink(name === DEFAULT_NAME
+  ? 'Hola, me interesa branding para mi empresa'
+  : `Hola, me interesa branding para ${name}. De los ejemplos me gustó el estilo “${look.name}”.`);
 
 export const brandHero = {
   kicker: 'Persuasivo · Branding',
   title: ['Una marca que se recuerda y ', 'se elige.'],
-  sub: 'Identidad, posicionamiento y narrativa para que tu empresa cuente quién es con claridad y se distinga de su competencia.',
-  cta: 'Solicitar diagnóstico',
-  presetsLabel: 'Prueba una paleta y una voz:',
+  sub: 'Logotipo, mensaje, voz y manual para que tu empresa se reconozca en todos lados.',
+  cta: 'Pedir un diagnóstico',
+  label: 'Escribe el nombre de tu empresa', pick: 'Elige un carácter',
+  note: 'Es un ejemplo automático. Tu marca de verdad empieza por conocerte.',
 };
 
-// Cada preset cambia colores y tipografía del tablero de ejemplo (no del sitio).
-export const brandPresets = [
-  { id: 'editorial', name: 'Editorial', display: "'Instrument Serif', serif", weight: 400,
-    colors: ['#16213e', '#52606d', '#e0b84c', '#f4efe6', '#ffffff'] },
-  { id: 'directa', name: 'Directa', display: "'DM Sans', sans-serif", weight: 800,
-    colors: ['#111111', '#4b5563', '#e0ff31', '#f2f2f2', '#ffffff'] },
-  { id: 'cercana', name: 'Cercana', display: "'Caveat', cursive", weight: 700,
-    colors: ['#3a1d12', '#a8452a', '#f0a07c', '#fbeee3', '#ffffff'] },
+// Tres caracteres de muestra. Si cambias una letra (font), mide de nuevo su tabla de anchos en BbLockup.jsx.
+export const brandLooks = [
+  { id: 'firme', name: 'Firme', font: "'DM Sans', sans-serif", weight: 800, upper: true,
+    main: '#1b1d21', accent: '#ff6a2b', soft: '#dfe4e7' },
+  { id: 'elegante', name: 'Elegante', font: "'Instrument Serif', serif", weight: 400,
+    main: '#1d4037', accent: '#d3ab5e', soft: '#dbe7dc' },
+  { id: 'cercana', name: 'Cercana', font: "'Caveat', cursive", weight: 700,
+    main: '#7a1f45', accent: '#ffbd3d', soft: '#ffdccf' },
 ];
 
-export const brandIncluded = [
-  { id: 'diag', title: 'Diagnóstico y posicionamiento', text: 'Quién eres, a quién le hablas y qué te diferencia de la competencia.', rotate: -1.5 },
-  { id: 'narr', title: 'Narrativa de marca', text: 'Manifiesto, historia y mensajes clave para contar quién eres con claridad.', rotate: 1.2 },
-  { id: 'logo', title: 'Logotipo y sistema visual', text: 'Logo, paleta, tipografía y reglas de uso que se reconocen en cualquier lugar.', rotate: -1 },
-  { id: 'voz', title: 'Voz y tono', text: 'Cómo habla tu marca en redes, web, propuestas y ventas.', rotate: 1.6 },
-  { id: 'manual', title: 'Manual de identidad', text: 'Una guía para que tu equipo y tus proveedores mantengan la marca coherente.', rotate: -1.4 },
-  { id: 'apps', title: 'Aplicaciones', text: 'Papelería, redes sociales, presentaciones y web con la nueva identidad.', rotate: 1 },
-];
+export const brandVoice = {
+  title: 'También se nota cuando hablas.',
+  text: 'El mismo mensaje cambia según el carácter de tu marca. Elige una situación.',
+  plain: 'Lo que manda cualquiera', own: 'Lo que manda',
+  items: [
+    { id: 'cotizar', name: 'Mandas una cotización', plain: 'Estimado cliente, adjunto encontrará la cotización solicitada. Quedamos a sus órdenes.',
+      firme: 'Aquí está tu cotización: precio, fecha y qué incluye. Cuando la apruebes, arrancamos.',
+      elegante: 'Preparamos tu propuesta con cada detalle que nos contaste. Léela con calma y la ajustamos juntos.',
+      cercana: '¡Ya está tu cotización! Si algo no te queda claro, márcanos y la vemos juntos.' },
+    { id: 'retraso', name: 'Avisas de un retraso', plain: 'Lamentamos los inconvenientes ocasionados por causas ajenas a nuestra empresa.',
+      firme: 'Tu pedido llega el jueves, no el martes. Fue error nuestro y ya lo corregimos.',
+      elegante: 'Tu entrega se mueve al jueves. Preferimos avisarte hoy y entregarla como debe ser.',
+      cercana: 'Te quedamos mal: tu pedido llega el jueves. ¿Te sirve ese día o buscamos otro?' },
+    { id: 'publicar', name: 'Pones un anuncio', plain: 'Somos una empresa líder comprometida con la calidad y el servicio.',
+      firme: 'Lo que prometemos, lo ponemos por escrito.',
+      elegante: 'Hay detalles que nadie nota. Hasta que faltan.',
+      cercana: 'Aquí te contestamos por tu nombre.' },
+  ],
+};
 
-export const brandSteps = [
-  ['01', 'Descubrimiento', 'Entendemos tu negocio, tu mercado y a tus clientes.'],
-  ['02', 'Estrategia', 'Definimos posicionamiento, narrativa y personalidad de marca.'],
-  ['03', 'Identidad', 'Diseñamos el sistema visual y verbal.'],
-  ['04', 'Entrega', 'Manual, archivos y aplicaciones listos para usar.'],
-];
+export const brandSteps = {
+  title: 'Primero las preguntas. Después el logo.',
+  items: [
+    ['Descubrimiento', 'Entendemos tu negocio, tu mercado y a tus clientes.'],
+    ['Estrategia', 'Definimos qué te distingue, qué cuentas y con qué personalidad.'],
+    ['Identidad', 'Diseñamos cómo se ve y cómo habla tu marca.'],
+    ['Entrega', 'Recibes el manual, los archivos y las piezas listas para usar.'],
+  ],
+  questions: ['¿Quién eres?', '¿A quién le vendes?', '¿Por qué tú?'],
+};
+
+export const brandIncluded = {
+  title: 'Todo queda en un manual.',
+  text: 'Para que tu equipo, tu imprenta y tus proveedores usen la marca igual, sin tener que preguntarte.',
+  cover: 'Manual de marca',
+  items: [
+    ['Posicionamiento', 'Quién eres, a quién le hablas y qué te hace distinto.'],
+    ['Historia y mensajes', 'Lo que cuentas de tu empresa y las frases para contarlo.'],
+    ['Logotipo', 'El logo, sus versiones y cómo usarlas.'],
+    ['Colores y letras', 'Los que se repiten hasta que la gente los reconoce.'],
+    ['Voz', 'Cómo hablas en redes, en tu página, en propuestas y al vender.'],
+    ['Aplicaciones', 'Papelería, redes, presentaciones y página web con tu marca.'],
+  ],
+};
+
+export const brandCases = { title: 'Marcas con las que hemos trabajado.', slugs: ['alasador', 'plei-fun', 'renters-mx'] };
 
 export const brandFaq = [
-  ['¿Qué incluye un proyecto de branding?', 'Depende del punto de partida: desde cero, un rediseño o solo posicionamiento y narrativa. En el diagnóstico definimos los entregables exactos.'],
-  ['¿Cuánto cuesta y cuánto tarda?', 'Varía según el alcance. Después del diagnóstico recibes una propuesta con inversión y calendario.'],
-  ['¿Pueden rediseñar una marca que ya existe?', 'Sí. Evaluamos qué conservar y qué cambiar para no perder el reconocimiento que ya tienes.'],
-  ['¿Necesito también un sitio web?', 'No es obligatorio, pero la identidad rinde más cuando se aplica en un sitio y en redes. Podemos hacerlo todo en un solo proyecto.'],
+  ['¿Cuánto cuesta y cuánto tarda?', 'Depende de si empezamos desde cero, rediseñamos lo que tienes o solo trabajamos el mensaje. Después del diagnóstico recibes una propuesta con precio y calendario.'],
+  ['¿Pueden rediseñar una marca que ya existe?', 'Sí. Vemos qué conservar y qué cambiar para que tus clientes te sigan reconociendo.'],
+  ['¿Necesito también una página web?', 'No es obligatorio. Si la necesitas, podemos hacer la marca y la página en un solo proyecto.', ['/servicios/desarrollo-web', 'Ver desarrollo web']],
 ];
 
-export const brandCaseSlugs = ['alasador', 'plei-fun'];
-
 export const brandCta = {
-  title: 'Cuéntanos qué marca quieres construir.',
-  text: 'En el diagnóstico revisamos dónde está tu marca hoy y te proponemos el camino más corto para que se vea y suene como la empresa que eres.',
-  button: 'Solicitar diagnóstico',
+  title: ['Esto tardó unos segundos.', 'La de verdad empieza por conocerte.'],
+  text: 'En el diagnóstico vemos cómo está tu marca hoy y qué le hace falta.',
 };

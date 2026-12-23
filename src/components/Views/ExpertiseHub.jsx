@@ -12,6 +12,12 @@ import '../ServicesHub/hub.css';
 
 export default function ExpertiseHub() {
   const [goalId, setGoalId] = useState(null);
+  const gridRef = React.useRef(null);
+  const before = React.useRef(null);
+  const pick = (id) => {
+    before.current = Object.fromEntries([...gridRef.current.children].map((el) => [el.id, el.getBoundingClientRect()]));
+    setGoalId(id);
+  };
   React.useEffect(() => { window.scrollTo({ top: 0 }); }, []);
 
   const schemaMarkup = {
@@ -45,18 +51,22 @@ export default function ExpertiseHub() {
 
       <div className="hub-page">
         <div className="hub-wrap">
-          <header>
-            <span className="hub-kicker">{hubIntro.kicker}</span>
-            <h1 className="hub-h1">{hubIntro.title}</h1>
-            <p className="hub-lead">{hubIntro.sub}</p>
-            <HubGoals goalId={goalId} onChange={setGoalId} />
-          </header>
-          <HubCards goalId={goalId} />
+          <div className="hub-main">
+            <header className="hub-top">
+              <div>
+                <p className="hub-kicker">{hubIntro.kicker}</p>
+                <h1 className="hub-h1">{hubIntro.title}</h1>
+                <p className="hub-lead">{hubIntro.sub}</p>
+              </div>
+              <HubGoals goalId={goalId} onChange={pick} />
+            </header>
+            <HubCards goalId={goalId} before={before} gridRef={gridRef} />
+          </div>
           <HubJourney />
           <section className="hub-cta">
             <h2 className="hub-h2">{hubCta.title}</h2>
             <p className="hub-lead">{hubCta.text}</p>
-            <Link to="/contacto" className="hub-btn hub-btn--dark">{hubCta.button}</Link>
+            <Link to="/contacto" className="hub-btn">{hubCta.button}</Link>
           </section>
         </div>
       </div>
