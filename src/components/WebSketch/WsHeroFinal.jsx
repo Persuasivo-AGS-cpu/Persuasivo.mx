@@ -16,7 +16,7 @@ export default function WsHeroFinal() {
         <div className="ws-fin-art">
           <Img src="/showcase/w-elypse.webp" alt="" sizes="40vw" />
           <Img src="/showcase/w-monterrey.webp" alt="" sizes="50vw" />
-          <Img src="/showcase/p-aph.webp" alt="" sizes="14vw" />
+          <Img src="/showcase/p-aph2.webp" alt="" sizes="14vw" />
         </div>
       </div>
     </div>

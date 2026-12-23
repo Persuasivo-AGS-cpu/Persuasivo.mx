@@ -80,14 +80,14 @@ export const caseStudies = [
     category: 'ecosistemas',
     categoryLabel: 'Desarrollo Web',
     industry: 'Puertas, herrajes, andenes y mamparas',
-    img: '/showcase/p-aph.webp',
-    wide: '/showcase/w-aph.webp',
+    img: '/showcase/p-aph2.webp',
+    wide: '/showcase/w-aph2.webp',
     tint: '#c9181e',
     href: 'https://www.grupoaph.com.mx/',
-    tags: ['Catálogo por marca', 'Estimador de proyecto', 'Industrial'],
-    metric: 'Catálogo industrial con estimador de proyecto',
+    tags: ['Catálogo por marca', 'Guía de producto', 'Industrial'],
+    metric: 'Catálogo industrial con guía para elegir marca',
     challenge: 'Un distribuidor con varias marcas y productos muy distintos, de puertas cortafuego a rampas para andenes, necesitaba que cada visitante encontrara lo suyo sin conocer el catálogo.',
-    solution: 'El sitio ordena el catálogo por marca y suma un estimador: la persona elige qué tipo de edificio está construyendo y llega a la solución que le corresponde. Para proyectos en obra, puede mandar sus planos.'
+    solution: 'El inicio muestra cuatro soluciones con foto y con las marcas de cada una: contra incendio, andenes, mamparas y herrajes. Quien no sabe cuál pedir responde tres preguntas sobre su obra y recibe marcas sugeridas, que un asesor confirma. También puede mandar sus planos.'
   },
   {
     // Sitio terminado, aún sin dirección definitiva: al publicarse, agregar `href` y quitar `instagram`.

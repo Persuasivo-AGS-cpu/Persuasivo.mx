@@ -72,9 +72,9 @@ export const verticalsData = {
     proof: ['grupo-aph'],
     detailsTitle: 'Así lo resolvimos para Grupo APH.',
     details: [
-      { project: 'grupo-aph', img: '/showcase/w-det-aph-estimador.webp', height: 800, alt: 'Estimador de proyecto de Grupo APH',
-        title: 'Empieza por la obra, no por el catálogo', text: 'El estimador pregunta qué tipo de edificio se construye. El cliente responde lo que ya sabe y el sitio le muestra qué producto le toca.' },
-      { project: 'grupo-aph', img: '/showcase/w-det-aph-marcas.webp', height: 798, alt: 'Catálogo por marca de Grupo APH',
+      { project: 'grupo-aph', img: '/showcase/w-det-aph-guia.webp', height: 800, alt: 'Guía rápida de Grupo APH: qué tipo de edificación estás desarrollando',
+        title: 'Empieza por la obra, no por el catálogo', text: 'Una guía de tres preguntas empieza por el tipo de edificio. El cliente responde lo que ya sabe, el sitio le sugiere marcas y un asesor lo confirma.' },
+      { project: 'grupo-aph', img: '/showcase/w-det-aph-marcas2.webp', height: 800, alt: 'Catálogo por marca de Grupo APH',
         title: 'Un catálogo grande que no abruma', text: 'Cada marca tiene su espacio, con una línea que dice para qué sirve. Las especificaciones están a un clic para quien sí las necesita.' },
     ],
     servicesTitle: 'Lo que podemos hacer por tu empresa.',
