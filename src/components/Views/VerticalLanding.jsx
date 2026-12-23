@@ -5,6 +5,11 @@ import Seo, { JsonLd } from '../Seo';
 import { verticalsData } from '../../data/verticalsData';
 import Footer from '../Navigation/Footer';
 import NotFound from './NotFound';
+import ProjectShot from '../Projects/ProjectShot';
+import { getProjectBySlug } from '../../data/caseStudiesData';
+
+// Proyectos reales que respaldan cada sector
+const proofBySector = { abogados: ['monterrey-juridico'], inmobiliarias: ['renters-mx', 'edificio-elypse'], arquitectos: ['grupo-aph'] };
 
 export default function VerticalLanding() {
   const { id } = useParams();
@@ -17,6 +22,7 @@ export default function VerticalLanding() {
 
   if (!data) return <NotFound />;
 
+  const proof = (proofBySector[id] || []).map(getProjectBySlug).filter(Boolean);
   const path = `/soluciones/${id}`;
 
   // Schema.org Structured Data
@@ -109,6 +115,21 @@ export default function VerticalLanding() {
           </Link>
         </motion.div>
       </section>
+
+      {proof.length > 0 && (
+        <section style={{ width: '100%', maxWidth: 'var(--container-max)', margin: '0 auto', padding: 'clamp(4rem, 9vw, 7rem) clamp(1.25rem, 4vw, 2rem)' }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 400, marginBottom: '2rem' }}>Lo que ya hicimos en tu sector.</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: '2.5rem' }}>
+            {proof.map((p) => (
+              <Link key={p.id} to={`/work/${p.slug}`} style={{ color: 'var(--text-primary)', textDecoration: 'none', maxWidth: '760px' }}>
+                <ProjectShot project={p} />
+                <h3 style={{ fontSize: '1.7rem', fontWeight: 400, marginTop: '1.25rem' }}>{p.title}</h3>
+                <p style={{ color: 'var(--text-secondary)' }}>{p.metric} →</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Specific Content Section */}
       <section style={{ padding: '10vh 5vw', background: 'var(--bg-deep)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>

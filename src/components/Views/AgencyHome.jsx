@@ -45,21 +45,22 @@ function ScrollRevealText() {
 function WorkCarousel({ projects }) {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] });
-  const x = useTransform(scrollYProgress, [0, 1], ['0%', '-50%']);
+  const x = useTransform(scrollYProgress, (v) => `calc(${-v} * max(0px, 100% - 100vw))`);
 
   return (
     <section ref={containerRef} style={{ height: '200vh', background: 'var(--bg-deep)', position: 'relative' }}>
       <div style={{ position: 'sticky', top: 0, height: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', overflow: 'hidden' }}>
         <h2 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 700, color: 'var(--text-secondary)', padding: '0 5vw', marginBottom: '2rem' }}>
-          Portafolio
+          Proyectos reales
+          <Link to="/proyectos" style={{ color: 'var(--text-primary)', textTransform: 'none', letterSpacing: 0, marginLeft: '1.25rem', textUnderlineOffset: '4px' }}>Ver todos →</Link>
         </h2>
-        <motion.div style={{ x, display: 'flex', gap: '3rem', paddingLeft: '5vw' }}>
+        <motion.div style={{ x, width: 'max-content', display: 'flex', gap: '3rem', paddingLeft: '5vw' }}>
           {projects.map((p) => (
             <Link to={`/work/${p.slug}`} key={p.id} style={{ textDecoration: 'none', flex: '0 0 auto' }}>
               <motion.div
                 whileHover={{ y: -8 }}
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                style={{ width: 'clamp(200px, 24vw, 290px)', display: 'flex', flexDirection: 'column', gap: '1.5rem', cursor: 'pointer' }}
+                style={{ width: 'clamp(180px, min(24vw, 27vh), 290px)', display: 'flex', flexDirection: 'column', gap: '1.5rem', cursor: 'pointer' }}
               >
                 <PhoneFrame src={p.img} alt={p.title} />
                 <div style={{ textAlign: 'center' }}>

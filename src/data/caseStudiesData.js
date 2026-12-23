@@ -8,42 +8,59 @@
  */
 
 export const caseStudies = [
+  // Proyectos propios y de clientes con sitio en línea. Cada dato de aquí se puede comprobar en `href`.
+  {
+    id: 'renters-mx',
+    slug: 'renters-mx',
+    title: 'Renters',
+    category: 'ecosistemas',
+    categoryLabel: 'Desarrollo Web',
+    industry: 'Pólizas jurídicas de renta · Nuevo León',
+    img: '/showcase/p-renters.webp',
+    wide: '/showcase/w-renters.webp',
+    tint: '#2f5fe3',
+    href: 'https://www.renters.mx/',
+    tags: ['Dos públicos', 'Paquetes', 'Contrato en línea'],
+    metric: 'Sitio para vender pólizas de renta',
+    challenge: 'Renters le habla a dos personas distintas en la misma página: al propietario que quiere rentar con respaldo legal y al asesor inmobiliario que gana una comisión por recomendarlo.',
+    solution: 'Desde la primera pantalla cada quien tiene su botón: «Ver paquetes» o «Soy Broker». Después, el sitio explica la póliza en cuatro pasos, y quien solo necesita el contrato puede generarlo en línea.',
+    real: true,
+    featured: true
+  },
+  {
+    id: 'plei-fun',
+    slug: 'plei-fun',
+    title: 'Plei',
+    category: 'ecosistemas',
+    categoryLabel: 'Producto digital',
+    industry: 'Juegos para niños de 3 a 6 años',
+    img: '/showcase/p-plei.webp',
+    wide: '/showcase/w-plei.webp',
+    tint: '#ffd338',
+    href: 'https://plei.fun/',
+    tags: ['Personaje propio', 'Juegos web', 'Español e inglés'],
+    metric: 'Juegos seguros que se abren en el navegador',
+    challenge: 'Prestarle el celular a un niño pequeño suele terminar en anuncios, videos o botones que no debía tocar. Plei tenía que ser divertido para el niño y tranquilo para sus papás.',
+    solution: 'Un personaje, Smushi, recibe a los niños en un mundo de colores. No hay anuncios, cuentas ni «game over», y para salir hay que mantener la X, así un toque suelto no cierra el juego. Funciona en computadora, tableta y celular, sin instalar nada.',
+    real: true,
+    featured: true
+  },
   {
     id: 'monterrey-juridico',
     slug: 'monterrey-juridico',
     title: 'Monterrey Jurídico',
     category: 'ecosistemas',
     categoryLabel: 'Desarrollo Web',
-    industry: 'Legal / High-Conversion',
-    img: '/showcase/monterrey.webp',
+    industry: 'Despacho de derecho familiar · Monterrey',
+    img: '/showcase/p-monterrey.webp',
+    wide: '/showcase/w-monterrey.webp',
+    tint: '#1d3a66',
     href: 'https://monterreyjuridico.com/',
-    tags: ['React', 'Framer Motion', 'Human-Centered Design'],
-    metric: 'Página web para un despacho jurídico',
-    challenge: 'Un despacho jurídico con décadas de experiencia pero una presencia digital que no reflejaba su nivel profesional. Los prospectos que llegaban cuestionaban sus tarifas.',
-    solution: 'Desarrollamos un ecosistema digital completo con React y Framer Motion que transmite autoridad legal absoluta. Implementamos copywriting especializado que filtra prospectos por valor, no por volumen, y un sistema de captación de leads inteligente conectado a CRM.',
-    contentSections: [
-      {
-        heading: 'El Contexto',
-        paragraphs: [
-          'Monterrey Jurídico contaba con más de 20 años de experiencia representando a corporativos y perfiles de alto valor en Nuevo León. Sin embargo, su infraestructura digital comunicaba lo opuesto: un sitio web desactualizado, sin jerarquía visual y con un posicionamiento genérico que los hacía competir por precio contra despachos emergentes.',
-          'El principal dolor no era la falta total de prospectos, sino la baja calidad de los mismos. La dirección general dedicaba demasiado tiempo a descartar prospectos que no tenían la capacidad económica para pagar sus igualas.'
-        ]
-      },
-      {
-        heading: 'Arquitectura de Autoridad',
-        paragraphs: [
-          'Nuestra intervención comenzó desde la estrategia de marca y arquitectura de la información. Redefinimos su propuesta de valor para enfocarnos exclusivamente en servicios legales corporativos de alto nivel. Eliminamos el lenguaje legal denso y lo reemplazamos por un copywriting directo, orientado a resultados y reducción de riesgos empresariales.',
-          'A nivel técnico, construimos el ecosistema sobre React y Vite, cuidando la velocidad de carga. Esto, combinado con animaciones sutiles a través de Framer Motion, proyecta una imagen de sofisticación tecnológica poco común en el sector legal tradicional.'
-        ]
-      },
-      {
-        heading: 'Filtrado Psicológico',
-        paragraphs: [
-          'El diseño no solo debía verse premium, debía actuar como un filtro. Implementamos un sistema de captación escalonado. En lugar de un simple formulario de "Contacto", diseñamos una "Auditoría Legal Inicial". Este proceso obliga al prospecto a calificar su nivel de facturación y urgencia antes de poder agendar una llamada.',
-          'Así, los socios del despacho llegan a cada llamada sabiendo qué necesita el prospecto y si el caso encaja con el despacho.'
-        ]
-      }
-    ],
+    tags: ['Test confidencial', 'Copywriting', 'Legal'],
+    metric: 'Página web para abogados de divorcio',
+    challenge: 'Quien busca un abogado de divorcios suele llegar con miedo y dudas. Un sitio legal frío, lleno de términos, lo aleja antes de la primera llamada.',
+    solution: 'La página habla claro y con calma, y ofrece un primer paso pequeño: un test confidencial de seis preguntas para entender la situación. Quien prefiere hablar tiene WhatsApp a la mano, y cada tipo de divorcio se explica desde el caso de la persona, no desde la ley.',
+    real: true,
     featured: true
   },
   {
@@ -53,27 +70,33 @@ export const caseStudies = [
     category: 'ecosistemas',
     categoryLabel: 'Desarrollo Web',
     industry: 'Oficinas privadas · San Pedro Garza García',
-    img: '/showcase/elypse.webp',
+    img: '/showcase/p-elypse.webp',
+    wide: '/showcase/w-elypse.webp',
+    tint: '#2a2622',
     href: 'https://edificio-elypse.vercel.app/',
     tags: ['Diseño web', 'Inmobiliario', 'San Pedro'],
     metric: 'Sitio para oficinas en San Pedro',
     challenge: 'Un edificio de oficinas en San Pedro Garza García necesitaba presentar en línea sus oficinas privadas y su servicio de domicilio fiscal, para que cada persona encontrara rápido lo que buscaba.',
     solution: 'Diseñamos un sitio que abre preguntando qué busca el visitante (domicilio fiscal, oficina privada o ambos) y lo lleva directo a esa opción y al contacto.',
+    real: true,
     featured: true
   },
   {
-    id: 'renters-mx',
-    slug: 'renters-mx',
-    title: 'Renters.mx',
+    id: 'grupo-aph',
+    slug: 'grupo-aph',
+    title: 'Grupo APH',
     category: 'ecosistemas',
     categoryLabel: 'Desarrollo Web',
-    industry: 'Real Estate / PropTech',
-    img: '/showcase/renters.webp',
-    href: 'https://renters.mx/',
-    tags: ['React', 'Vite', 'Corporate SaaS'],
-    metric: 'Sitio para pólizas de renta',
-    challenge: 'Una startup PropTech necesitaba proyectar confianza institucional para convencer tanto a propietarios como inquilinos de digitalizar un proceso tradicionalmente presencial y lleno de desconfianza.',
-    solution: 'Diseñamos una plataforma corporativa con estética SaaS que transmite seguridad y profesionalismo. Implementamos flujos de usuario separados para propietarios e inquilinos, con verificación de identidad integrada y contratos digitales.',
+    industry: 'Puertas, herrajes, andenes y mamparas',
+    img: '/showcase/p-aph.webp',
+    wide: '/showcase/w-aph.webp',
+    tint: '#c9181e',
+    href: 'https://www.grupoaph.com.mx/',
+    tags: ['Catálogo por marca', 'Estimador de proyecto', 'Industrial'],
+    metric: 'Catálogo industrial con estimador de proyecto',
+    challenge: 'Un distribuidor con varias marcas y productos muy distintos, de puertas cortafuego a rampas para andenes, necesitaba que cada visitante encontrara lo suyo sin conocer el catálogo.',
+    solution: 'El sitio ordena el catálogo por marca y suma un estimador: la persona elige qué tipo de edificio está construyendo y llega a la solución que le corresponde. Para proyectos en obra, puede mandar sus planos.',
+    real: true,
     featured: true
   },
   {
@@ -158,7 +181,7 @@ export const caseStudies = [
     metric: 'Campañas con filtro de prospectos',
     challenge: 'Un broker inmobiliario invertía en Meta Ads con un equipo externo que le entregaba prospectos no calificados: pocos tenían capacidad real de compra.',
     solution: 'Reestructuramos la estrategia de pauta con embudos de calificación progresiva: formularios que filtran por presupuesto, zona de interés y urgencia antes de llegar al equipo comercial.',
-    featured: true
+    featured: false
   },
   {
     id: 'infraestructura-saas',
@@ -192,6 +215,7 @@ export const caseStudies = [
 
 // Helper functions for filtering
 export const getFeaturedProjects = () => caseStudies.filter(p => p.featured);
+export const realProjects = caseStudies.filter(p => p.real);
 export const getProjectsByCategory = (cat) => caseStudies.filter(p => p.category === cat);
 export const getProjectBySlug = (slug) => caseStudies.find(p => p.slug === slug);
 

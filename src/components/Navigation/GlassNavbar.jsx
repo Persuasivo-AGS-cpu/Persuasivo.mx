@@ -5,6 +5,7 @@ import { waLink } from '../../data/contact';
 
 const navItems = [
   { path: '/servicios', label: 'Servicios' },
+  { path: '/proyectos', label: 'Proyectos' },
   { path: '/nosotros', label: 'Nosotros' },
   { path: '/blog', label: 'Insights' },
   { path: '/contacto', label: 'Contacto' },
@@ -34,6 +35,7 @@ export default function GlassNavbar() {
 
   const isActive = (path) => {
     if (path === '/') return location.pathname === '/';
+    if (path === '/proyectos' && location.pathname.startsWith('/work/')) return true;
     return location.pathname.startsWith(path);
   };
 

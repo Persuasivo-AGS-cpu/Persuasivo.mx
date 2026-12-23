@@ -5,6 +5,7 @@ import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import NotFound from './NotFound';
 import Img from '../Img';
+import ProjectShot from '../Projects/ProjectShot';
 import { getProjectBySlug, caseStudies } from '../../data/caseStudiesData';
 
 export default function CaseStudy() {
@@ -35,15 +36,15 @@ export default function CaseStudy() {
         title={`${project.title}: ${project.metric} | Persuasivo`}
         description={`${project.metric}. ${project.challenge.split('. ')[0].replace(/\.$/, '')}.`}
         path={`/work/${project.slug}`}
-        crumbs={[['Servicios', '/servicios'], [project.title, `/work/${project.slug}`]]}
+        crumbs={[['Proyectos', '/proyectos'], [project.title, `/work/${project.slug}`]]}
       >
         <JsonLd data={schemaMarkup} />
       </Seo>
 
       {/* Encabezado: el texto va arriba y la captura debajo, nunca encimados */}
       <header style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: 'clamp(6.5rem, 14vh, 9rem) clamp(1.25rem, 4vw, 2rem) 2.5rem' }}>
-        <Link to="/servicios" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem', display: 'inline-flex', marginBottom: '1.5rem' }}>
-          ← Volver a servicios
+        <Link to="/proyectos" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem', display: 'inline-flex', marginBottom: '1.5rem' }}>
+          ← Ver proyectos
         </Link>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>{project.categoryLabel} · {project.industry}</p>
         <h1 style={{ fontSize: 'clamp(2.8rem, 7vw, 5rem)', fontWeight: 400, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: '0.75rem 0' }}>
@@ -51,7 +52,11 @@ export default function CaseStudy() {
         </h1>
         <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem' }}>{project.metric}</p>
       </header>
-      {project.img && (
+      {project.wide ? (
+        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 2rem)' }}>
+          <ProjectShot project={project} priority />
+        </div>
+      ) : project.img && (
         <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 2rem)' }}>
           <div style={{ background: 'var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: 'clamp(1.25rem, 4vw, 3rem) 1.25rem 0', overflow: 'hidden' }}>
             <Img sizes="(max-width: 420px) 90vw, 380px" fetchPriority="high" src={project.img} alt={`Pantalla del proyecto ${project.title}`}
