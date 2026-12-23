@@ -5,7 +5,6 @@ import Footer from '../Navigation/Footer';
 import SrWindow from '../SearchPage/SrWindow';
 import SrAd from '../SearchPage/SrAd';
 import SrOrganic from '../SearchPage/SrOrganic';
-import SrCases from '../SearchPage/SrCases';
 import SrPaa from '../SearchPage/SrPaa';
 import SrMore from '../SearchPage/SrMore';
 import SrPanel from '../SearchPage/SrPanel';
@@ -27,14 +26,13 @@ export default function ServiceTraffic() {
       <div className="sr-page">
         <SrWindow>
           <div className="sr-body">
+            <SrAd />
+            <SrPanel />
             <div className="sr-main">
-              <SrAd />
               <SrOrganic />
-              <SrCases />
               <SrPaa />
               <SrMore />
             </div>
-            <SrPanel />
           </div>
         </SrWindow>
       </div>
