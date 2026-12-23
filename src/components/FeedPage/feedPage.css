@@ -80,10 +80,16 @@
 @media (min-width: 640px) { .fp-ph .fp-avatar { width: 120px; height: 120px; font-size: 3rem; } }
 .fp-ph-name { font-weight: 700; font-size: 1.15rem; margin: 0 0 0.6rem; }
 .fp-ph-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+@media (max-width: 480px) { .fp-ph-actions .fp-follow { padding: 0 0.7rem; font-size: 0.875rem; white-space: nowrap; } }
 .fp-follow--ghost { background: transparent; color: var(--fp-ink); border: 1.5px solid var(--fp-ink); }
 .fp-ph-bio { grid-column: 1 / -1; }
 .fp-ph-role { color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 0.25rem; }
 .fp-ph-bio .fp-h1 { margin: 0 0 0.75rem; }
+.fp-price { margin: 0 0 1.25rem; line-height: 1.5; }
+
+/* cierre */
+.fp-end { padding: 3rem 0 1rem; text-align: center; }
+.fp-end .fp-h2, .fp-end .fp-p { text-wrap: balance; }
 
 .fp-grid { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 .fp-tile { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; overflow: hidden; border-radius: 4px; cursor: pointer; text-decoration: none; color: var(--fp-ink); background: #fff; font: inherit; text-align: left; }
