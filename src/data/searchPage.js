@@ -18,7 +18,7 @@ export const searchAd = {
     ['Qué incluye', 'sr-incluye'],
     ['Google Ads', 'sr-google'],
     ['Meta Ads', 'sr-algoritmo'],
-    ['Casos', 'sr-casos'],
+    ['Proyectos', 'sr-casos'],
     ['Precio', 'sr-panel'],
   ],
 };
@@ -65,8 +65,8 @@ export const searchResults = [
 
 export const searchCases = {
   id: 'sr-casos',
-  label: 'Casos de Meta Ads',
-  category: 'trafico',
+  label: 'Sitios web que hemos hecho',
+  slugs: ['grupo-aph', 'renters-mx', 'edificio-elypse', 'monterrey-juridico'],
 };
 
 export const searchPaa = {

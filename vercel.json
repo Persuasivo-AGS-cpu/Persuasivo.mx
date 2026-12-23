@@ -33,6 +33,46 @@
       "permanent": true
     },
     {
+      "source": "/work/onebell-ai",
+      "destination": "/proyectos",
+      "permanent": true
+    },
+    {
+      "source": "/work/contratos-b2b",
+      "destination": "/proyectos",
+      "permanent": true
+    },
+    {
+      "source": "/work/manifiesto-marca",
+      "destination": "/proyectos",
+      "permanent": true
+    },
+    {
+      "source": "/work/arquitectura-visual",
+      "destination": "/proyectos",
+      "permanent": true
+    },
+    {
+      "source": "/work/sistema-liderazgo",
+      "destination": "/proyectos",
+      "permanent": true
+    },
+    {
+      "source": "/work/motor-inmobiliario",
+      "destination": "/proyectos",
+      "permanent": true
+    },
+    {
+      "source": "/work/infraestructura-saas",
+      "destination": "/proyectos",
+      "permanent": true
+    },
+    {
+      "source": "/work/escala-clinica",
+      "destination": "/proyectos",
+      "permanent": true
+    },
+    {
       "source": "/agencia-marketing/:ciudad",
       "destination": "/",
       "permanent": true

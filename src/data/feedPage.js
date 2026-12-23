@@ -41,7 +41,7 @@ export const feedPoll = {
 };
 
 export const feedStories = {
-  slugs: ['manifiesto-marca', 'arquitectura-visual', 'sistema-liderazgo'],
+  slugs: ['alasador', 'plei-fun', 'monterrey-juridico'],
 };
 
 export const feedCalendar = {

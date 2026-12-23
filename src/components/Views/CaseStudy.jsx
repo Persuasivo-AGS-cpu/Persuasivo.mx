@@ -4,7 +4,6 @@ import { m as motion } from 'framer-motion';
 import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import NotFound from './NotFound';
-import Img from '../Img';
 import ProjectShot from '../Projects/ProjectShot';
 import { getProjectBySlug, caseStudies } from '../../data/caseStudiesData';
 
@@ -16,7 +15,7 @@ export default function CaseStudy() {
 
   if (!project) return <NotFound />;
 
-  const relatedProjects = caseStudies.filter(p => p.category === project.category && p.id !== project.id).slice(0, 2);
+  const relatedProjects = caseStudies.filter(p => p.id !== project.id).slice(0, 2);
 
   const schemaMarkup = {
     "@context": "https://schema.org",
@@ -52,18 +51,9 @@ export default function CaseStudy() {
         </h1>
         <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem' }}>{project.metric}</p>
       </header>
-      {project.wide ? (
-        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 2rem)' }}>
-          <ProjectShot project={project} priority />
-        </div>
-      ) : project.img && (
-        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 2rem)' }}>
-          <div style={{ background: 'var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: 'clamp(1.25rem, 4vw, 3rem) 1.25rem 0', overflow: 'hidden' }}>
-            <Img sizes="(max-width: 420px) 90vw, 380px" fetchPriority="high" src={project.img} alt={`Pantalla del proyecto ${project.title}`}
-              style={{ display: 'block', width: '100%', maxWidth: '380px', height: 'clamp(300px, 55vh, 540px)', margin: '0 auto', objectFit: 'cover', objectPosition: 'top center', borderRadius: '24px 24px 0 0', boxShadow: '0 10px 40px rgba(0, 0, 0, 0.15)' }} />
-          </div>
-        </div>
-      )}
+      <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 2rem)' }}>
+        <ProjectShot project={project} priority />
+      </div>
 
       {/* Content */}
       <div style={{ maxWidth: '900px', margin: '0 auto', padding: '4rem 2rem' }}>

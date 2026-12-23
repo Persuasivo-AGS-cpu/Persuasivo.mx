@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Seo from '../Seo';
 import Footer from '../Navigation/Footer';
 import ProjectShot from '../Projects/ProjectShot';
-import { realProjects } from '../../data/caseStudiesData';
+import { caseStudies } from '../../data/caseStudiesData';
 
 export default function Projects() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -20,7 +20,7 @@ export default function Projects() {
         <h1>Proyectos con nombre y apellido.</h1>
         <p className="pj-lead">Abre los sitios, úsalos en tu celular y juzga por ti.</p>
         <ul className="pj-list">
-          {realProjects.map((p, i) => (
+          {caseStudies.map((p, i) => (
             <li key={p.id} className="pj-item">
               <Link to={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true"><ProjectShot project={p} priority={i === 0} /></Link>
               <div>

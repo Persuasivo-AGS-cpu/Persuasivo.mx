@@ -43,7 +43,7 @@ export const brandFaq = [
   ['¿Necesito también un sitio web?', 'No es obligatorio, pero la identidad rinde más cuando se aplica en un sitio y en redes. Podemos hacerlo todo en un solo proyecto.'],
 ];
 
-export const brandCaseSlugs = ['manifiesto-marca', 'arquitectura-visual'];
+export const brandCaseSlugs = ['alasador', 'plei-fun'];
 
 export const brandCta = {
   title: 'Cuéntanos qué marca quieres construir.',

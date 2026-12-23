@@ -28,6 +28,15 @@ const moved = {
   '/soluciones/b2b': '/contenido',
   '/soluciones/ecommerce': '/servicios',
   '/soluciones/tecnologia': '/servicios',
+  // Casos genéricos, sin cliente que los respaldara
+  '/work/onebell-ai': '/proyectos',
+  '/work/contratos-b2b': '/proyectos',
+  '/work/manifiesto-marca': '/proyectos',
+  '/work/arquitectura-visual': '/proyectos',
+  '/work/sistema-liderazgo': '/proyectos',
+  '/work/motor-inmobiliario': '/proyectos',
+  '/work/infraestructura-saas': '/proyectos',
+  '/work/escala-clinica': '/proyectos',
   // Ciudades: era el mismo texto con otro nombre
   '/agencia-marketing/:ciudad': '/',
   '/agencia': '/',

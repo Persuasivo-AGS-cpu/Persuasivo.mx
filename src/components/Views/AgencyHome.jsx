@@ -9,7 +9,7 @@ import ValuesRibbon from '../Home/ValuesRibbon';
 import PhoneFrame from '../Home/PhoneFrame';
 import MetricsBand from '../Home/MetricsBand';
 import Testimonials from '../Home/Testimonials';
-import { getFeaturedProjects } from '../../data/caseStudiesData';
+import { caseStudies } from '../../data/caseStudiesData';
 import { waLink } from '../../data/contact';
 
 /* ─── Scroll Reveal Text ─── */
@@ -84,7 +84,6 @@ function WorkCarousel({ projects }) {
 /* ─── Home ─── */
 export default function AgencyHome() {
   const location = useLocation();
-  const featuredProjects = getFeaturedProjects();
 
   React.useEffect(() => {
     if (location.hash) {
@@ -114,7 +113,7 @@ export default function AgencyHome() {
       <ScrollRevealText />
       <ServiceList />
       <ValuesRibbon />
-      <WorkCarousel projects={featuredProjects} />
+      <WorkCarousel projects={caseStudies} />
       <MetricsBand />
       <Testimonials />
 
