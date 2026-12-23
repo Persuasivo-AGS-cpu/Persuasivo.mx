@@ -1,107 +1,89 @@
 import { waLink } from './contact.js';
-import { getServiceBySlug } from './servicesData.js';
 
-const svc = getServiceBySlug('trafico');
+export const adWa = ({ what, where }) => waLink(`Hola, mi negocio es de ${what} en ${where}. Quiero una auditoría de mis anuncios.`);
 
-export const SEARCH_WA = waLink('Hola, quiero una auditoría de mis campañas de Meta Ads');
-
-export const searchQuery = 'cómo conseguir clientes nuevos en Monterrey';
-
-export const searchAd = {
-  label: 'Anuncio',
-  url: 'persuasivo.mx › ads',
-  title: 'Google Ads y Meta Ads en Monterrey: aparece cuando te buscan y antes de que te busquen',
-  desc: svc.desc,
-  extra: 'Empezamos con una auditoría de tu infraestructura publicitaria actual para detectar dónde se te va el dinero.',
-  cta: 'Solicitar auditoría',
-  sitelinks: [
-    ['Qué incluye', 'sr-incluye'],
-    ['Google Ads', 'sr-google'],
-    ['Meta Ads', 'sr-algoritmo'],
-    ['Casos', 'sr-casos'],
-    ['Precio', 'sr-panel'],
-  ],
+export const adsHero = {
+  kicker: 'Persuasivo · Google Ads y Meta Ads en Monterrey',
+  title: ['Aparece cuando te buscan.', 'Y antes de que te busquen.'],
+  sub: 'Escribe qué vendes y mira cómo se vería tu anuncio.',
+  what: '¿Qué vendes?', where: '¿Dónde?', try: 'O prueba con:',
+  cta: 'Pedir una auditoría',
+  note: 'Revisamos tus anuncios actuales para ver dónde se te va el dinero.',
 };
 
-// Resultados orgánicos. `more` es texto; `list` es una lista opcional.
-export const searchResults = [
-  {
-    id: 'sr-contraste', url: 'persuasivo.mx › ads › diferencia',
-    title: 'Google Ads capta a quien ya te busca. Meta Ads llega a quien aún no.',
-    snippet: 'En Google apareces cuando alguien ya busca lo que vendes. En Meta llegas a quien todavía no te busca pero tiene el perfil para comprarte.',
-    more: 'Por eso las combinamos: Google para captar la demanda que ya existe y Meta para crearla. ' + svc.businessTrans,
-  },
-  {
-    id: 'sr-google', url: 'persuasivo.mx › ads › google-ads',
-    title: 'Google Ads: aparece justo cuando buscan lo que vendes',
-    snippet: 'Campañas de búsqueda con palabras clave, anuncios y páginas de destino pensadas para convertir.',
-    more: 'Definimos qué buscan tus clientes, armamos grupos de palabras clave y anuncios, y los enviamos a una página pensada para convertir. Medimos por conversiones (llamadas, cotizaciones, citas) y no por clics.',
-  },
-  {
-    id: 'sr-incluye', url: 'persuasivo.mx › ads › que-incluye',
-    title: 'Qué incluye la gestión de Google Ads y Meta Ads',
-    snippet: 'Campañas de búsqueda, arquitectura de campañas, embudos de calificación, retargeting y optimización por conversiones.',
-    list: svc.capabilities,
-  },
-  {
-    id: 'sr-algoritmo', url: 'persuasivo.mx › ads › meta-ads',
-    title: 'Entrenamos el algoritmo de Meta con conversiones reales',
-    snippet: 'No optimizamos por likes ni alcance vacío: optimizamos por citas, demos y ventas.',
-    more: 'Mientras tu competencia sube videos bailando, nosotros entrenamos el algoritmo de Meta con conversiones de alto nivel. Usamos píxeles maduros y datos demográficos cerrados para mostrar tus ofertas únicamente a quienes ya tienen la tarjeta de crédito en la mano.',
-  },
-  {
-    id: 'sr-escala', url: 'persuasivo.mx › ads › escalamiento',
-    title: 'Duplicar la inversión sin romper tu margen',
-    snippet: 'Una arquitectura publicitaria que aguanta facturar el doble sin que el sistema se rompa.',
-    more: 'El problema de la mayoría es que no soportan facturar el doble sin que su sistema se rompa. Nuestra arquitectura publicitaria permite duplicar la inversión (ROAS) sin perder margen de beneficio, estabilizando tu adquisición de clientes a largo plazo.',
-  },
-  {
-    id: 'sr-filtro', url: 'persuasivo.mx › ads › embudos',
-    title: 'Embudos que filtran antes de llegar a ventas',
-    snippet: 'Menos conversaciones con curiosos, más con prospectos cualificados.',
-    more: 'No queremos que hables con 100 curiosos. Queremos que hables con 5 personas cualificadas. Implementamos embudos (Funnels) posteriores al anuncio que filtran a los prospectos por presupuesto y dolor antes de que lleguen a tu equipo comercial.',
-  },
+// Giros de muestra: `scene` es el dibujo del anuncio en Instagram. Ninguno es un cliente.
+export const adPresets = [
+  { what: 'puertas industriales', where: 'Monterrey', scene: 'bodega',
+    desc: 'Instalación y reparación para bodegas y naves. Mándanos una foto por WhatsApp y te orientamos.',
+    hook: 'Esa puerta que se atora también te cuesta.', caption: 'Mándanos una foto de tu puerta y te decimos si se repara o se cambia.' },
+  { what: 'dentista', where: 'San Pedro', scene: 'diente',
+    desc: 'Agenda tu revisión por WhatsApp y elige el horario que te acomode.',
+    hook: 'Ir al dentista puede ser así de tranquilo.', caption: 'Escríbenos, cuéntanos qué necesitas y elige tu horario.' },
+  { what: 'renta de oficinas', where: 'Monterrey', scene: 'oficina',
+    desc: 'Oficinas privadas listas para trabajar. Agenda una visita y conócelas.',
+    hook: 'Tu empresa ya no cabe en el comedor.', caption: 'Ven a conocer tu próxima oficina. Agenda la visita por WhatsApp.' },
 ];
 
-export const searchCases = {
-  id: 'sr-casos',
-  label: 'Casos de Meta Ads',
-  category: 'trafico',
+// Para cualquier otro giro: frases que funcionan sin importar género ni número.
+export const buildAd = (what, where) => {
+  const w = what.trim() || adPresets[0].what;
+  const c = where.trim() || adPresets[0].where;
+  const preset = adPresets.find((p) => p.what === w.toLowerCase());
+  return {
+    scene: 'local', desc: 'Cuéntanos qué necesitas y pide tu cotización por WhatsApp.',
+    hook: `Antes de elegir ${w}, pregunta esto.`, caption: 'Te mandamos por WhatsApp lo que conviene preguntar antes de cotizar.',
+    ...preset, what: w, where: c,
+  };
 };
 
-export const searchPaa = {
-  title: 'Otras preguntas',
-  items: svc.faq.map((f) => [f.question, f.answer]),
+export const adFilter = {
+  title: 'El clic es apenas el principio.',
+  text: 'Antes de llegar a tu equipo, la persona contesta un par de preguntas. Así hablas primero con quien está listo. Contéstalas como si fueras tu cliente.',
+  when: { q: '¿Para cuándo lo necesitas?', options: [['Esta semana', 'Lo necesito esta semana'], ['Este mes', 'Lo necesito este mes'], ['Solo estoy viendo', 'Por ahora solo estoy viendo opciones']] },
+  budget: { q: '¿Ya tienes presupuesto?', options: [['Sí', 'ya tengo presupuesto'], ['Todavía no', 'todavía no tengo presupuesto']] },
+  results: {
+    listo: ['Pasa directo a ventas', 'Tiene fecha y presupuesto. Tu equipo le contesta primero.'],
+    casi: ['Te llega con un aviso', 'Le urge, pero falta hablar de presupuesto. Tu equipo ya lo sabe antes de escribirle.'],
+    viendo: ['Se queda en seguimiento', 'Todavía no compra. Le volvemos a mostrar tus anuncios para que te recuerde.'],
+  },
 };
 
-export const searchPanel = {
-  id: 'sr-panel',
-  name: 'Persuasivo · Google Ads y Meta Ads',
-  kind: 'Agencia de publicidad digital',
-  place: 'Monterrey, N.L.',
-  metrics: svc.metrics, // [{ value, label }]
-  rows: [
-    ['Inversión', 'Meta Ads desde $15,000 MXN al mes, más el presupuesto publicitario. Google Ads se cotiza en el diagnóstico.'],
-    ['Primeros leads', 'En Meta Ads suelen llegar entre la semana 2 y 3.'],
-    ['Optimización completa', 'En Meta Ads, entre 30 y 60 días.'],
-  ],
-  cta: 'Solicitar auditoría',
-};
-
-export const searchMore = {
-  title: 'Anuncios recomendados',
+export const adCompare = {
+  title: 'Dos lugares, dos momentos.',
   items: [
-    {
-      url: 'persuasivo.mx › desarrollo-web',
-      title: 'Una página web que convierte el tráfico que pagas',
-      desc: 'Páginas rápidas, hechas a la medida, que convierten visitas en cotizaciones por WhatsApp.',
-      to: '/servicios/desarrollo-web',
-    },
-    {
-      url: 'persuasivo.mx › redes',
-      title: 'Copywriting y redes que posicionan tu marca',
-      desc: getServiceBySlug('autoridad').desc,
-      to: '/servicios/redes-sociales',
-    },
+    { name: 'Google Ads', head: 'Ya te están buscando.', rows: [
+      ['A quién llega', 'A quien escribe en Google lo que tú vendes.'],
+      ['Qué hacemos', 'Elegimos las búsquedas, escribimos los anuncios y preparamos la página a la que llegan.'],
+      ['Te conviene si', 'La gente ya sabe que necesita lo que ofreces.'],
+      ['Inversión', 'Se cotiza en el diagnóstico, según tu mercado y las búsquedas.'],
+    ] },
+    { name: 'Meta Ads', head: 'Todavía no te conocen.', rows: [
+      ['A quién llega', 'A personas en Facebook e Instagram con el perfil para comprarte.'],
+      ['Qué hacemos', 'Probamos distintas imágenes y mensajes, y volvemos a mostrarlos a quien ya se interesó.'],
+      ['Te conviene si', 'Tu cliente no sabe que existes o hay que mostrarle por qué elegirte.'],
+      ['Inversión', 'Desde $15,000 MXN al mes por el manejo, más lo que inviertas en anuncios.'],
+    ] },
+  ],
+  both: 'En los dos medimos llamadas, citas y cotizaciones, no clics. Y tienes un tablero para ver cómo van.',
+};
+
+export const adTimeline = {
+  title: 'Qué esperar los primeros 60 días.',
+  text: 'Así suele avanzar una campaña en Meta Ads. Cada negocio y cada mercado cambian.',
+  steps: [
+    { at: 'Antes de empezar', title: 'Auditoría', text: 'Revisamos lo que ya tienes y definimos juntos cuánto invertir en anuncios.' },
+    { at: 'Semanas 2 y 3', title: 'Primeros contactos', text: 'Suelen llegar las primeras personas interesadas.' },
+    { at: 'Días 30 a 60', title: 'Costo más estable', text: 'Con más datos, el costo por contacto se estabiliza y podemos decidir si conviene invertir más.' },
   ],
 };
+
+export const adCases = { title: 'Campañas por tipo de negocio.', category: 'trafico' };
+
+export const adFaq = [
+  ['¿Cuánto cuesta?', 'El manejo de Meta Ads empieza en $15,000 MXN al mes. Aparte va el presupuesto para los anuncios, que definimos juntos en el diagnóstico según cuántos clientes buscas. Google Ads se cotiza en el diagnóstico.'],
+  ['¿Empiezo con Google o con Meta?', 'Si la gente ya busca lo que vendes, Google suele ser el primer paso. Si todavía no te conocen, Meta ayuda a que te descubran. También se pueden combinar.'],
+  ['¿Necesito una página web?', 'Para Google Ads, sí conviene una página hecha para que te escriban. Si no la tienes, la podemos hacer.', ['/servicios/desarrollo-web', 'Ver desarrollo web']],
+  ['¿Qué miden?', 'Las llamadas, citas y cotizaciones que llegan por tus anuncios. Los “me gusta” no pagan la nómina.'],
+];
+
+export const adCta = { title: 'Veamos dónde se te va el dinero.', text: 'Revisamos tus anuncios y te decimos qué cambiaríamos. Si todavía no te anuncias, vemos por dónde empezar.', cta: 'Pedir una auditoría' };
