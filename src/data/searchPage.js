@@ -77,7 +77,7 @@ export const adTimeline = {
   ],
 };
 
-export const adCases = { title: 'Campañas por tipo de negocio.', category: 'trafico' };
+export const adCases = { title: 'Sitios web que hemos hecho.', slugs: ['grupo-aph', 'renters-mx', 'edificio-elypse', 'monterrey-juridico'] };
 
 export const adFaq = [
   ['¿Cuánto cuesta?', 'El manejo de Meta Ads empieza en $15,000 MXN al mes. Aparte va el presupuesto para los anuncios, que definimos juntos en el diagnóstico según cuántos clientes buscas. Google Ads se cotiza en el diagnóstico.'],

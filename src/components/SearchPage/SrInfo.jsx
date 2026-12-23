@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { getProjectsByCategory } from '../../data/caseStudiesData';
+import { getProjectBySlug } from '../../data/caseStudiesData';
 import { adCompare, adTimeline, adCases, adFaq, adCta, adWa } from '../../data/searchPage';
 
 export function SrCompare() {
@@ -35,7 +35,7 @@ export function SrCases() {
   return (
     <section>
       <h2 className="sr-h2">{adCases.title}</h2>
-      <ul className="sr-cases">{getProjectsByCategory(adCases.category).map((c) => <li key={c.id}><Link to={`/work/${c.slug}`}><strong>{c.title}</strong><span>{c.metric}</span><i aria-hidden="true">→</i></Link></li>)}</ul>
+      <ul className="sr-cases">{adCases.slugs.map(getProjectBySlug).filter(Boolean).map((c) => <li key={c.id}><Link to={`/work/${c.slug}`}><strong>{c.title}</strong><span>{c.metric}</span><i aria-hidden="true">→</i></Link></li>)}</ul>
     </section>
   );
 }

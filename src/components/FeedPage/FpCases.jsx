@@ -13,7 +13,7 @@ export default function FpCases() {
         {cases.map((c) => (
           <li key={c.id}>
             <Link to={`/work/${c.slug}`}>
-              {c.img && <Img sizes="(max-width: 700px) 92px, 360px" src={c.img} alt="" loading="lazy" />}
+              <Img sizes="(max-width: 700px) 92px, 360px" src={c.wide} alt="" loading="lazy" />
               <span><strong>{c.title}</strong>{c.metric}</span>
             </Link>
           </li>

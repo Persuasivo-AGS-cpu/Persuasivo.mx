@@ -115,8 +115,8 @@ export const feedPoll = {
 };
 
 export const feedStories = {
-  title: 'Proyectos de redes y mensaje',
-  slugs: ['manifiesto-marca', 'arquitectura-visual', 'sistema-liderazgo'],
+  title: 'Marcas con las que hemos trabajado.',
+  slugs: ['alasador', 'plei-fun', 'monterrey-juridico'],
 };
 
 export const feedComments = {

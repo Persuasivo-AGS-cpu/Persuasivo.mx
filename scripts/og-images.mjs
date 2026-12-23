@@ -17,7 +17,7 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const url of indexed) {
   const html = readFileSync(`dist/${url === '/' ? 'index' : url.slice(1)}.html`, 'utf8');
   const title = html.match(/<title[^>]*>([^<]*)/)[1].replace(/ \| Persuasivo.*$/, '');
-  const shot = url.startsWith('/work/') && html.match(/src="(\/showcase\/[^"]+\.webp)"/)?.[1];
+  const shot = url.startsWith('/work/') && html.match(/src="(\/showcase\/(?!w-)[^"]+\.webp)"/)?.[1];
   const phone = shot && existsSync(`public${shot}`)
     ? `<img src="data:image/webp;base64,${b64(`public${shot}`)}">` : '';
   await page.setContent(`<style>${fonts}*{box-sizing:border-box;margin:0}

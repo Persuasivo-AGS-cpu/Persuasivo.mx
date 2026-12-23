@@ -69,7 +69,7 @@ export const brandIncluded = {
   ],
 };
 
-export const brandCases = { title: 'Proyectos de marca.', slugs: ['manifiesto-marca', 'arquitectura-visual'] };
+export const brandCases = { title: 'Marcas con las que hemos trabajado.', slugs: ['alasador', 'plei-fun'] };
 
 export const brandFaq = [
   ['¿Cuánto cuesta y cuánto tarda?', 'Depende de si empezamos desde cero, rediseñamos lo que tienes o solo trabajamos el mensaje. Después del diagnóstico recibes una propuesta con precio y calendario.'],

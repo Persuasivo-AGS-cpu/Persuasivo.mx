@@ -26,6 +26,7 @@ export const pages = [
   { path: '/servicios/google-ads-meta-ads', View: page('ServiceTraffic', () => import('./components/Views/ServiceTraffic.jsx')) },
   { path: '/servicios/redes-sociales', View: page('ServiceAuthority', () => import('./components/Views/ServiceAuthority.jsx')) },
   { path: '/contenido', View: page('ServiceContent', () => import('./components/Views/ServiceContent.jsx')) },
+  { path: '/proyectos', View: page('Projects', () => import('./components/Views/Projects.jsx')) },
   { path: '/nosotros', View: page('AboutPage', () => import('./components/Views/AboutPage.jsx')) },
   { path: '/contacto', View: page('ContactFlow', () => import('./components/Views/ContactFlow.jsx')) },
   { path: '/consulta-gratis', View: page('BookConsultation', () => import('./components/Views/BookConsultation.jsx')) },

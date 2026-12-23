@@ -4,7 +4,7 @@ import { m as motion } from 'framer-motion';
 import Seo, { JsonLd } from '../Seo';
 import Footer from '../Navigation/Footer';
 import NotFound from './NotFound';
-import Img from '../Img';
+import ProjectShot from '../Projects/ProjectShot';
 import { getProjectBySlug, caseStudies } from '../../data/caseStudiesData';
 
 export default function CaseStudy() {
@@ -15,7 +15,7 @@ export default function CaseStudy() {
 
   if (!project) return <NotFound />;
 
-  const relatedProjects = caseStudies.filter(p => p.category === project.category && p.id !== project.id).slice(0, 2);
+  const relatedProjects = caseStudies.filter(p => p.id !== project.id).slice(0, 2);
 
   const schemaMarkup = {
     "@context": "https://schema.org",
@@ -35,15 +35,15 @@ export default function CaseStudy() {
         title={`${project.title}: ${project.metric} | Persuasivo`}
         description={`${project.metric}. ${project.challenge.split('. ')[0].replace(/\.$/, '')}.`}
         path={`/work/${project.slug}`}
-        crumbs={[['Servicios', '/servicios'], [project.title, `/work/${project.slug}`]]}
+        crumbs={[['Proyectos', '/proyectos'], [project.title, `/work/${project.slug}`]]}
       >
         <JsonLd data={schemaMarkup} />
       </Seo>
 
       {/* Encabezado: el texto va arriba y la captura debajo, nunca encimados */}
       <header style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: 'clamp(6.5rem, 14vh, 9rem) clamp(1.25rem, 4vw, 2rem) 2.5rem' }}>
-        <Link to="/servicios" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem', display: 'inline-flex', marginBottom: '1.5rem' }}>
-          ← Volver a servicios
+        <Link to="/proyectos" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem', display: 'inline-flex', marginBottom: '1.5rem' }}>
+          ← Ver proyectos
         </Link>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>{project.categoryLabel} · {project.industry}</p>
         <h1 style={{ fontSize: 'clamp(2.8rem, 7vw, 5rem)', fontWeight: 400, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: '0.75rem 0' }}>
@@ -51,14 +51,9 @@ export default function CaseStudy() {
         </h1>
         <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem' }}>{project.metric}</p>
       </header>
-      {project.img && (
-        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 2rem)' }}>
-          <div style={{ background: 'var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: 'clamp(1.25rem, 4vw, 3rem) 1.25rem 0', overflow: 'hidden' }}>
-            <Img sizes="(max-width: 420px) 90vw, 380px" fetchPriority="high" src={project.img} alt={`Pantalla del proyecto ${project.title}`}
-              style={{ display: 'block', width: '100%', maxWidth: '380px', height: 'clamp(300px, 55vh, 540px)', margin: '0 auto', objectFit: 'cover', objectPosition: 'top center', borderRadius: '24px 24px 0 0', boxShadow: '0 10px 40px rgba(0, 0, 0, 0.15)' }} />
-          </div>
-        </div>
-      )}
+      <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 2rem)' }}>
+        <ProjectShot project={project} priority />
+      </div>
 
       {/* Content */}
       <div style={{ maxWidth: '900px', margin: '0 auto', padding: '4rem 2rem' }}>
@@ -122,8 +117,8 @@ export default function CaseStudy() {
         )}
 
         {/* Live Link */}
-        {project.href && (
-          <a href={project.href} target="_blank" rel="noopener noreferrer" style={{
+        {(project.href || project.instagram) && (
+          <a href={project.href || project.instagram} target="_blank" rel="noopener noreferrer" style={{
             display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
             background: 'var(--bg-card)', color: 'var(--text-primary)', padding: '1rem 2rem',
             borderRadius: 'var(--radius-md)', textDecoration: 'none', fontWeight: 700,
@@ -131,7 +126,7 @@ export default function CaseStudy() {
           }}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--text-primary)'; e.currentTarget.style.background = 'var(--text-primary)'; e.currentTarget.style.color = '#FFF'; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-medium)'; e.currentTarget.style.background = 'var(--bg-card)'; e.currentTarget.style.color = 'var(--text-primary)'; }}
-          >Ver proyecto en vivo ↗</a>
+          >{project.href ? 'Ver proyecto en vivo ↗' : 'Ver en Instagram ↗'}</a>
         )}
 
         {/* Related */}

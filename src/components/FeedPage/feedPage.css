@@ -124,7 +124,7 @@ button.fp-day[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--bg-void), 0 0 0
 /* proyectos */
 .fp-cases { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .fp-cases a { display: flex; align-items: center; gap: 1rem; color: var(--text-secondary); text-decoration: none; line-height: 1.4; }
-.fp-cases img { width: 92px; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.fp-cases img { width: 92px; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 12px; }
 .fp-cases strong { display: block; color: var(--fp-ink); font-size: 1.1rem; text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 700px) { .fp-cases { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } .fp-cases a { display: grid; } .fp-cases img { width: 100%; aspect-ratio: 4 / 3; } }
 
